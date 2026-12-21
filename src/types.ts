@@ -25,7 +25,9 @@ export type ModelKind =
   // signes du Royaume
   | 'mustard' | 'vine' | 'wheat' | 'stele'
   // conte d'Amani : cases rondes, statue de Môté, étoile, voix du ciel, nuages du rêve
-  | 'hut' | 'statue' | 'star' | 'orb' | 'cloudpuff';
+  | 'hut' | 'statue' | 'star' | 'orb' | 'cloudpuff'
+  // temps de Noël : l'étoile de Bethléem
+  | 'noelstar';
 
 /** Effets visuels + sonores déclenchés par une réplique de dialogue (champ "fx"). */
 export type EffectName = 'rain' | 'rainbow' | 'dove' | 'harp' | 'celebrate' | 'glow' | 'heal' | 'sunset' | 'storm' | 'calm';
@@ -148,6 +150,8 @@ export interface Environment {
   sky: [string, string];
   /** Monde de rêve : des nuages à la place des collines. */
   dream?: boolean;
+  /** Nuit : lune, étoiles, lanternes plus vives. */
+  night?: boolean;
   ground: string;
   /** Rayon de la zone où le joueur peut marcher. */
   radius: number;
@@ -187,6 +191,8 @@ export interface QuestDef {
   icon: string;
   traitIcon: string;
   color: string;
+  /** Quête de saison, visible seulement entre ces dates (« MM-JJ », bornes comprises). */
+  season?: { from: string; to: string };
   chapters: ChapterDef[];
 }
 

@@ -186,6 +186,7 @@ export function buildModel(kind: ModelKind, o: BuildOptions = {}): Built {
     case 'hut': return solidsFrom(B.hut(seed, o.color));
     case 'cloudpuff': return solidsFrom(B.cloudPuff(seed));
     case 'star': return { obj: amaniStar() };
+    case 'noelstar': return { obj: noelStar() };
     case 'orb': return { obj: skyOrb() };
     case 'statue': {
       // La statue de Môté : un personnage figé, tout en pierre, trois fois plus grand.
@@ -284,6 +285,45 @@ function amaniStar(): THREE.Group {
   star.name = 'star';
   const light = halo('#ffd54a', 9, 0.8);
   light.position.y = 3.2;
+  g.add(light, star);
+  return g;
+}
+
+let noelTex: THREE.CanvasTexture | null = null;
+/** L'étoile de Noël : huit branches, la branche du bas allongée, au-dessus de la fontaine. */
+function noelStar(): THREE.Group {
+  if (!noelTex) {
+    const c = document.createElement('canvas');
+    c.width = c.height = 256;
+    const ctx = c.getContext('2d')!;
+    ctx.translate(128, 112);
+    ctx.beginPath();
+    for (let i = 0; i < 16; i++) {
+      const a = (i / 16) * Math.PI * 2 - Math.PI / 2;
+      const main = i % 4 === 0;
+      let r = i % 2 ? 16 : main ? 92 : 52;
+      if (i === 8) r = 140;
+      ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+    }
+    ctx.closePath();
+    const grad = ctx.createRadialGradient(0, 0, 4, 0, 0, 120);
+    grad.addColorStop(0, '#ffffff');
+    grad.addColorStop(0.35, '#fff3c4');
+    grad.addColorStop(1, '#ffc93c');
+    ctx.fillStyle = grad;
+    ctx.shadowColor = '#ffd54a';
+    ctx.shadowBlur = 30;
+    ctx.fill();
+    noelTex = new THREE.CanvasTexture(c);
+    noelTex.colorSpace = THREE.SRGBColorSpace;
+  }
+  const g = new THREE.Group();
+  const star = new THREE.Sprite(new THREE.SpriteMaterial({ map: noelTex, transparent: true, depthWrite: false, fog: false }));
+  star.scale.setScalar(4.4);
+  star.position.y = 3.6;
+  star.name = 'star';
+  const light = halo('#ffe28a', 10, 0.75);
+  light.position.y = 3.4;
   g.add(light, star);
   return g;
 }

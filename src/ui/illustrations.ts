@@ -66,7 +66,7 @@ function person(x: number, y: number, o: PersonOpts): string {
     ${o.hair ? `<path d="M-6.5,-33 Q0,-42 6.5,-33 Q3,-37 0,-37 Q-3,-37 -6.5,-33 Z" fill="${o.hair}"/>` : ''}
     ${o.scarf ? `<path d="M-8,-30 Q-8,-41 0,-41 Q8,-41 8,-30 L8,-23 L5,-24 L5,-32 Q0,-37 -5,-32 L-5,-24 L-8,-23 Z" fill="${o.scarf}"/>` : ''}
     ${o.beard ? `<path d="M-5,-30 Q0,-20 5,-30 Q0,-27 -5,-30 Z" fill="${o.beard}"/>` : ''}
-    <circle cx="2.6" cy="-33" r="0.9" fill="${C.ink}"/>
+    <circle cx="-2.4" cy="-33" r="1" fill="${C.ink}"/><circle cx="2.4" cy="-33" r="1" fill="${C.ink}"/>
     ${o.staff ? `<path d="M14,0 L14,-40 Q14,-48 8,-46" fill="none" stroke="${C.wood}" stroke-width="2.2" stroke-linecap="round"/>` : ''}
   </g>`;
 }
@@ -156,6 +156,40 @@ const JESUS: PersonOpts = { robe: '#ffffff', sash: C.red, skin: C.skin[2], hair:
 const SAMARITAN: PersonOpts = { robe: '#00897b', sash: C.gold, skin: C.skin[1], hair: '#1b1b1b', beard: '#1b1b1b' };
 const SHEPHERD: PersonOpts = { robe: '#c0703a', sash: '#2340ff', skin: C.skin[0], scarf: '#e8d8b0', beard: '#2b1a10', staff: true };
 
+const NICODEME: PersonOpts = { robe: '#5e35b1', sash: C.gold, skin: C.skin[3], scarf: '#e8d8b0', beard: '#cfcfcf' };
+
+/** Ciel de nuit étoilé, avec la lune. */
+let skyId = 0;
+const nightSky = (top = '#141a5c', bottom = '#2e3a9a') => {
+  // Un id unique par dessin : Chrome ignore un dégradé défini dans un écran caché (display: none).
+  const id = `ns${skyId++}`;
+  return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${bottom}"/></linearGradient></defs><rect width="200" height="140" fill="url(#${id})"/>` +
+    [[18, 14], [44, 30], [70, 10], [96, 26], [128, 12], [150, 34], [176, 18], [30, 50], [112, 44], [188, 50]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 3 ? 1 : 1.6}" fill="#fff8e1"/>`).join('');
+};
+
+const moon = (x: number, y: number) =>
+  `<circle cx="${x}" cy="${y}" r="16" fill="#c9d6ff" opacity="0.25"/><circle cx="${x}" cy="${y}" r="9" fill="#fff6d8"/>`;
+
+/** Petite lanterne allumée, posée ou tenue à la main. */
+const lantern = (x: number, y: number, s = 1) =>
+  `<g transform="translate(${x} ${y}) scale(${s})"><circle cx="0" cy="0" r="12" fill="#ffd54a" opacity="0.3"/><rect x="-3.5" y="-4.5" width="7" height="9" rx="1.5" fill="#ffe28a" stroke="${C.wood}" stroke-width="1.2"/><path d="M-2.5,-4.5 Q0,-9 2.5,-4.5" stroke="${C.wood}" stroke-width="1.2" fill="none"/></g>`;
+
+/** Étoile de Noël à huit branches, la branche du bas allongée. */
+const noelStar = (x: number, y: number, s = 1) => {
+  const pts = Array.from({ length: 16 }, (_, i) => {
+    const a = (i / 16) * Math.PI * 2 - Math.PI / 2;
+    let r = i % 2 ? 2.4 : i % 4 === 0 ? 13 : 7;
+    if (i === 8) r = 22;
+    return `${(Math.cos(a) * r).toFixed(1)},${(Math.sin(a) * r).toFixed(1)}`;
+  }).join(' ');
+  return `<g transform="translate(${x} ${y}) scale(${s})"><circle r="18" fill="#ffe28a" opacity="0.25"/><polygon points="${pts}" fill="#fff3c4" stroke="#ffc93c" stroke-width="1"/></g>`;
+};
+
+/** Toits plats de Jérusalem, la nuit, avec des fenêtres éclairées. */
+const nightRoofs = (lit = true) =>
+  `<g fill="#2b2f7a"><rect x="0" y="78" width="46" height="62"/><rect x="40" y="92" width="38" height="48"/><rect x="128" y="84" width="40" height="56"/><rect x="160" y="70" width="40" height="70"/></g>` +
+  (lit ? [[12, 92], [28, 104], [52, 104], [140, 98], [172, 84], [184, 100]].map(([x, y]) => `<rect x="${x}" y="${y}" width="6" height="7" fill="#ffc93c"/>`).join('') : '');
+
 /* ------------------------------------------------------------------ */
 /* Scènes                                                               */
 /* ------------------------------------------------------------------ */
@@ -231,6 +265,61 @@ const scenes: Record<string, () => string> = {
     `<rect width="200" height="140" fill="#8fc8ff"/>` + rays(100, 30) + sun(100, 30, 14, '#fff3c4') +
     `<g fill="#fff" opacity="0.9"><ellipse cx="40" cy="70" rx="26" ry="10"/><ellipse cx="160" cy="76" rx="28" ry="10"/></g>` +
     heart(100, 86, 2.2) + sheep(100, 132, 0.9),
+
+  // --- Nicodème (Jean 3) ---
+  'nico-nuit': () =>
+    nightSky() + moon(160, 28) + nightRoofs() +
+    `<rect x="0" y="124" width="200" height="16" fill="#3d4290"/>` +
+    person(100, 128, { ...NICODEME, arms: 'reach' }) + lantern(117, 110),
+  'nico-rencontre': () =>
+    nightSky('#18206a', '#3a46a8') + moon(30, 24) +
+    `<rect x="0" y="112" width="200" height="28" fill="#cdb48e"/><rect x="0" y="108" width="200" height="6" fill="#b89c72"/>` +
+    lantern(100, 100, 1.4) +
+    person(62, 124, { ...JESUS, arms: 'give' }) + person(140, 124, { ...NICODEME, arms: 'reach', flip: true }),
+  'nico-question': () =>
+    nightSky('#18206a', '#3a46a8') +
+    `<rect x="0" y="112" width="200" height="28" fill="#cdb48e"/>` + lantern(40, 100, 1.2) +
+    person(110, 126, { ...NICODEME, s: 1.25, arms: 'up' }) + bubble(150, 46, '?') +
+    `<g transform="translate(64 50)"><ellipse cx="0" cy="0" rx="13" ry="7" fill="#fff8e1"/><circle cx="-10" cy="-1" r="5" fill="${C.skin[2]}"/></g>`,
+  'nico-vent': () =>
+    nightSky('#1b2a78', '#4a5cb8') +
+    `<path d="M0,112 C60,104 140,108 200,100 L200,140 L0,140 Z" fill="#2f5a3a"/>` +
+    `<g transform="translate(168 112) rotate(14)">${palm(0, 0, 1.2)}</g>` +
+    `<g fill="none" stroke="#e6ecff" stroke-width="2.4" stroke-linecap="round" opacity="0.85"><path d="M14,40 C40,30 60,48 86,38 q10,-4 8,-12"/><path d="M30,64 C60,56 90,72 120,60 q10,-4 6,-12"/><path d="M90,30 C110,24 130,36 150,28"/></g>` +
+    `<g fill="#7cc36b"><ellipse cx="128" cy="52" rx="4" ry="2" transform="rotate(30 128 52)"/><ellipse cx="148" cy="40" rx="4" ry="2" transform="rotate(-20 148 40)"/><ellipse cx="110" cy="70" rx="4" ry="2"/></g>` +
+    person(58, 126, { ...JESUS, arms: 'reach' }) + person(104, 126, { ...NICODEME, flip: true }),
+  'nico-amour': () =>
+    `<rect width="200" height="140" fill="#22307e"/>` + rays(100, 54, '#ffd54a') + `<circle cx="100" cy="54" r="40" fill="#ffe28a" opacity="0.7"/>` + heart(100, 60, 2.6) +
+    `<path d="M0,112 C50,100 150,100 200,112 L200,140 L0,140 Z" fill="#2f5a3a"/>` +
+    person(40, 130, { robe: '#ff7a1a', skin: C.skin[0], hair: '#1b1b1b', s: 0.8, arms: 'up' }) +
+    person(70, 132, { robe: '#00a86b', skin: C.skin[2], scarf: '#ffd23f', s: 0.7, arms: 'up' }) +
+    person(130, 132, { robe: '#2340ff', skin: C.skin[1], hair: '#3e2410', s: 0.75, arms: 'up', flip: true }) +
+    person(162, 130, { robe: '#ff4f7b', skin: C.skin[3], hair: '#1b1b1b', s: 0.85, arms: 'up', flip: true }),
+  'nico-aube': () =>
+    `<rect width="200" height="140" fill="#ffcf9e"/>` + rays(100, 92, '#fff3c4') + sun(100, 92, 16, '#ffb74d') +
+    hills('none', '#9ccf6a', '#6fb24e') +
+    person(100, 128, { ...NICODEME, arms: 'up' }) +
+    `<g transform="translate(146 126)"><path d="M0,0 Q-1,-10 0,-16" stroke="#3f8f2f" stroke-width="2.4" fill="none"/><path d="M0,-12 Q-9,-18 -12,-10 Q-5,-9 0,-12Z M0,-15 Q8,-22 12,-14 Q5,-12 0,-15Z" fill="#5fae45"/></g>`,
+
+  // --- Temps de Noël ---
+  'mission-noel': () =>
+    nightSky('#0b1240', '#2a3a8a') + noelStar(100, 34, 1.3) + nightRoofs() +
+    `<path d="M0,124 C60,116 140,118 200,112 L200,140 L0,140 Z" fill="#2f5a3a"/>` +
+    person(70, 132, { robe: '#2340ff', skin: C.skin[0], hair: '#1b1b1b', s: 0.8, arms: 'reach' }) + lantern(83, 117, 0.8) +
+    person(102, 132, { robe: '#ff4f7b', skin: C.skin[1], scarf: '#ffffff', s: 0.78, arms: 'reach' }) + lantern(115, 117, 0.8) +
+    person(134, 132, { robe: '#00a86b', skin: C.skin[0], hair: '#1b1b1b', s: 0.82, arms: 'reach' }) + lantern(147, 117, 0.8),
+  'noel-creche': () =>
+    nightSky('#0b1240', '#2a3a8a') + noelStar(100, 26, 1.1) +
+    `<path d="M100,16 L64,140 L136,140 Z" fill="#ffe28a" opacity="0.18"/>` +
+    `<path d="M0,120 C60,112 140,114 200,108 L200,140 L0,140 Z" fill="#2f5a3a"/>` +
+    `<g transform="translate(100 124)"><path d="M-44,0 L-44,-34 L0,-56 L44,-34 L44,0" fill="#8b5a2b"/><path d="M-50,-32 L0,-60 L50,-32" stroke="#5d3a1a" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="-36" y="-32" width="72" height="32" fill="#3e2410"/>` +
+    `<circle cx="0" cy="-10" r="16" fill="#ffd54a" opacity="0.35"/><path d="M-12,0 L-8,-10 L8,-10 L12,0 Z" fill="#c99a55"/><ellipse cx="0" cy="-12" rx="9" ry="4.5" fill="#fff8e1"/><circle cx="-6" cy="-13" r="3.6" fill="${C.skin[1]}"/></g>` +
+    person(56, 126, { robe: '#2340ff', skin: C.skin[1], scarf: '#ffffff', s: 0.85, flip: false }) +
+    person(144, 126, { robe: '#c0703a', skin: C.skin[0], beard: '#2b1a10', scarf: '#e8d8b0', s: 0.9, flip: true, staff: true }),
+  'trait-noel': () =>
+    `<circle cx="70" cy="70" r="70" fill="#fff6dc"/>` + noelStar(70, 32, 1) +
+    heart(70, 104, 2.4, '#ff4f7b') +
+    `<g transform="translate(70 84)"><path d="M0,0 Q-1,-14 0,-26" stroke="#2e7d32" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M0,-18 Q-16,-28 -22,-14 Q-10,-12 0,-18Z M0,-24 Q14,-36 22,-22 Q10,-18 0,-24Z" fill="#43a047"/></g>`,
 
   // --- Bandeaux des missions ---
   'mission-compassion': () =>

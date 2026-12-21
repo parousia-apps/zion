@@ -171,6 +171,8 @@ def build_phrases(lang, quest_files, world_names):
     for key in ['veillee.welcome', 'veillee.activityIntro', 'veillee.prayerIntro', 'veillee.challengeIntro',
                 'veillee.goodbye', 'life.keeperAsks', 'journal.keeper', 'journal.encourage']:
         items.append((tr(key), keeper))
+    for key in ['noel.heading', 'noel.text', 'noel.challenge']:
+        items.append((tr(key), narrator))
 
     names = dict(world_names)
     for qf in quest_files:

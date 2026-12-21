@@ -23,3 +23,16 @@ export function getWorld(id: string): WorldDef {
   if (!w) throw new Error(`Monde inconnu : ${id}`);
   return w;
 }
+
+/** Les missions de toute l'année (sans les missions de saison comme Noël). */
+export const STORY_QUESTS: QuestDef[] = QUESTS.filter((q) => !q.season);
+
+/** Mission de saison en cours (ex. Noël, du 21 décembre au 1er janvier). */
+export function seasonQuest(today = new Date()): QuestDef | undefined {
+  const md = `${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+  return QUESTS.find((q) => {
+    if (!q.season) return false;
+    const { from, to } = q.season;
+    return from <= to ? md >= from && md <= to : md >= from || md <= to;
+  });
+}

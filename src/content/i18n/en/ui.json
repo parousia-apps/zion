@@ -291,5 +291,20 @@
     "finish": "End the fireside",
     "goodbye": "Thank you for this lovely evening. Now go and live your mission together. God bless you!",
     "close": "Put out the fire"
+  },
+  "noel": {
+    "dates": "From December 21 to January 1",
+    "heading": "The Christmas challenge",
+    "text": "Jesus was born at Christmas so that you could be born anew. End your year with him, and begin the new one with him.",
+    "challenge": "Your challenge",
+    "verse": "The verse for the new year",
+    "play": "Live the Christmas story",
+    "replay": "Live the Christmas story again",
+    "continue": "Continue the Christmas story",
+    "listen": "Listen",
+    "reduce": "Collapse",
+    "open": "Show all",
+    "reduced": "Christmas card collapsed.",
+    "opened": "Christmas card opened."
   }
 }

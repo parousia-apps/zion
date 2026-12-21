@@ -5,7 +5,7 @@ import '@fontsource/fraunces/900-italic.css';
 import './styles/main.css';
 import { inject } from '@vercel/analytics';
 
-import { QUESTS, getQuest } from './content';
+import { STORY_QUESTS, getQuest, seasonQuest } from './content';
 import { LANGUAGES, currentLanguage, questText, setLanguage, t, typo } from './core/i18n';
 import { persist, resetProgress, save } from './core/save';
 import { applySettingsToDocument, type Settings } from './core/settings';
@@ -211,9 +211,10 @@ if ('ResizeObserver' in window) new ResizeObserver(() => balanceStories()).obser
 
 function renderStories(): void {
   const list = $('story-list');
-  const done = QUESTS.filter((q) => save.quests[q.id]?.done).length;
+  const done = STORY_QUESTS.filter((q) => save.quests[q.id]?.done).length;
   list.innerHTML = '';
-  QUESTS.forEach((q, i) => {
+  renderSeason();
+  STORY_QUESTS.forEach((q, i) => {
     const text = questText(q.id);
     const progress = save.quests[q.id];
     const label = progress?.done ? t('stories.replay') : progress && progress.step > 0 ? t('stories.continue') : t('stories.play');
@@ -253,14 +254,71 @@ function renderStories(): void {
   });
   renderFollowup(goJournal);
 
-  $('trait-list').innerHTML = QUESTS.map((q) => {
+  $('trait-list').innerHTML = STORY_QUESTS.map((q) => {
     const earned = save.quests[q.id]?.done;
     const name = earned ? questText(q.id).trait.name : t('stories.traitLocked');
     return `<li class="trait-chip ${earned ? 'earned' : ''}"><span class="mini-ill">${earned ? renderIcon(q.traitIcon) : '<span aria-hidden="true">❔</span>'}</span>${esc(name)}</li>`;
   }).join('');
 
   countUp($('stories-count'), done, settings.reduceMotion);
-  $('stories-progress-text').textContent = t('stories.progress', { total: QUESTS.length });
+  $('stories-progress-text').textContent = t('stories.progress', { total: STORY_QUESTS.length });
+}
+
+const SEASON_REDUCED = 'zion.seasonReduced';
+
+/** Carte de la mission de saison (Noël) : l'histoire, son défi et son verset. */
+function renderSeason(): void {
+  const box = $('season-card');
+  const q = seasonQuest();
+  box.hidden = !q;
+  if (!q) return;
+  const text = questText(q.id);
+  const progress = save.quests[q.id];
+  const label = progress?.done ? t('noel.replay') : progress && progress.step > 0 ? t('noel.continue') : t('noel.play');
+  box.innerHTML = `
+    <div class="season-art">${renderIcon('ill:noel-creche').replace('<svg ', '<svg preserveAspectRatio="xMidYMid slice" ')}</div>
+    <div class="season-body">
+      <div class="season-head">
+        <span class="season-mini">${renderIcon('ill:trait-noel')}</span>
+        <div class="season-titles">
+          <p class="season-dates">${esc(t('noel.dates'))}</p>
+          <h3 id="season-heading" class="season-heading">${esc(t('noel.heading'))}</h3>
+        </div>
+      </div>
+      <div class="season-more" id="season-more">
+      <p class="season-text">${esc(typo(t('noel.text')))}</p>
+      <div class="season-challenge">
+        <p class="season-label"><span aria-hidden="true">🌱</span> ${esc(t('noel.challenge'))}</p>
+        <p>${esc(typo(text.life?.challenge ?? ''))}</p>
+      </div>
+      <blockquote class="season-verse">
+        <p><q>${esc(typo(text.life?.verse ?? ''))}</q></p>
+        <footer>${esc(text.life?.verseRef ?? '')}</footer>
+      </blockquote>
+      </div>
+      <div class="season-actions">
+        <button class="btn btn-primary" id="season-play">${esc(label)}</button>
+        <button class="btn btn-light btn-small season-listen" id="season-listen"><span aria-hidden="true">🔊</span> ${esc(t('noel.listen'))}</button>
+        <button class="btn btn-light btn-small season-toggle" id="season-toggle" aria-controls="season-more"></button>
+      </div>
+    </div>`;
+  const toggle = $('season-toggle');
+  const setReduced = (reduced: boolean) => {
+    box.classList.toggle('reduced', reduced);
+    toggle.setAttribute('aria-expanded', String(!reduced));
+    toggle.innerHTML = `<span aria-hidden="true">${reduced ? '▼' : '▲'}</span> ${esc(t(reduced ? 'noel.open' : 'noel.reduce'))}`;
+  };
+  setReduced(localStorage.getItem(SEASON_REDUCED) === '1');
+  toggle.addEventListener('click', () => {
+    const reduced = !box.classList.contains('reduced');
+    localStorage.setItem(SEASON_REDUCED, reduced ? '1' : '0');
+    setReduced(reduced);
+    announce(t(reduced ? 'noel.reduced' : 'noel.opened'));
+  });
+  $('season-play').addEventListener('click', () => startQuest(q.id));
+  $('season-listen').addEventListener('click', () =>
+    speech.speak([t('noel.heading'), t('noel.text'), t('noel.challenge'), text.life?.challenge ?? '', text.life?.verse ?? '', text.life?.verseRef ?? '']),
+  );
 }
 
 function goJournal(): void {

@@ -1,0 +1,70 @@
+{
+  "id": "noel",
+  "order": 6,
+  "icon": "ill:mission-noel",
+  "traitIcon": "ill:trait-noel",
+  "color": "#c8102e",
+  "season": { "from": "12-21", "to": "01-01" },
+  "chapters": [
+    {
+      "world": "zion",
+      "env": {
+        "sky": ["#0b1240", "#2a3a8a"],
+        "ground": "#3f6e3a",
+        "night": true
+      },
+      "entities": [
+        {
+          "id": "joel",
+          "model": "person",
+          "pos": [-17, -5],
+          "rot": 60,
+          "look": { "tunic": "#2340ff", "accent": "#ffd23f", "hair": "#1b1b1b", "skin": "#7a4a2a", "height": 0.78, "lantern": true }
+        },
+        {
+          "id": "maya",
+          "model": "person",
+          "pos": [16, -10],
+          "rot": -60,
+          "look": { "base": "woman", "tunic": "#ff4f7b", "accent": "#ffffff", "hair": "#2b1a10", "skin": "#8d5524", "height": 0.76, "lantern": true }
+        },
+        {
+          "id": "kofi",
+          "model": "person",
+          "pos": [-3.2, 16.5],
+          "rot": 180,
+          "look": { "tunic": "#00a86b", "accent": "#ffc21a", "hair": "#1b1b1b", "skin": "#5a3520", "height": 0.8, "lantern": true }
+        },
+        {
+          "id": "lanterne",
+          "model": "lamp",
+          "pos": [2.2, 8.8],
+          "reach": 2.2
+        },
+        {
+          "id": "etoile",
+          "model": "noelstar",
+          "pos": [0, 5.6],
+          "hidden": true
+        }
+      ],
+      "steps": [
+        { "id": "intro", "type": "talk", "target": "gardien", "dialog": "intro" },
+        { "id": "story", "type": "scroll", "scroll": "story" },
+        { "id": "trait", "type": "trait" },
+        { "id": "plan", "type": "scene", "dialog": "plan" },
+        {
+          "id": "lanterns",
+          "type": "gather",
+          "targets": ["joel", "maya", "kofi"],
+          "zone": "place",
+          "pickupDialogs": { "joel": "joel", "maya": "maya", "kofi": "kofi" },
+          "dialog": "together"
+        },
+        { "id": "light", "type": "interact", "target": "lanterne", "dialog": "light" },
+        { "id": "star", "type": "scene", "show": ["etoile"], "dialog": "star" },
+        { "id": "debrief", "type": "talk", "target": "gardien", "dialog": "debrief" }
+      ]
+    }
+  ]
+}

@@ -291,5 +291,20 @@
     "finish": "Terminer la veillée",
     "goodbye": "Merci pour cette belle veillée. Maintenant, allez vivre votre mission ensemble. Que Dieu vous garde !",
     "close": "Éteindre le feu"
+  },
+  "noel": {
+    "dates": "Du 21 décembre au 1er janvier",
+    "heading": "Le défi de Noël",
+    "text": "Jésus est né à Noël pour que tu puisses naître de nouveau. Termine ton année avec lui, et commence la nouvelle avec lui.",
+    "challenge": "Ton défi",
+    "verse": "Le verset de la nouvelle année",
+    "play": "Vivre l'histoire de Noël",
+    "replay": "Revivre l'histoire de Noël",
+    "continue": "Continuer l'histoire de Noël",
+    "listen": "Écouter",
+    "reduce": "Réduire",
+    "open": "Tout afficher",
+    "reduced": "Carte de Noël réduite.",
+    "opened": "Carte de Noël ouverte."
   }
 }

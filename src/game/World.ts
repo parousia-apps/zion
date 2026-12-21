@@ -75,6 +75,7 @@ export class World {
   /** Direction du soleil (bas sur l'horizon : lumière dorée et ombres longues). */
   private readonly sunOffset = new THREE.Vector3(11, 10, 5);
   private readonly villagers: EntityState[] = [];
+  private night = false;
 
   /** Liste des modèles .glb à précharger avant de construire ce monde. */
   static assetsNeeded(def: WorldDef, chapter: ChapterDef): string[] {
@@ -90,6 +91,7 @@ export class World {
     // Le chapitre peut changer le ciel et le sol (la même ville sous l'orage, puis au matin).
     const env = { ...def.environment, ...chapter.env };
     this.radius = env.radius;
+    this.night = !!env.night;
 
     // Ciel : une grande sphère vue de l'intérieur, avec un dégradé par sommet.
     const skyGeo = new THREE.SphereGeometry(180, 16, 12);
@@ -121,6 +123,13 @@ export class World {
     // Lumière de fin d'après-midi : soleil doré assez bas, ciel un peu plus doux.
     this.hemi = new THREE.HemisphereLight(env.sky[1], env.ground, 1.35);
     this.sun = new THREE.DirectionalLight('#ffdcaa', 2.9);
+    if (env.night) {
+      // Clair de lune : ciel bleu nuit, lumière froide, mais assez claire pour bien voir les personnages.
+      this.hemi.color.set('#7f93e0');
+      this.hemi.intensity = 1.05;
+      this.sun.color.set('#b7c6ff');
+      this.sun.intensity = 1.1;
+    }
     this.sun.position.copy(this.sunOffset);
     if (opts.shadows) {
       this.sun.castShadow = true;
@@ -310,14 +319,17 @@ export class World {
         doveCenter: tower ? new THREE.Vector3(tower.pos[0], 0, tower.pos[1]) : undefined,
         flowerSpots,
         sunColor: '#ffdcaa',
+        night: this.night,
       },
       this.sunOffset,
     );
     // Halos autour des sources de lumière : la présence de la lumière dans la cité.
     for (const p of this.def.props) {
       const at = new THREE.Vector3(p.pos[0], 0, p.pos[1]);
-      if (p.model === 'lamp') this.atmosphere.addLight(at.setY(2.15), '#ffb347', 1.6);
-      if (p.model === 'tower') this.atmosphere.addLight(at.setY(9.9), '#ffc04d', 7);
+      const k = this.night ? 2 : 1;
+      if (p.model === 'lamp') this.atmosphere.addLight(at.setY(2.15), '#ffb347', 1.6 * k);
+      if (p.model === 'tower') this.atmosphere.addLight(at.setY(9.9), '#ffc04d', 7 * k);
+      if (this.night && p.model === 'house') this.atmosphere.addLight(at.setY(1.6), '#ffb347', 2.6);
       if (p.model === 'stage') this.atmosphere.addLight(at.add(new THREE.Vector3(0, 3.3, -1.8)), '#ffd6f0', 6);
     }
     this.root.add(this.atmosphere.root);

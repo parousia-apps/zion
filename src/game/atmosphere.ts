@@ -21,6 +21,8 @@ export interface AtmosphereOptions {
   flowerSpots: THREE.Vector3[];
   /** Couleur chaude du soleil. */
   sunColor: string;
+  /** Nuit : une lune et des étoiles à la place du soleil et des nuages. */
+  night?: boolean;
 }
 
 /* ------------------------------------------------------------------ */
@@ -92,11 +94,22 @@ export class Atmosphere {
   private readonly halos: THREE.Sprite[] = [];
   private readonly flyers: Flyer[] = [];
   private dust: THREE.Points | null = null;
+  private stars: THREE.Points | null = null;
   private readonly disposables: (THREE.BufferGeometry | THREE.Material)[] = [];
 
   constructor(private readonly opts: AtmosphereOptions, sunDirection: THREE.Vector3) {
     // Soleil : un disque lumineux et son grand halo, loin dans le ciel.
     const sunPos = sunDirection.clone().normalize().multiplyScalar(150);
+    if (opts.night) {
+      const moon = halo('#c9d6ff', 34, 0.6);
+      moon.position.copy(sunPos);
+      const moonCore = halo('#ffffff', 9, 1);
+      moonCore.position.copy(sunPos);
+      this.root.add(moon, moonCore);
+      this.buildStars(opts.low ? 260 : 520);
+      if (!opts.calm && !opts.low) this.buildDust('#ffd27a');
+      return;
+    }
     const sun = halo('#fff4d6', 60, 1);
     sun.position.copy(sunPos);
     const sunCore = halo('#ffffff', 16, 1);
@@ -123,6 +136,32 @@ export class Atmosphere {
     if (!opts.calm) this.buildButterflies(opts.flowerSpots.slice(0, opts.low ? 3 : 6));
   }
 
+  /** Ciel étoilé : des points lumineux sur la moitié haute de la sphère du ciel. */
+  private buildStars(count: number) {
+    const pos = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const h = 0.12 + Math.random() * 0.88;
+      const r = Math.sqrt(1 - h * h);
+      pos.set([Math.cos(a) * r * 140, h * 140, Math.sin(a) * r * 140], i * 3);
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const mat = new THREE.PointsMaterial({
+      map: glowTexture(),
+      color: '#fff8e1',
+      size: 2.6,
+      transparent: true,
+      opacity: 0.95,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      fog: false,
+    });
+    this.disposables.push(geo, mat);
+    this.stars = new THREE.Points(geo, mat);
+    this.root.add(this.stars);
+  }
+
   /** Ajoute un halo lumineux qui « respire » doucement (torches, brasero, lumières). */
   addLight(position: THREE.Vector3, color: string, size: number) {
     const h = halo(color, size, 0.7);
@@ -131,7 +170,7 @@ export class Atmosphere {
     this.root.add(h);
   }
 
-  private buildDust() {
+  private buildDust(color = '#ffe7a8') {
     const count = 160;
     const pos = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) {
@@ -141,7 +180,7 @@ export class Atmosphere {
     geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     const mat = new THREE.PointsMaterial({
       map: glowTexture(),
-      color: '#ffe7a8',
+      color,
       size: 0.12,
       transparent: true,
       opacity: 0.7,
@@ -218,6 +257,10 @@ export class Atmosphere {
       }
     }
     for (const f of this.flyers) f.update(dt, t);
+    if (this.stars && !this.opts.calm) {
+      (this.stars.material as THREE.PointsMaterial).opacity = 0.8 + Math.sin(t * 1.3) * 0.15;
+      this.stars.position.set(player.x, 0, player.z);
+    }
     if (this.dust) {
       // La poussière suit le joueur et monte lentement, comme dans un rayon de soleil.
       this.dust.position.set(player.x, 0, player.z);
