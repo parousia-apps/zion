@@ -269,16 +269,6 @@ Vercel, onglet **Analytics**, cliquer sur **Enable**, puis redéployer.
 
 ---
 
-## Monétiser sans trahir la mission (pistes)
-
-- Garder le jeu **gratuit, sans publicité ni pistage** : c'est un gage de confiance pour
-  les parents et les églises.
-- **Dons** (bouton « Soutenir le projet » dans les crédits) ou mécénat d'églises et d'associations.
-- **Licences pour églises et écoles** : version avec livret d'animation, fiches pour
-  l'école du dimanche, impression des cartes « traits du Christ ».
-- **Nouvelles missions et langues financées** par une communauté (financement participatif).
-- **Produits dérivés pédagogiques** : coloriages, cartes, livret de discussion en famille.
-
 ## Limites connues
 
 - La qualité de la voix dépend de l'appareil (voir les astuces dans Réglages › Lecture).
