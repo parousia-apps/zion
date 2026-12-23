@@ -272,7 +272,8 @@ Vercel, onglet **Analytics**, cliquer sur **Enable**, puis redéployer.
 ## Limites connues
 
 - La qualité de la voix dépend de l'appareil (voir les astuces dans Réglages › Lecture).
-- Pas de mode hors ligne (PWA) pour l'instant : il faut une connexion au premier chargement.
+- Sans connexion, le jeu marche après une première visite, mais seuls les voix et les chants
+  déjà écoutés sont gardés sur l'appareil.
 - Les personnages viennent de modèles modernes rhabillés en code : de près, les tuniques
   restent simples (pas de tissu animé).
 - Testé dans Chrome et dans un téléphone émulé ; à vérifier sur de vrais téléphones,
