@@ -1,7 +1,7 @@
 import { DAILY_QUESTS } from '../content';
 import { questText, t, typo } from '../core/i18n';
 import { persist, save } from '../core/save';
-import { now, season, untilTomorrow, type Season, type SeasonDay } from '../core/season';
+import { now, pastSeason, season, untilTomorrow, type Season, type SeasonDay } from '../core/season';
 import { audio } from '../core/audio';
 import { speech } from '../core/speech';
 import { $, announce, esc } from './dom';
@@ -11,6 +11,7 @@ type Play = (questId: string) => void;
 type State = 'done' | 'today' | 'open' | 'locked';
 
 let selected: string | null = null;
+let reopened = false;
 let ticking = 0;
 let tick: () => void = () => {};
 // Un téléphone en veille arrête les minuteurs : au réveil, on regarde si le jour a changé.
@@ -116,21 +117,27 @@ function levels(): string {
 
 export function renderSeason(play: Play): void {
   const box = $('season-card');
-  const s = season();
+  const s = season() ?? pastSeason();
   box.hidden = !s;
   window.clearInterval(ticking);
   tick = () => {};
   if (!s) return;
+  box.classList.toggle('relive', !!s.over && !reopened);
+  if (s.over && !reopened) {
+    renderRelive(box, play);
+    return;
+  }
 
-  const current = s.days.find((d) => d.quest.id === selected) ?? s.today;
-  const missed = s.days.some((d) => stateOf(d) === 'open');
+  const current = s.days.find((d) => d.quest.id === selected) ?? s.today ?? (s.over ? (s.days.find((d) => stateOf(d) !== 'done') ?? s.days[0]) : undefined);
+  const missed = !s.over && s.days.some((d) => stateOf(d) === 'open');
+  const heading = t(s.over ? 'daily.relive' : 'daily.heading');
   const view = panel(s, current);
   const message = (current && stateOf(current) !== 'locked' && questText(current.quest.id).daily?.card) || t('noel.text');
-  const reduced = save.settings.seasonReduced;
+  const reduced = !s.over && save.settings.seasonReduced;
   box.classList.toggle('reduced', reduced);
   box.innerHTML = `
     <div class="season-top">
-      <h3 id="season-heading" class="season-heading">${esc(t('daily.heading'))}</h3>
+      <h3 id="season-heading" class="season-heading">${esc(heading)}</h3>
       <p class="season-dates">${esc(typo(current ? dayName(current) : t('daily.range')))}</p>
       ${garland(s, current?.quest.id ?? null)}
     </div>
@@ -164,7 +171,7 @@ export function renderSeason(play: Play): void {
     box.querySelector<HTMLButtonElement>('.season-actions [data-play]')?.focus({ preventScroll: true });
   });
   const more = reduced ? [] : [...view.more, message, ...(missed ? [t('daily.missed')] : [])];
-  box.querySelector('[data-listen]')?.addEventListener('click', () => speech.speak([t('daily.heading'), ...view.speech, ...more]));
+  box.querySelector('[data-listen]')?.addEventListener('click', () => speech.speak([heading, ...view.speech, ...more]));
   box.querySelectorAll<HTMLButtonElement>('.level').forEach((b) =>
     b.addEventListener('click', () => {
       save.settings.level = b.dataset.level as 'petit' | 'grand';
@@ -176,12 +183,34 @@ export function renderSeason(play: Play): void {
     }),
   );
   box.querySelector<HTMLButtonElement>('.season-toggle')!.addEventListener('click', () => {
-    save.settings.seasonReduced = !reduced;
+    if (s.over) reopened = false;
+    else save.settings.seasonReduced = !reduced;
     persist();
     renderSeason(play);
-    box.querySelector<HTMLButtonElement>('.season-toggle')!.focus({ preventScroll: true });
+    box.querySelector<HTMLButtonElement>('.season-toggle, [data-relive]')!.focus({ preventScroll: true });
     announce(t(reduced ? 'daily.opened' : 'daily.reduced'));
   });
+  keepTime(box, () => renderSeason(play));
+}
+
+function renderRelive(box: HTMLElement, play: Play): void {
+  box.classList.remove('reduced');
+  box.innerHTML = `
+    <div class="season-top">
+      <h3 id="season-heading" class="season-heading">${esc(t('daily.relive'))}</h3>
+      <p class="relive-text">${esc(typo(t('daily.reliveText')))}</p>
+      <div class="season-actions">
+        <button type="button" class="btn btn-primary" data-relive>${esc(t('daily.reliveStart'))}</button>
+        <button type="button" class="btn btn-light btn-small" data-listen><span aria-hidden="true">🔊</span> ${esc(t('daily.listen'))}</button>
+      </div>
+    </div>`;
+  box.querySelector('[data-relive]')!.addEventListener('click', () => {
+    reopened = true;
+    renderSeason(play);
+    box.querySelector<HTMLButtonElement>('.season-actions [data-play]')?.focus({ preventScroll: true });
+    announce(t('daily.opened'));
+  });
+  box.querySelector('[data-listen]')!.addEventListener('click', () => speech.speak([t('daily.relive'), t('daily.reliveText')]));
   keepTime(box, () => renderSeason(play));
 }
 
@@ -201,7 +230,7 @@ function keepTime(root: HTMLElement, onNewDay: () => void): void {
 
 export function renderDailyEnd(questId: string, play: Play): string[] {
   const box = $('end-daily');
-  const s = season();
+  const s = season() ?? pastSeason();
   const day = s?.days.find((d) => d.quest.id === questId);
   box.hidden = !s || !day;
   if (!s || !day) return [];
@@ -210,16 +239,21 @@ export function renderDailyEnd(questId: string, play: Play): string[] {
   const waiting = s.today && !day.isToday && stateOf(s.today) !== 'done' ? s.today : undefined;
   const next = tomorrow(s);
   const allDone = s.days.every((d) => stateOf(d) === 'done');
+  const at = s.days.indexOf(day);
+  const following = s.over ? [...s.days.slice(at + 1), ...s.days.slice(0, at)].find((d) => stateOf(d) !== 'done') : undefined;
+  const go = waiting ?? following;
   const spoken = [lit];
   let body = '';
-  if (waiting) {
-    spoken.push(t('daily.todayWaits'));
-    body = `<div class="come-back"><h4>${esc(typo(t('daily.todayWaits')))}</h4><p>${esc(typo(questText(waiting.quest.id).title))}</p><button type="button" class="btn btn-primary" data-play="${waiting.quest.id}">${esc(t('daily.play'))}</button></div>`;
+  if (s.over) reopened = true;
+  if (go) {
+    const call = t(waiting ? 'daily.todayWaits' : 'daily.nextMission');
+    spoken.push(call);
+    body = `<div class="come-back"><h4>${esc(typo(call))}</h4><p>${esc(typo(questText(go.quest.id).title))}</p><button type="button" class="btn btn-primary" data-play="${go.quest.id}">${esc(t('daily.play'))}</button></div>`;
   } else if (next) {
     spoken.push(t('daily.back'), questText(next.quest.id).daily?.tease ?? '');
     body = comeBack(s);
   } else if (!s.next) {
-    const message = t(allDone ? 'daily.allDone' : 'daily.happy');
+    const message = t(s.over ? 'daily.reliveDone' : allDone ? 'daily.allDone' : 'daily.happy');
     spoken.push(message);
     body = `<div class="come-back"><p>${esc(typo(message))}</p></div>`;
   }

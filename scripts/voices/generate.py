@@ -217,7 +217,7 @@ def build_phrases(lang, quest_files):
                 'where.followTouch', 'where.followKeys', 'noel.text',
                 *(f'games.{k}' for k in ['wrong', 'orderPictures', 'orderWords', 'pairsHelp', 'pairsPeek', 'pairsDone',
                                          'melodyTurn', 'melodyWrong', 'melodyGood', 'prayGiven', 'prayYear', 'praySilence']),
-                *(f'daily.{k}' for k in ['heading', 'soon', 'back', 'missed', 'todayWaits', 'happy', 'allDone', 'levelPetit', 'levelGrand'])]:
+                *(f'daily.{k}' for k in ['heading', 'soon', 'back', 'missed', 'todayWaits', 'happy', 'allDone', 'relive', 'reliveText', 'nextMission', 'reliveDone', 'levelPetit', 'levelGrand'])]:
         items.append((tr(key), narrator))
     for key in ['veillee.welcome', 'veillee.activityIntro', 'veillee.prayerIntro', 'veillee.challengeIntro',
                 'veillee.goodbye', 'life.keeperAsks', 'journal.keeper', 'journal.encourage', 'give.hintNeed', 'give.hintWho',

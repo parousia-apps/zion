@@ -730,6 +730,42 @@ html.hc .life-ref { color: var(--gold); }
   .end-daily { margin-inline: -0.7rem; padding-inline: 0.4rem; }
   .end-daily .come-back { margin-inline: 0.4rem; }
 }
+/* Décor de Noël (ui/Christmas.ts) */
+.noel-snow { position: fixed; left: 0; top: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.noel-garland { position: absolute; left: 0; top: 0; width: 100%; height: 0; z-index: -1; pointer-events: none; }
+.noel-garland svg { display: block; overflow: visible; animation: garland-in 0.9s cubic-bezier(0.2, 1.2, 0.4, 1) both; }
+@keyframes garland-in { from { transform: translateY(-110px); } }
+.screen-title > .noel-snow, .screen-title > .noel-garland { z-index: 1; }
+.screen-game > :is(.noel-snow, .noel-garland) { pointer-events: none; }
+.screen-game.no-snow > .noel-snow { display: none; }
+html.noel .screen { isolation: isolate; }
+html.noel .screen:not(.screen-game) { padding-top: calc(60px + env(safe-area-inset-top)); }
+html.noel .screen-title { padding-top: 48px; }
+html.noel .moon { display: none; }
+#noel-scene { overflow: visible; }
+html.noel :is(.tagline, .stories-intro, .setup-intro) { text-shadow: 0 0 3px #1c2170, 0 0 5px #1c2170, 0 0 8px #1c2170, 0 0 12px #1c2170; }
+.noel-swag { animation: garland-sway 4.5s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -1.3s); }
+@keyframes garland-sway { from { transform: rotate(-0.7deg) translateY(0); } to { transform: rotate(0.7deg) translateY(2px); } }
+.noel-ball { animation: sway 2.6s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -0.8s); }
+.noel-light { animation: noel-blink 2.4s ease-in-out infinite; animation-delay: calc(var(--i) * -0.6s); }
+@keyframes noel-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+.noel-star { transform-box: fill-box; transform-origin: center; animation: noel-star 3s ease-in-out infinite; }
+@keyframes noel-star { 50% { transform: scale(1.18); } }
+.noel-beam { opacity: 0.2; animation: noel-beam 3s ease-in-out infinite; }
+@keyframes noel-beam { 50% { opacity: 0.36; } }
+@media (min-aspect-ratio: 6/5) { .noel-creche { transform: translateX(170px); } .noel-tower { display: none; } }
+@media (min-aspect-ratio: 2/1) { .noel-roofs { display: none; } }
+@media (max-height: 500px) { #noel-scene { display: none; } }
+@media (max-width: 480px) { html:not([data-text='m']) #noel-scene { display: none; } }
+.noel-walk { animation: noel-walk 38s cubic-bezier(0.3, 0.3, 0.5, 1) both; }
+@keyframes noel-walk { from { transform: translateX(-560px); } }
+.noel-step { transform-box: fill-box; transform-origin: 50% 100%; animation: noel-step 0.7s ease-in-out 54 alternate; animation-delay: calc(var(--i) * -0.23s); }
+@keyframes noel-step { from { transform: rotate(-1.4deg); } to { transform: rotate(1.4deg) translateY(-3px); } }
+
+.season-card.relive .season-top { padding-bottom: 1.4rem; }
+.relive-text { max-width: 34rem; margin: 0.6rem auto 1rem; font-size: 1.15rem; }
+.season-card.relive .season-actions { justify-content: center; }
+
 html.hc .season-card, html.hc .end-daily { background: #000; border-color: #ff0; }
 html.hc .season-heading { background: none; color: #ff0; }
 html.hc .season-panel { border: 2px solid #fff; }

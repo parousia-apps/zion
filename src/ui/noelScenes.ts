@@ -118,6 +118,11 @@ const basin = (x: number, y: number, s = 1) =>
 const stable = (x: number, y: number, s = 1) =>
   at(x, y, s, false, `<rect x="-48" y="-46" width="96" height="46" fill="#3e2410"/><path d="M-48,0 V-46 M48,0 V-46" stroke="#a9672f" stroke-width="6"/><path d="M-60,-40 L0,-74 L60,-40" stroke="${C.gold}" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M-48,-46 L0,-72 L48,-46 Z" fill="#5d3a1a"/>`);
 
+export const mage = (x: number, y: number, s: number, i: number) => camel(x, y, s, MAGES[i]);
+
+export const creche = (x: number, y: number, s: number) =>
+  at(x, y, s, false, stable(0, 0) + kneel(-26, 0, MARY) + kneel(26, 0, { ...JOSEPH, flip: true }) + manger(0, 0, 0.8) + sheep(-62, 4, 0.9) + sheep(64, 5, 0.8, true));
+
 const dunes = (a: string, b: string) => `<path d="M0,100 Q50,76 104,96 Q150,110 200,86 V140 H0 Z" fill="${a}"/><path d="M0,120 Q60,102 120,118 Q160,126 200,112 V140 H0 Z" fill="${b}"/>`;
 
 const dream = (x: number, y: number, r: number, inner: string, tail = -1) =>

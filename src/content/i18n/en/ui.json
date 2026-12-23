@@ -383,6 +383,11 @@
     "open": "Show everything",
     "reduced": "Card reduced.",
     "opened": "Card opened.",
+    "relive": "Relive the Christmas challenge",
+    "reliveText": "The ten Christmas missions are still waiting for you. Pick a lantern and go at your own pace.",
+    "reliveStart": "Relive the challenge",
+    "nextMission": "The next mission is waiting for you.",
+    "reliveDone": "Your ten lanterns are shining. Jesus is with you every day.",
     "day": {
       "12-23": "December 23",
       "12-24": "December 24",

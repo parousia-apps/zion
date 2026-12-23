@@ -24,6 +24,7 @@ import { MusicPlayer } from './ui/MusicPlayer';
 import { renderFollowup, renderJournal, renderLife } from './ui/Life';
 import { renderDailyEnd, renderGifts, renderSeason } from './ui/Season';
 import { Veillee } from './ui/Veillee';
+import { Christmas } from './ui/Christmas';
 
 /**
  * Point d'entrée : démarrage, navigation entre écrans, réglages.
@@ -32,6 +33,7 @@ import { Veillee } from './ui/Veillee';
  */
 
 const settings = save.settings;
+const christmas = new Christmas(settings);
 let engine: Engine | null = null;
 let game: Game | null = null;
 let currentQuest: string | null = null;
@@ -58,6 +60,7 @@ function applySettings(): void {
   music.setEnabled(settings.music);
   ui.hud.captionsOn = settings.captions;
   engine?.setLowQuality(settings.lowQuality);
+  christmas.refresh();
   persist();
 }
 

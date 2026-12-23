@@ -87,6 +87,7 @@
             <circle class="beacon" cx="600" cy="44" r="16" />
             <path class="hill hill-front" d="M0,330 C260,290 420,350 640,320 C860,290 1020,340 1200,310 L1200,400 L0,400 Z" />
           </svg>
+          <svg id="noel-scene" class="skyline" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice"></svg>
         </div>
         <div class="title-content">
           <h1 id="title-heading" class="logo" aria-label="Zion">
@@ -113,7 +114,7 @@
       <section id="screen-setup" class="screen screen-setup" hidden aria-labelledby="setup-heading">
         <div class="panel">
           <h2 id="setup-heading" tabindex="-1" data-i18n="setup.heading"></h2>
-          <p data-i18n="setup.intro"></p>
+          <p class="setup-intro" data-i18n="setup.intro"></p>
           <div class="setup-grid">
             <button class="toggle-card" data-setting="readAloud" aria-pressed="false">
               <span class="toggle-icon" aria-hidden="true">🔊</span><span data-i18n="setup.readAloud"></span>

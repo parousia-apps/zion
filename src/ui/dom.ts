@@ -36,9 +36,16 @@ export function announce(message: string): void {
 
 const SCREENS = ['screen-title', 'screen-setup', 'screen-stories', 'screen-journal', 'screen-game', 'screen-end'];
 
+let shown = SCREENS[0];
+let afterShow: () => void = () => {};
+export const currentScreen = (): string => shown;
+export const onScreen = (fn: () => void): void => void (afterShow = fn);
+
 /** Affiche un écran et met le focus sur son titre (ou l'élément donné). */
 export function showScreen(id: string, focus?: HTMLElement): void {
   for (const s of SCREENS) $(s).hidden = s !== id;
+  shown = id;
+  afterShow();
   const target = focus ?? $(id).querySelector<HTMLElement>('h1, h2');
   target?.focus({ preventScroll: true });
 }

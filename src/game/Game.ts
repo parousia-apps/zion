@@ -1,12 +1,13 @@
 import * as THREE from 'three';
 import type { DialogLine, QuestDef, QuestText, SoundName } from '../types';
 import { QuestRunner, TRAIT_KEY, gameKey, scrollKey, type RunnerAction } from '../quest/QuestRunner';
-import { getWorld } from '../content';
+import { DAILY_QUESTS, getWorld } from '../content';
 import { questText, t, typo, worldText } from '../core/i18n';
 import { audio } from '../core/audio';
 import { music } from '../core/music';
 import { speech } from '../core/speech';
 import { persist, save } from '../core/save';
+import { season } from '../core/season';
 import type { Settings } from '../core/settings';
 import { $, announce, fadeThrough } from '../ui/dom';
 import type { Hud } from '../ui/Hud';
@@ -358,7 +359,7 @@ export class Game {
         return;
       case 'dialog': {
         const lines = this.text.dialogs[a.key];
-        if (lines) await this.playLines(lines);
+        if (lines) await this.playLines(this.inSeason(a.key, lines));
         this.handle(this.runner.done(a.key));
         return;
       }
@@ -454,6 +455,13 @@ export class Game {
     this.showObjective();
   }
 
+  /** Hors saison, Ezra ne dit plus « jusqu'au premier janvier » (sa première réplique) ni « Reviens demain » (sa dernière). */
+  private inSeason(key: string, lines: DialogLine[]): DialogLine[] {
+    if (!this.def.day || season()) return lines;
+    if (key === 'intro' && this.def === DAILY_QUESTS[0]) return lines.slice(1);
+    return key === 'demain' && this.def !== DAILY_QUESTS[DAILY_QUESTS.length - 1] ? lines.slice(0, -1) : lines;
+  }
+
   private async playLines(lines: DialogLine[]): Promise<void> {
     this.ui.hud.setAction(null);
     this.ui.hud.hideToast();
@@ -509,6 +517,7 @@ export class Game {
       const player = this.player;
       this.effects = new Effects(this.world, () => player.position, this.calm, this.settings.lowQuality, (key) => this.ui.hud.caption(t(key)));
       if (chapter.weather) this.effects.setWeather(chapter.weather);
+      $('screen-game').classList.toggle('no-snow', !!chapter.weather || !!wdef.souvenir);
       this.world.applyHistory(this.runner.historyInChapter());
       this.names = {
         narrator: t('dialog.narrator'),
