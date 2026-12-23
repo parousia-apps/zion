@@ -1,0 +1,304 @@
+{
+  "title": "Une année avec Jésus",
+  "summary": "Une année toute neuve commence ! Comme Josué devant le Jourdain, avance avec courage : Dieu est avec toi.",
+  "reference": "Josué 1, 3 et 4",
+  "daily": {
+    "learn": "Aujourd'hui, j'apprends à commencer l'année avec courage, parce que Dieu est avec moi.",
+    "gift": "ma nouvelle année",
+    "tease": "Josué avait un grand voyage devant lui, comme toi avec cette année. Que lui a dit Dieu ?",
+    "card": "Bonne année ! Jésus est venu pour que tu puisses naître de nouveau : vis chaque jour de cette année avec lui."
+  },
+  "trait": {
+    "name": "Toujours avec nous",
+    "description": "Emmanuel veut dire « Dieu avec nous ». Jésus n'est pas venu seulement pour un jour de Noël : il reste avec nous chaque jour de l'année.",
+    "jesus": "Jésus a promis à ses amis : « Je suis avec vous tous les jours, jusqu'à la fin du monde. »",
+    "jesusRef": "Matthieu 28.20"
+  },
+  "names": {},
+  "objectives": {
+    "bonjour": "Va voir Ezra, le Gardien, près de la crèche.",
+    "retour": "Rapporte les quatre pierres à Ezra, près de la crèche.",
+    "approche": "Approche-toi de la crèche pour prier."
+  },
+  "dialogs": {
+    "intro": [
+      {
+        "who": "gardien",
+        "text": "Bonne année, petit veilleur ! Regarde : le soleil se lève sur Zion, et sur une année toute neuve.",
+        "audio": "/audio/fr/noel-01/intro-0-be33a419.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Et le plus beau, c'est que Jésus peut te donner un cœur tout neuf pour la vivre.",
+        "audio": "/audio/fr/noel-01/intro-1-4d99164b.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Personne ne sait encore ce qu'elle nous réserve. Josué non plus ne savait pas. Écoute ce que Dieu lui a dit.",
+        "audio": "/audio/fr/noel-01/intro-2-e5346c0a.mp3"
+      }
+    ],
+    "raconte": [
+      {
+        "who": "gardien",
+        "text": "Le savais-tu ? En hébreu, Josué et Jésus portent le même nom. Il veut dire : « l'Éternel sauve ».",
+        "audio": "/audio/fr/noel-01/raconte-0-0ee281cc.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "À toi de raconter ! Remets l'histoire de Josué dans l'ordre.",
+        "audio": "/audio/fr/noel-01/raconte-1-34a2a34a.mp3"
+      }
+    ],
+    "pierres": [
+      {
+        "who": "gardien",
+        "text": "Faisons comme Josué ! Quatre grosses pierres t'attendent dans la ville, pour ne pas oublier tes dix jours avec Jésus.",
+        "audio": "/audio/fr/noel-01/pierres-0-15650227.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Attention, ces énigmes sont les plus difficiles !",
+        "audio": "/audio/fr/noel-01/pierres-1-9166333d.mp3"
+      }
+    ],
+    "pierre_oui": [
+      {
+        "who": "narrator",
+        "text": "Une belle pierre ! Elle nous rappelle le oui de Marie, et la place que tu as faite à Jésus.",
+        "audio": "/audio/fr/noel-01/pierre_oui-0-1c0ebcbd.mp3"
+      }
+    ],
+    "pierre_joie": [
+      {
+        "who": "narrator",
+        "text": "Une pierre toute ronde ! Elle nous rappelle la joie des bergers, et l'étoile des mages.",
+        "audio": "/audio/fr/noel-01/pierre_joie-0-f133a2fb.mp3"
+      }
+    ],
+    "pierre_vie": [
+      {
+        "who": "narrator",
+        "text": "Une pierre bien lourde ! Elle nous rappelle que tu appartiens à Dieu, et que Jésus te donne une vie nouvelle.",
+        "audio": "/audio/fr/noel-01/pierre_vie-0-424f2969.mp3"
+      }
+    ],
+    "pierre_merci": [
+      {
+        "who": "narrator",
+        "text": "La dernière pierre ! Elle nous rappelle de prier, de servir, et de dire merci.",
+        "audio": "/audio/fr/noel-01/pierre_merci-0-c5df9496.mp3"
+      }
+    ],
+    "retour": [
+      {
+        "who": "gardien",
+        "text": "Quatre pierres, et mille souvenirs ! Quand on te demandera : « Que veulent dire ces pierres ? », raconte ce que Dieu a fait.",
+        "audio": "/audio/fr/noel-01/retour-0-efa467e8.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Et voici la parole que Dieu a donnée à Josué. Elle est pour toi aussi, toute l'année. Remets-la dans l'ordre !",
+        "audio": "/audio/fr/noel-01/retour-1-36d591b0.mp3"
+      }
+    ],
+    "fete": [
+      {
+        "who": "creche_berger_b",
+        "text": "Bonne année à tous !",
+        "fx": "celebrate",
+        "audio": "/audio/fr/noel-01/fete-0-1ed112c8.mp3"
+      },
+      {
+        "who": "creche_mage_encens",
+        "text": "Dans toutes les langues, disons merci à Dieu !",
+        "audio": "/audio/fr/noel-01/fete-1-fc9b4af8.mp3"
+      },
+      {
+        "who": "creche_marie",
+        "text": "Jésus est avec toi aujourd'hui, demain, et tous les jours.",
+        "audio": "/audio/fr/noel-01/fete-2-81a1b9ab.mp3"
+      }
+    ],
+    "demain": [
+      {
+        "who": "gardien",
+        "text": "Voilà, nos dix jours sont passés. Mais ton aventure avec Jésus ne fait que commencer.",
+        "audio": "/audio/fr/noel-01/demain-0-1a72cb9d.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Tu sais maintenant ce que veut dire naître de nouveau. Garde cette bonne nouvelle dans ton cœur, et raconte-la autour de toi !",
+        "audio": "/audio/fr/noel-01/demain-1-86d9e7b1.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Parle-lui chaque matin, comme tu l'as appris. Et reviens à Zion quand tu veux : d'autres missions t'attendent !",
+        "audio": "/audio/fr/noel-01/demain-2-8dfdb710.mp3"
+      }
+    ]
+  },
+  "scrolls": {
+    "histoire": {
+      "title": "Josué, sois courageux",
+      "reference": "Josué 1, 3 et 4",
+      "panels": [
+        {
+          "icon": "ill:jos-adieu",
+          "text": "Moïse, le grand chef du peuple de Dieu, était mort. C'était maintenant à Josué de conduire tout le monde vers un pays nouveau.",
+          "audio": "/audio/fr/noel-01/scroll-histoire-0-8f63d2ff.mp3"
+        },
+        {
+          "icon": "ill:jos-promesse",
+          "text": "Dieu lui dit : « Sois fort et courageux ! Je serai avec toi, comme j'ai été avec Moïse. Je ne t'abandonnerai pas. »",
+          "audio": "/audio/fr/noel-01/scroll-histoire-1-5334fe62.mp3"
+        },
+        {
+          "icon": "ill:jos-demain",
+          "text": "Devant eux, un grand fleuve barrait la route : le Jourdain. Josué dit au peuple : « Consacrez-vous à Dieu, car demain, il fera des merveilles parmi vous. »",
+          "audio": "/audio/fr/noel-01/scroll-histoire-2-23957c7a.mp3"
+        },
+        {
+          "icon": "ill:jos-jourdain",
+          "text": "Le lendemain, les prêtres avancèrent. Dès que leurs pieds touchèrent l'eau, le fleuve s'arrêta, et tout le peuple passa à pied sec !",
+          "audio": "/audio/fr/noel-01/scroll-histoire-3-341af0bf.mp3"
+        },
+        {
+          "icon": "ill:jos-pierres",
+          "text": "Josué fit ramasser douze pierres au milieu du fleuve. « Quand vos enfants demanderont ce qu'elles veulent dire, vous leur raconterez ce que Dieu a fait. »",
+          "audio": "/audio/fr/noel-01/scroll-histoire-4-cbddc9c3.mp3"
+        }
+      ]
+    }
+  },
+  "riddles": {
+    "lieu_tonneaux": {
+      "clue": "Nous avons le ventre rond et la peau en bois. On nous a rangés à côté du marché.",
+      "hint": "Ce sont les tonneaux, à gauche de la fontaine, près du marché.",
+      "icon": "pic:pierre"
+    },
+    "lieu_ble": {
+      "clue": "J'étais vert, je suis devenu doré. Sans moi, pas de pain !",
+      "hint": "C'est le champ de blé, juste en bas de la crèche.",
+      "icon": "pic:pierre"
+    },
+    "lieu_palmier": {
+      "clue": "J'ai un très long cou, et le vent me décoiffe. Pourtant, je ne tombe jamais.",
+      "hint": "C'est le palmier, en haut à droite de la ville.",
+      "icon": "pic:pierre"
+    },
+    "lieu_scene": {
+      "clue": "On danse sur mon dos, on joue du tambour, et ça ne me fait même pas mal.",
+      "hint": "C'est la scène de la fête, tout en haut de la ville.",
+      "icon": "pic:pierre"
+    }
+  },
+  "orders": {
+    "josue": {
+      "question": "Raconte l'histoire de Josué",
+      "hint": "Dieu fait d'abord une promesse, puis le peuple se prépare. Les pierres viennent à la fin.",
+      "items": [
+        {
+          "icon": "ill:jos-adieu",
+          "text": "Josué devient le chef"
+        },
+        {
+          "icon": "ill:jos-promesse",
+          "text": "Dieu promet d'être avec lui"
+        },
+        {
+          "icon": "ill:jos-demain",
+          "text": "Le peuple se consacre à Dieu"
+        },
+        {
+          "icon": "ill:jos-jourdain",
+          "text": "Le fleuve s'arrête"
+        },
+        {
+          "icon": "ill:jos-pierres",
+          "text": "Douze pierres pour se souvenir"
+        }
+      ]
+    },
+    "parole": {
+      "question": "Remets dans l'ordre la parole de Dieu",
+      "hint": "Dieu dit d'abord d'être courageux, puis de ne pas avoir peur, et enfin pourquoi.",
+      "items": [
+        {
+          "icon": "pic:parchemin",
+          "text": "Ne t'ai-je pas donné cet ordre :"
+        },
+        {
+          "icon": "pic:force",
+          "text": "Fortifie-toi et prends courage ?"
+        },
+        {
+          "icon": "pic:paix",
+          "text": "Ne t'effraie point et ne t'épouvante point,"
+        },
+        {
+          "icon": "pic:mains",
+          "text": "car l'Éternel, ton Dieu, est avec toi"
+        },
+        {
+          "icon": "pic:chemin",
+          "text": "dans tout ce que tu entreprendras."
+        }
+      ]
+    }
+  },
+  "prayers": {
+    "nouvelle": {
+      "intro": "Le jour se lève. Allume la bougie, et donne ta nouvelle année à Jésus.",
+      "lines": [
+        "Seigneur, voici ma nouvelle année.",
+        "Tu es venu pour que je puisse naître de nouveau : je choisis de vivre avec toi.",
+        "Je ne sais pas ce qu'elle me réserve, mais toi, tu le sais déjà.",
+        "Quand j'aurai peur, donne-moi du courage.",
+        "Conduis mes pas, jour après jour.",
+        "Avec ma famille, je veux te servir toute l'année."
+      ],
+      "ask": "Que veux-tu consacrer à Jésus cette année ?",
+      "gifts": [
+        {
+          "icon": "pic:soleil",
+          "text": "Mes matins, pour lui parler"
+        },
+        {
+          "icon": "pic:ecole",
+          "text": "Mon école et mon travail"
+        },
+        {
+          "icon": "pic:famille",
+          "text": "Ma famille et mes amis"
+        },
+        {
+          "icon": "pic:etoile",
+          "text": "Mes rêves"
+        }
+      ],
+      "months": "Et maintenant, donne-lui toute ton année : touche les douze mois, l'un après l'autre."
+    }
+  },
+  "ending": {
+    "message": "Je ne connais pas l'avenir, mais je connais celui qui marche avec moi. Jésus est là, tous les jours de l'année.",
+    "reflection": "Qu'est-ce qui me fait un peu peur dans cette nouvelle année ? Et qu'est-ce que j'aimerais vivre avec Jésus ?"
+  },
+  "life": {
+    "bibleRef": "Josué 1, versets 1 à 9",
+    "bibleQuery": "Josué 1:1-9",
+    "bibleWhere": "Josué est le sixième livre de la Bible, juste après le Deutéronome. Cherche le chapitre 1. La traversée du fleuve est aux chapitres 3 et 4.",
+    "bibleQuestion": "Combien de fois Dieu demande-t-il à Josué d'être courageux, dans les versets 6 à 9 ?",
+    "challenge": "Je cherche une petite pierre, j'écris dessus « Dieu est avec moi », et je la pose près de mon lit. Chaque matin, je dis : « Jésus, cette journée est à toi. »",
+    "followup": "Alors, as-tu trouvé ta pierre ? As-tu donné tes matins à Jésus ?",
+    "verse": "Ne t'ai-je pas donné cet ordre : Fortifie-toi et prends courage ? Ne t'effraie point et ne t'épouvante point, car l'Éternel, ton Dieu, est avec toi dans tout ce que tu entreprendras.",
+    "verseRef": "Josué 1.9",
+    "family": [
+      "Pour les petits : combien de pierres Josué a-t-il fait ramasser dans le fleuve ?",
+      "Pour les grands : pourquoi Josué demande-t-il au peuple de se consacrer à Dieu avant de traverser ?",
+      "Pour tous : qu'est-ce que notre famille veut vivre avec Dieu cette année ?"
+    ],
+    "activity": "Chacun choisit une pierre et raconte un souvenir de ce que Dieu a fait. Empilez les pierres dans un coin de la maison. Puis dites ensemble : « Moi et ma maison, nous servirons l'Éternel. »",
+    "prayer": "Seigneur, voici ma nouvelle année. Je ne sais pas ce qu'elle me réserve, mais toi, tu le sais déjà. Quand j'aurai peur, donne-moi du courage. Conduis mes pas, jour après jour. Avec ma famille, je veux te servir toute l'année. Amen."
+  }
+}

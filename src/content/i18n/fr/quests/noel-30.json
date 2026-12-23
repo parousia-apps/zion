@@ -1,0 +1,319 @@
+{
+  "title": "Des mains qui servent",
+  "summary": "Le Roi des rois se met à genoux pour laver les pieds de ses amis. Et toi, qui vas-tu aider ce soir, à Zion ?",
+  "reference": "Jean 13, versets 1 à 17",
+  "daily": {
+    "learn": "Aujourd'hui, j'apprends à aimer avec mes mains.",
+    "gift": "mon aide",
+    "tease": "Jésus va faire une chose que personne n'attendait d'un roi. Prépare tes mains : on aura besoin de toi !",
+    "card": "Un cœur neuf, ça se voit dans les gestes. Aujourd'hui, aime quelqu'un comme Jésus t'aime."
+  },
+  "trait": {
+    "name": "Le service",
+    "description": "Servir, c'est aimer avec ses mains : voir ce dont l'autre a besoin, et l'aider sans rien attendre en retour.",
+    "jesus": "Jésus a lavé les pieds de ses amis, puis il leur a dit : « Je vous ai donné un exemple, pour que vous fassiez comme moi. »",
+    "jesusRef": "Jean 13.15"
+  },
+  "names": {
+    "tobie": "Papi Tobie",
+    "voyageur": "Le voyageur",
+    "couverture": "la couverture",
+    "pain": "le panier de pain",
+    "cruche": "la cruche d'eau",
+    "lanterne": "la lanterne"
+  },
+  "objectives": {
+    "bonjour": "Va voir Ezra, le Gardien, près de la crèche.",
+    "donner": "Quatre personnes ont besoin d'aide. Écoute-les, et apporte à chacune ce qu'il lui faut.",
+    "retour": "Retourne voir Ezra, près de la crèche.",
+    "approche": "Approche-toi de la crèche pour prier."
+  },
+  "dialogs": {
+    "intro": [
+      {
+        "who": "gardien",
+        "text": "Montre-moi tes mains, petit veilleur ! Ce soir, elles vont faire du bien.",
+        "audio": "/audio/fr/noel-30/intro-0-56345c32.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Quand Jésus nous donne un cœur neuf, ça se voit : on a envie d'aimer les autres.",
+        "audio": "/audio/fr/noel-30/intro-1-51f52fdc.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Mais d'abord, regarde ce que Jésus a fait avec les siennes.",
+        "audio": "/audio/fr/noel-30/intro-2-92d74fca.mp3"
+      }
+    ],
+    "besoins": [
+      {
+        "who": "gardien",
+        "text": "Quatre personnes ont besoin d'aide : Tobie, près de la scène, Rebecca, au marché, Tabitha, à la maison de soins, et un voyageur, à la grande porte.",
+        "audio": "/audio/fr/noel-30/besoins-0-926d8b10.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "J'ai posé quatre cadeaux ici, près de la crèche. Écoute bien chaque personne, et apporte-lui ce dont elle a besoin !",
+        "audio": "/audio/fr/noel-30/besoins-1-17461fbf.mp3"
+      }
+    ],
+    "besoin_tobie": [
+      {
+        "who": "tobie",
+        "text": "Ouh là là ! Le vent est frais, ce soir. Je ne sens plus mes épaules.",
+        "audio": "/audio/fr/noel-30/besoin_tobie-0-8e6d3115.mp3"
+      }
+    ],
+    "besoin_rebecca": [
+      {
+        "who": "marchande",
+        "text": "J'ai tout donné aujourd'hui, jusqu'au dernier morceau. Et maintenant, c'est mon ventre qui chante !",
+        "audio": "/audio/fr/noel-30/besoin_rebecca-0-afcd1976.mp3"
+      }
+    ],
+    "besoin_tabitha": [
+      {
+        "who": "soigneuse",
+        "text": "Les malades ont très soif, et je ne peux pas les laisser seuls pour aller au puits.",
+        "audio": "/audio/fr/noel-30/besoin_tabitha-0-71d4916d.mp3"
+      }
+    ],
+    "besoin_voyageur": [
+      {
+        "who": "voyageur",
+        "text": "Ma famille m'attend derrière la colline. Mais la nuit est si noire que je ne vois plus le chemin.",
+        "audio": "/audio/fr/noel-30/besoin_voyageur-0-a4891fa9.mp3"
+      }
+    ],
+    "merci_tobie": [
+      {
+        "who": "tobie",
+        "text": "Oh, une couverture bien chaude ! Tu as vu que j'avais froid. Que Dieu te bénisse, mon enfant.",
+        "audio": "/audio/fr/noel-30/merci_tobie-0-d77658ba.mp3"
+      }
+    ],
+    "merci_rebecca": [
+      {
+        "who": "marchande",
+        "text": "Du pain ! Toute la journée, j'en donne aux autres. Ce soir, c'est toi qui m'en apportes. Merci !",
+        "audio": "/audio/fr/noel-30/merci_rebecca-0-64dac661.mp3"
+      }
+    ],
+    "merci_tabitha": [
+      {
+        "who": "soigneuse",
+        "text": "De l'eau fraîche ! Jésus a dit que même un simple verre d'eau, donné par amour, compte pour lui.",
+        "audio": "/audio/fr/noel-30/merci_tabitha-0-2ab33b7d.mp3"
+      }
+    ],
+    "merci_voyageur": [
+      {
+        "who": "voyageur",
+        "text": "Une lanterne ! Grâce à toi, je serai chez moi avant minuit. Je prierai pour toi en marchant.",
+        "audio": "/audio/fr/noel-30/merci_voyageur-0-066a2cc0.mp3"
+      }
+    ],
+    "pas_ca": [
+      {
+        "who": "narrator",
+        "text": "C'est gentil ! Mais ce n'est pas ce dont cette personne a besoin. Écoute-la encore.",
+        "audio": "/audio/fr/noel-30/pas_ca-0-e354df66.mp3"
+      }
+    ],
+    "retour": [
+      {
+        "who": "gardien",
+        "text": "Tu as vu leurs sourires ? Tes mains ont parlé de Jésus, mieux que de longs discours.",
+        "audio": "/audio/fr/noel-30/retour-0-cd22c17e.mp3"
+      },
+      {
+        "who": "narrator",
+        "text": "Des habitants ont posé un panier plein de fruits devant la crèche, pour ceux qui ont faim.",
+        "audio": "/audio/fr/noel-30/retour-1-a8f462c1.mp3"
+      }
+    ],
+    "demain": [
+      {
+        "who": "gardien",
+        "text": "Repose tes mains, petit veilleur. Elles ont beaucoup aimé aujourd'hui.",
+        "audio": "/audio/fr/noel-30/demain-0-c2a78246.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Demain, c'est le dernier jour de l'année. Reviens demain : nous dirons merci, et les cloches sonneront !",
+        "audio": "/audio/fr/noel-30/demain-1-a6a19f84.mp3"
+      }
+    ]
+  },
+  "scrolls": {
+    "histoire": {
+      "title": "Le Roi à genoux",
+      "reference": "Jean 13, versets 1 à 17",
+      "panels": [
+        {
+          "icon": "ill:pieds-table",
+          "text": "C'était le dernier repas de Jésus avec ses amis, avant de donner sa vie. Il les aimait, et il voulait leur montrer jusqu'où allait son amour.",
+          "audio": "/audio/fr/noel-30/scroll-histoire-0-967ec84e.mp3"
+        },
+        {
+          "icon": "ill:pieds-bassine",
+          "text": "Alors il se leva, noua une serviette autour de sa taille, versa de l'eau dans une bassine, et se mit à laver les pieds de ses amis.",
+          "audio": "/audio/fr/noel-30/scroll-histoire-1-2f52479d.mp3"
+        },
+        {
+          "icon": "ill:pieds-pierre",
+          "text": "Pierre était choqué : « Toi, Seigneur, me laver les pieds ? Jamais ! » C'était le travail des serviteurs, pas celui d'un roi.",
+          "audio": "/audio/fr/noel-30/scroll-histoire-2-b3648be5.mp3"
+        },
+        {
+          "icon": "ill:pieds-reponse",
+          "text": "Jésus lui répondit : « Si je ne te lave pas, tu ne peux pas être avec moi. » Alors Pierre se laissa faire.",
+          "audio": "/audio/fr/noel-30/scroll-histoire-3-880850aa.mp3"
+        },
+        {
+          "icon": "ill:pieds-exemple",
+          "text": "Puis Jésus leur dit : « Je suis votre Maître, et je vous ai lavé les pieds. Faites la même chose les uns pour les autres. »",
+          "audio": "/audio/fr/noel-30/scroll-histoire-4-2e698dc5.mp3"
+        }
+      ]
+    }
+  },
+  "riddles": {},
+  "quizzes": {
+    "servir": [
+      {
+        "question": "Que fait Jésus pendant le repas ?",
+        "choices": [
+          {
+            "icon": "pic:eau",
+            "text": "Il lave les pieds de ses amis"
+          },
+          {
+            "icon": "pic:couronne",
+            "text": "Il demande qu'on le serve"
+          },
+          {
+            "icon": "pic:lit",
+            "text": "Il va se coucher"
+          }
+        ],
+        "hint": "Il a pris une serviette et une bassine.",
+        "praise": "Oui ! Le plus grand s'est fait serviteur."
+      },
+      {
+        "question": "Pourquoi Pierre ne voulait-il pas ?",
+        "choices": [
+          {
+            "icon": "pic:palais",
+            "text": "C'était le travail d'un serviteur, pas d'un roi"
+          },
+          {
+            "icon": "pic:eau",
+            "text": "L'eau était trop froide"
+          },
+          {
+            "icon": "pic:pain",
+            "text": "Il n'avait pas fini de manger"
+          }
+        ],
+        "hint": "Pierre trouvait que Jésus était trop important pour ça.",
+        "praise": "Exactement. Mais pour Jésus, aucun service n'est trop petit."
+      },
+      {
+        "question": "À la maison, la table n'est pas débarrassée. Comment faire comme Jésus ?",
+        "choices": [
+          {
+            "icon": "pic:mains",
+            "text": "Je me lève pour aider"
+          },
+          {
+            "icon": "pic:silence",
+            "text": "J'attends que quelqu'un le fasse"
+          },
+          {
+            "icon": "pic:colere",
+            "text": "Je me plains"
+          }
+        ],
+        "hint": "Rappelle-toi ce que Jésus a fait pendant le repas.",
+        "praise": "Oui ! Et tu n'as même pas besoin qu'on te le demande."
+      }
+    ]
+  },
+  "prayers": {
+    "mains": {
+      "intro": "Regarde tes mains. Dieu peut faire de belles choses avec elles. Allume la bougie.",
+      "lines": [
+        "Jésus, tu as lavé les pieds de tes amis.",
+        "Toi, le Roi, tu t'es mis à genoux.",
+        "Donne-moi un cœur neuf, qui aime servir, même quand personne ne me voit.",
+        "Montre-moi quelqu'un à aider aujourd'hui.",
+        "Voici mes mains, Jésus. Elles sont à toi."
+      ],
+      "ask": "Qu'est-ce que tes mains vont faire pour les autres ?",
+      "gifts": [
+        {
+          "icon": "pic:maison",
+          "text": "Ranger sans qu'on me le demande"
+        },
+        {
+          "icon": "pic:pain",
+          "text": "Aider à préparer le repas"
+        },
+        {
+          "icon": "pic:coeur",
+          "text": "Consoler quelqu'un"
+        },
+        {
+          "icon": "pic:offrir",
+          "text": "Partager ce que j'ai"
+        }
+      ]
+    }
+  },
+  "idle": {
+    "passant": [
+      {
+        "who": "passant",
+        "text": "Tout à l'heure, quelqu'un m'a aidé à porter mon panier. Ça m'a fait chaud au cœur !",
+        "audio": "/audio/fr/idle/aa582ecb.mp3"
+      }
+    ],
+    "tobie": [
+      {
+        "who": "tobie",
+        "text": "Regarde ce ciel, mon enfant. C'est Dieu qui a allumé toutes ces étoiles.",
+        "audio": "/audio/fr/idle/8f8bfbee.mp3"
+      }
+    ],
+    "voyageur": [
+      {
+        "who": "voyageur",
+        "text": "Je viens de loin, et je rentre enfin chez moi.",
+        "audio": "/audio/fr/idle/b2fa8a68.mp3"
+      }
+    ]
+  },
+  "ending": {
+    "message": "Servir, ce n'est pas être petit. C'est faire comme Jésus, le Roi qui s'est mis à genoux.",
+    "reflection": "Qui, autour de moi, a besoin d'un coup de main ? Qu'est-ce que je pourrais faire sans attendre qu'on me le demande ?"
+  },
+  "life": {
+    "bibleRef": "Jean 13, versets 1 à 17",
+    "bibleQuery": "Jean 13:1-17",
+    "bibleWhere": "Jean est le quatrième livre du Nouveau Testament, après Matthieu, Marc et Luc. Cherche le chapitre 13.",
+    "bibleQuestion": "Qu'est-ce que Pierre répond à Jésus ? Et que dit Jésus de ceux qui servent, au verset 17 ?",
+    "challenge": "Aujourd'hui, je rends un service en secret : je range, je nettoie ou je prépare quelque chose, sans dire que c'est moi.",
+    "followup": "Alors, quel service as-tu rendu en secret ?",
+    "verse": "Petits enfants, n'aimons pas en paroles et avec la langue, mais en actions et avec vérité.",
+    "verseRef": "1 Jean 3.18",
+    "family": [
+      "Pour les petits : qu'est-ce que Jésus a lavé ?",
+      "Pour les grands : pourquoi Jésus a-t-il choisi un travail de serviteur ?",
+      "Pour tous : quel service pourrions-nous rendre ensemble à un voisin ?"
+    ],
+    "activity": "Lavez-vous les pieds ou les mains les uns aux autres, doucement, avec une bassine d'eau tiède. Et dites à chacun : « Je t'aime, et je veux te servir. »",
+    "prayer": "Jésus, tu as lavé les pieds de tes amis. Toi, le Roi, tu t'es mis à genoux. Donne-moi un cœur qui aime servir, même quand personne ne me voit. Montre-moi quelqu'un à aider aujourd'hui. Voici mes mains, Jésus. Elles sont à toi. Amen."
+  }
+}

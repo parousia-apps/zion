@@ -1,0 +1,345 @@
+{
+  "title": "Merci pour cette année",
+  "summary": "Dix hommes guérissent, un seul revient dire merci. Avant minuit, dis merci toi aussi, et fais sonner les cloches de Zion.",
+  "reference": "Luc 17, versets 11 à 19",
+  "daily": {
+    "learn": "Aujourd'hui, j'apprends à dire merci et à donner mon année à Jésus.",
+    "gift": "l'année qui finit",
+    "tease": "C'est le dernier jour de l'année. Dix hommes sont guéris, un seul revient dire merci. Et toi ?",
+    "card": "L'année se termine. Donne à Jésus ce qui était beau et ce qui était difficile. Avec lui, tu peux laisser l'ancien et choisir la vie nouvelle."
+  },
+  "trait": {
+    "name": "La reconnaissance",
+    "description": "Être reconnaissant, c'est voir tout ce qu'on a reçu, et dire merci à Dieu et aux autres.",
+    "jesus": "Avant de partager les pains avec la foule, Jésus a d'abord remercié son Père.",
+    "jesusRef": "Jean 6.11"
+  },
+  "names": {},
+  "objectives": {
+    "bonjour": "Va voir Ezra, le Gardien, près de la crèche.",
+    "retour": "Retourne voir Ezra, près de la crèche.",
+    "approche": "Approche-toi de la crèche pour prier."
+  },
+  "dialogs": {
+    "intro": [
+      {
+        "who": "gardien",
+        "text": "C'est le dernier jour de l'année, petit veilleur. À minuit, une année toute neuve commence !",
+        "audio": "/audio/fr/noel-31/intro-0-0b795995.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Avant de l'ouvrir, prenons le temps de dire merci. Écoute l'histoire d'un homme qui a fait demi-tour.",
+        "audio": "/audio/fr/noel-31/intro-1-654f7bd6.mp3"
+      }
+    ],
+    "mercis": [
+      {
+        "who": "gardien",
+        "text": "Cette année, beaucoup de gens ont pris soin des autres à Zion. Allons leur dire merci !",
+        "audio": "/audio/fr/noel-31/mercis-0-4c441e02.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Je ne te donne pas leurs noms… À toi de deviner !",
+        "audio": "/audio/fr/noel-31/mercis-1-23c35357.mp3"
+      }
+    ],
+    "merci_tabitha": [
+      {
+        "who": "player",
+        "text": "Merci, Tabitha, de prendre soin de ceux qui souffrent.",
+        "audio": "/audio/fr/noel-31/merci_tabitha-0-69959b5f.mp3"
+      },
+      {
+        "who": "soigneuse",
+        "text": "Oh… On me dit rarement merci, tu sais. Tu viens de me donner des forces pour toute l'année !",
+        "audio": "/audio/fr/noel-31/merci_tabitha-1-08042c43.mp3"
+      }
+    ],
+    "merci_rebecca": [
+      {
+        "who": "player",
+        "text": "Merci, Rebecca, pour tout le pain que tu partages.",
+        "audio": "/audio/fr/noel-31/merci_rebecca-0-e2c35286.mp3"
+      },
+      {
+        "who": "marchande",
+        "text": "C'est Dieu qui fait pousser le blé. Moi, je fais seulement passer le panier !",
+        "audio": "/audio/fr/noel-31/merci_rebecca-1-bd467442.mp3"
+      }
+    ],
+    "merci_yohan": [
+      {
+        "who": "player",
+        "text": "Merci, Yohan, d'avoir toujours un bonjour pour chacun.",
+        "audio": "/audio/fr/noel-31/merci_yohan-0-7914b0c3.mp3"
+      },
+      {
+        "who": "passant",
+        "text": "Un bonjour ne coûte rien. Mais ton merci, lui, vaut de l'or !",
+        "audio": "/audio/fr/noel-31/merci_yohan-1-f53f98f4.mp3"
+      }
+    ],
+    "retour": [
+      {
+        "who": "gardien",
+        "text": "Merci, c'est un petit mot, mais il change les cœurs. Regarde : les habitants ont fleuri la crèche.",
+        "audio": "/audio/fr/noel-31/retour-0-59f96088.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "À minuit, les cloches de Zion sonneront pour la nouvelle année. Viens les répéter avec moi !",
+        "audio": "/audio/fr/noel-31/retour-1-6f8d3e08.mp3"
+      }
+    ],
+    "demain": [
+      {
+        "who": "gardien",
+        "text": "Ton année est entre les mains de Jésus : ce qui était beau, et ce qui était difficile.",
+        "audio": "/audio/fr/noel-31/demain-0-2d125027.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Avec Jésus, on peut laisser derrière soi ce qui est ancien. Il pardonne, et il fait toutes choses nouvelles.",
+        "audio": "/audio/fr/noel-31/demain-1-fb70a043.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Demain, le soleil se lève sur une année toute neuve. Reviens demain, pour la commencer avec lui !",
+        "audio": "/audio/fr/noel-31/demain-2-8e51f670.mp3"
+      }
+    ]
+  },
+  "scrolls": {
+    "histoire": {
+      "title": "Celui qui a dit merci",
+      "reference": "Luc 17, versets 11 à 19",
+      "panels": [
+        {
+          "icon": "ill:lepre-route",
+          "text": "Jésus marchait vers Jérusalem. À l'entrée d'un village, dix hommes l'appelèrent de loin. Ils avaient la lèpre, une maladie de la peau, et personne n'osait les approcher.",
+          "audio": "/audio/fr/noel-31/scroll-histoire-0-9e1be317.mp3"
+        },
+        {
+          "icon": "ill:lepre-appel",
+          "text": "« Jésus, Maître, aie pitié de nous ! » Jésus les vit et leur dit : « Allez vous montrer aux prêtres. »",
+          "audio": "/audio/fr/noel-31/scroll-histoire-1-ae92e4ee.mp3"
+        },
+        {
+          "icon": "ill:lepre-guerison",
+          "text": "Ils lui firent confiance et se mirent en route. Et pendant qu'ils marchaient, leur peau redevint toute belle. Ils étaient guéris !",
+          "audio": "/audio/fr/noel-31/scroll-histoire-2-7b61f157.mp3"
+        },
+        {
+          "icon": "ill:lepre-retour",
+          "text": "L'un d'eux fit demi-tour. Il remerciait Dieu à pleine voix, et il se jeta aux pieds de Jésus.",
+          "audio": "/audio/fr/noel-31/scroll-histoire-3-c214f340.mp3"
+        },
+        {
+          "icon": "ill:lepre-merci",
+          "text": "Jésus demanda : « Dix ont été guéris. Où sont les neuf autres ? » Puis il dit à l'homme : « Lève-toi et va. Ta foi t'a sauvé. »",
+          "audio": "/audio/fr/noel-31/scroll-histoire-4-fd61d1f4.mp3"
+        }
+      ]
+    }
+  },
+  "riddles": {
+    "soigneuse": {
+      "clue": "Quand quelqu'un est malade ou blessé, c'est moi qu'on vient voir. Qui suis-je ?",
+      "hint": "C'est Tabitha, devant la maison de soins, en haut à gauche de la ville.",
+      "icon": "pic:merci"
+    },
+    "marchande": {
+      "clue": "Chez moi, il y a des dattes, des figues et du pain chaud. Et j'en offre souvent ! Qui suis-je ?",
+      "hint": "C'est Rebecca, au marché, à gauche de la fontaine.",
+      "icon": "pic:merci"
+    },
+    "passant": {
+      "clue": "Je n'ai ni boutique ni maison de soins. Moi, je marche, et je dis bonjour à tout le monde. Qui suis-je ?",
+      "hint": "C'est Yohan. Il se promène sur le chemin, tout près de la fontaine.",
+      "icon": "pic:merci"
+    }
+  },
+  "quizzes": {
+    "merci": [
+      {
+        "question": "Combien d'hommes sont revenus dire merci ?",
+        "choices": [
+          {
+            "icon": "pic:seul",
+            "text": "Un seul"
+          },
+          {
+            "icon": "pic:groupe",
+            "text": "Tous les dix"
+          },
+          {
+            "icon": "pic:amis",
+            "text": "Deux amis"
+          }
+        ],
+        "hint": "Jésus a demandé : « Où sont les neuf autres ? »",
+        "praise": "Oui, un seul sur dix. Toi, sois celui qui revient !"
+      },
+      {
+        "question": "Quand ont-ils été guéris ?",
+        "choices": [
+          {
+            "icon": "pic:chemin",
+            "text": "En marchant, sur la route"
+          },
+          {
+            "icon": "pic:lit",
+            "text": "En dormant"
+          },
+          {
+            "icon": "pic:panier",
+            "text": "En mangeant un fruit"
+          }
+        ],
+        "hint": "Jésus leur a dit d'y aller, et ils sont partis avant d'être guéris.",
+        "praise": "Oui ! Ils ont fait confiance à Jésus avant même de voir le résultat."
+      },
+      {
+        "question": "Ta grand-mère t'a préparé un bon repas. Comment faire comme l'homme guéri ?",
+        "choices": [
+          {
+            "icon": "pic:coeur",
+            "text": "Je lui dis merci et je l'embrasse"
+          },
+          {
+            "icon": "pic:jouet",
+            "text": "Je repars vite jouer"
+          },
+          {
+            "icon": "pic:silence",
+            "text": "Je ne dis rien"
+          }
+        ],
+        "hint": "Il a fait demi-tour pour dire merci.",
+        "praise": "Oui ! Un merci rend heureux celui qui le dit, et celui qui le reçoit."
+      }
+    ]
+  },
+  "melodies": {
+    "cloches": {
+      "question": "Répète les cloches de minuit",
+      "song": "Joie au monde",
+      "notes": [
+        60,
+        62,
+        64,
+        65,
+        67,
+        69,
+        71,
+        72
+      ],
+      "rounds": [
+        [
+          7,
+          6,
+          5,
+          4
+        ],
+        [
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        [
+          4,
+          5,
+          5,
+          6,
+          6,
+          7
+        ]
+      ],
+      "finale": [
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0,
+        4,
+        5,
+        5,
+        6,
+        6,
+        7
+      ]
+    }
+  },
+  "prayers": {
+    "annee": {
+      "intro": "L'année se termine. Allume la bougie, et confie-la à Jésus.",
+      "lines": [
+        "Merci, Jésus, pour cette année.",
+        "Merci pour les jours de joie.",
+        "Merci d'être resté avec moi les jours difficiles.",
+        "Pardonne-moi pour le mal que j'ai fait, et apprends-moi à pardonner.",
+        "Avec toi, je laisse ce qui est ancien, et je choisis la vie nouvelle.",
+        "Je te donne toute mon année. Elle est à toi."
+      ],
+      "ask": "Que veux-tu laisser à Jésus avant la nouvelle année ?",
+      "gifts": [
+        {
+          "icon": "pic:colere",
+          "text": "Mes colères"
+        },
+        {
+          "icon": "pic:nuit",
+          "text": "Mes peurs"
+        },
+        {
+          "icon": "pic:pardon",
+          "text": "Mes disputes"
+        },
+        {
+          "icon": "pic:triste",
+          "text": "Mes tristesses"
+        }
+      ]
+    }
+  },
+  "idle": {
+    "passant": [
+      {
+        "who": "passant",
+        "text": "Encore quelques heures, et l'année sera finie. Et toi, pour quoi veux-tu dire merci ?",
+        "audio": "/audio/fr/idle/cf07d505.mp3"
+      }
+    ]
+  },
+  "ending": {
+    "message": "Dire merci, c'est ouvrir les yeux sur tout ce que Dieu m'a donné. Avec un cœur reconnaissant, je peux finir l'année en paix.",
+    "reflection": "Quels sont les trois plus beaux cadeaux que Dieu m'a faits cette année ? Et qu'est-ce que je veux laisser entre ses mains ?"
+  },
+  "life": {
+    "bibleRef": "Luc 17, versets 11 à 19",
+    "bibleQuery": "Luc 17:11-19",
+    "bibleWhere": "Luc est le troisième livre du Nouveau Testament. Cherche le chapitre 17, puis le verset 11.",
+    "bibleQuestion": "D'où venait l'homme qui est revenu ? Et que lui dit Jésus à la fin ?",
+    "challenge": "Avant minuit, j'écris ou je dessine une lettre à Jésus : trois mercis, et ce que je veux lui donner pour la nouvelle année. Je la garde dans ma Bible.",
+    "followup": "Alors, as-tu écrit ta lettre à Jésus ? Pour quoi lui as-tu dit merci ?",
+    "verse": "Mon âme, bénis l'Éternel, et n'oublie aucun de ses bienfaits !",
+    "verseRef": "Psaume 103.2",
+    "family": [
+      "Pour les petits : combien d'hommes sont revenus dire merci ?",
+      "Pour les grands : pourquoi, à ton avis, les neuf autres ne sont-ils pas revenus ?",
+      "Pour tous : quel est notre plus beau souvenir de l'année avec Dieu ?"
+    ],
+    "activity": "Ce soir, posez un grand bol au milieu de la table. Chacun y met des petits papiers avec ses mercis de l'année. Lisez-les tous à voix haute avant minuit, puis priez ensemble.",
+    "prayer": "Merci, Jésus, pour cette année. Merci pour les jours de joie. Merci d'être resté avec moi les jours difficiles. Pardonne-moi pour le mal que j'ai fait, et apprends-moi à pardonner. Je te donne toute mon année. Elle est à toi. Amen."
+  }
+}

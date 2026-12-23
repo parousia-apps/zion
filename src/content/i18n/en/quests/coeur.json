@@ -1,12 +1,12 @@
 {
   "title": "David and God's gaze",
   "summary": "Relive the day God chose the young shepherd David, then build the music team for the Festival of Lights… without leaving anyone out.",
-  "reference": "1 Samuel 16 · Psalm 23",
+  "reference": "1 Samuel 16 and Psalm 23",
   "trait": {
     "name": "Looking at the heart",
     "description": "Looking at the heart means not judging people by their size, strength or looks, but seeing who they really are.",
     "jesus": "The disciples wanted to send the children away, but Jesus said: \"Let the children come to me.\" He saw the worth of everyone: the little ones, the sick, the forgotten.",
-    "jesusRef": "Mark 10:13-16 · 1 Samuel 16:7"
+    "jesusRef": "Mark 10:13-16 and 1 Samuel 16:7"
   },
   "names": {
     "myriam": "Miriam, the choir leader",
@@ -46,7 +46,7 @@
       {
         "who": "narrator",
         "text": "In Bethlehem lives a young boy called David. He is the youngest of Jesse's eight sons.",
-        "audio": "/audio/en/coeur/story-0-df2457d7.mp3"
+        "audio": "/audio/en/coeur/story-0-c78e3758.mp3"
       },
       {
         "who": "narrator",
@@ -253,25 +253,29 @@
     "myriam": [
       {
         "who": "myriam",
-        "text": "Ben is at the market, Sarah near the houses to the east, and Eli… near the pink house to the west, I think."
+        "text": "Ben is at the market, Sarah near the houses to the east, and Eli… near the pink house to the west, I think.",
+        "audio": "/audio/en/idle/3cfd9472.mp3"
       }
     ],
     "samuel": [
       {
         "who": "samuel",
-        "text": "We won't sit down to eat until the youngest has arrived."
+        "text": "We won't sit down to eat until the youngest has arrived.",
+        "audio": "/audio/en/idle/9dd24c92.mp3"
       }
     ],
     "jesse": [
       {
         "who": "jesse",
-        "text": "Samuel is waiting for all of us. Bring the sheep back quickly!"
+        "text": "Samuel is waiting for all of us. Bring the sheep back quickly!",
+        "audio": "/audio/en/idle/ffa83576.mp3"
       }
     ],
     "eliab": [
       {
         "who": "eliab",
-        "text": "The prophet has come! He's bound to choose me, the eldest."
+        "text": "The prophet has come! He's bound to choose me, the eldest.",
+        "audio": "/audio/en/idle/880950ee.mp3"
       }
     ]
   },

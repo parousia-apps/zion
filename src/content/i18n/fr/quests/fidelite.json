@@ -6,10 +6,10 @@
     "name": "La fidélité",
     "description": "Être fidèle, c'est tenir parole et faire confiance à Dieu, même quand c'est difficile ou quand les autres se moquent.",
     "jesus": "Jésus a fait confiance à son Père jusqu'au bout, par amour pour nous. Et il tient ses promesses : « Je suis avec vous tous les jours. »",
-    "jesusRef": "Matthieu 26.39 · Matthieu 28.20"
+    "jesusRef": "Matthieu 26.39 et Matthieu 28.20"
   },
   "names": {
-    "ruth": "Mamie Rutheeee",
+    "ruth": "Mamie Ruth",
     "chevre1": "une brebis",
     "chevre2": "une brebis",
     "chevre3": "une brebis",
@@ -140,7 +140,7 @@
       {
         "who": "player",
         "text": "Je te le promets, Mamie Ruth !",
-        "audio": "/audio/fr/fidelite/promise-2-1518aaaa.mp3"
+        "audio": "/audio/fr/fidelite/promise-2-5c74ff4d.mp3"
       },
       {
         "who": "ruth",
@@ -162,7 +162,7 @@
       {
         "who": "player",
         "text": "J'ai promis à Mamie Ruth. Une promesse, ça se tient… même quand les autres se moquent.",
-        "audio": "/audio/fr/fidelite/tease-2-cf418f74.mp3"
+        "audio": "/audio/fr/fidelite/tease-2-906d9e8e.mp3"
       }
     ],
     "storm": [
@@ -224,19 +224,22 @@
     "noe": [
       {
         "who": "noe",
-        "text": "Courage ! Le cerf et la biche, deux chevaux, deux zèbres. Ils attendent ton aide !"
+        "text": "Courage ! Le cerf et la biche, deux chevaux, deux zèbres. Ils attendent ton aide !",
+        "audio": "/audio/fr/idle/980e2dda.mp3"
       }
     ],
     "moqueur1": [
       {
         "who": "moqueur1",
-        "text": "On joue à chat ! Tu viens ?"
+        "text": "On joue à chat ! Tu viens ?",
+        "audio": "/audio/fr/idle/76e82c19.mp3"
       }
     ],
     "moqueur2": [
       {
         "who": "moqueur2",
-        "text": "Regarde ce beau ciel… Enfin, presque bleu."
+        "text": "Regarde ce beau ciel… Enfin, presque bleu.",
+        "audio": "/audio/fr/idle/e960a58e.mp3"
       }
     ]
   },

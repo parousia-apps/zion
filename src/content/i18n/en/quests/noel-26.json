@@ -1,0 +1,328 @@
+{
+  "title": "The star of the wise men",
+  "summary": "Wise men from far away are following a star. Follow it with them, and discover the treasures they give to Jesus.",
+  "reference": "Matthew 2, verses 1 to 12",
+  "daily": {
+    "learn": "Today, I learn to give Jesus the best of what I have.",
+    "gift": "my treasure",
+    "tease": "A star has risen in the sky. Where will it stop?",
+    "card": "The wise men looked for Jesus, and they went home by another road. You too, with him, can take a new path."
+  },
+  "trait": {
+    "name": "The King of all",
+    "description": "Jesus didn't come for just one country. He is the King of all: near and far, of every language and every color.",
+    "jesus": "Jesus sent his friends to all the nations, so that everyone could know him and follow him.",
+    "jesusRef": "Matthew 28:19"
+  },
+  "names": {
+    "etoile_a": "the star",
+    "etoile_b": "the star",
+    "etoile_c": "the star"
+  },
+  "objectives": {
+    "bonjour": "Go and see Ezra, the Keeper, near the stable.",
+    "arrivee": "Follow the star to the stable.",
+    "approche": "Come close to the stable to pray."
+  },
+  "dialogs": {
+    "intro": [
+      {
+        "who": "gardien",
+        "text": "Quick, little watcher! Travelers are coming from very far away. They are called the wise men: scholars who watch the sky.",
+        "audio": "/audio/en/noel-26/intro-0-c369c6f6.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Here is their story.",
+        "audio": "/audio/en/noel-26/intro-1-0169662e.mp3"
+      }
+    ],
+    "etoile": [
+      {
+        "who": "gardien",
+        "text": "Tonight, the star is hiding behind the clouds. You can't see it… but you can find it!",
+        "audio": "/audio/en/noel-26/etoile-0-9dd2bf00.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Walk, and watch the flames at the top of the screen. If it gets hotter, you are getting closer. If it cools down, change direction.",
+        "audio": "/audio/en/noel-26/etoile-1-41a57f6d.mp3"
+      }
+    ],
+    "etoile_a": [
+      {
+        "who": "narrator",
+        "text": "There it is! But it is moving on already. Follow it!",
+        "fx": "glow",
+        "audio": "/audio/en/noel-26/etoile_a-0-52797e33.mp3"
+      }
+    ],
+    "etoile_b": [
+      {
+        "who": "creche_mage_or",
+        "text": "We lost sight of it too. Keep going, don't give up!",
+        "fx": "glow",
+        "audio": "/audio/en/noel-26/etoile_b-0-f128b1de.mp3"
+      }
+    ],
+    "etoile_c": [
+      {
+        "who": "narrator",
+        "text": "The star rises, and flies straight to the stable!",
+        "fx": "glow",
+        "audio": "/audio/en/noel-26/etoile_c-0-0f5f209b.mp3"
+      }
+    ],
+    "arrivee": [
+      {
+        "who": "creche_mage_or",
+        "text": "This is the place! We followed this star for days and days.",
+        "audio": "/audio/en/noel-26/arrivee-0-39dc8e00.mp3"
+      },
+      {
+        "who": "creche_mage_encens",
+        "text": "We come from a distant land, but this child is our King too.",
+        "audio": "/audio/en/noel-26/arrivee-1-fe0d8ac9.mp3"
+      },
+      {
+        "who": "creche_mage_myrrhe",
+        "text": "Look at our gifts. Each one tells a secret about Jesus.",
+        "audio": "/audio/en/noel-26/arrivee-2-e00919a9.mp3"
+      }
+    ],
+    "questions": [
+      {
+        "who": "gardien",
+        "text": "Now you know the secret of the treasures. Just a few more questions!",
+        "audio": "/audio/en/noel-26/questions-0-91b019b9.mp3"
+      }
+    ],
+    "demain": [
+      {
+        "who": "gardien",
+        "text": "Your treasure is precious to Jesus, even if it seems small to you.",
+        "audio": "/audio/en/noel-26/demain-0-66cba2d7.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "You know, the wise men went home by another road. When we meet Jesus, we take a new path.",
+        "audio": "/audio/en/noel-26/demain-1-a976cc72.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Tomorrow, Mary and Joseph will present Jesus at the temple. Simeon and Anna have been waiting for him for a very long time. Come back tomorrow!",
+        "audio": "/audio/en/noel-26/demain-2-84d8df64.mp3"
+      }
+    ]
+  },
+  "scrolls": {
+    "mages": {
+      "title": "The wise men and the star",
+      "reference": "Matthew 2, verses 1 to 12",
+      "panels": [
+        {
+          "icon": "ill:mage-etoile",
+          "text": "Far, far away in the East, wise men saw a new star rising. \"A king is born!\" they said. \"Let's go and worship him.\"",
+          "audio": "/audio/en/noel-26/scroll-mages-0-4837e426.mp3"
+        },
+        {
+          "icon": "ill:mage-herode",
+          "text": "In Jerusalem, they asked: \"Where is the king who has just been born?\" King Herod was afraid of losing his throne.",
+          "audio": "/audio/en/noel-26/scroll-mages-1-910b91d2.mp3"
+        },
+        {
+          "icon": "ill:mage-ruse",
+          "text": "Herod pretended to be kind: \"When you have found him, tell me, so that I can go and worship him too.\" But it was a lie.",
+          "audio": "/audio/en/noel-26/scroll-mages-2-e96d2091.mp3"
+        },
+        {
+          "icon": "ill:mage-route",
+          "text": "The star went ahead of them. It stopped right above the place where the child was. What joy!",
+          "audio": "/audio/en/noel-26/scroll-mages-3-a85edce2.mp3"
+        },
+        {
+          "icon": "ill:mage-cadeaux",
+          "text": "They knelt before Jesus and gave him their treasures: gold, frankincense and myrrh. Then God warned them in a dream, and they went home by another road.",
+          "audio": "/audio/en/noel-26/scroll-mages-4-a4e0ca36.mp3"
+        }
+      ]
+    }
+  },
+  "riddles": {
+    "etoile_a": {
+      "clue": "Find the hidden star: the hotter it gets, the closer it is!",
+      "hint": "Go up to the top of the city, then to the right, towards the stage.",
+      "icon": "pic:etoile"
+    },
+    "etoile_b": {
+      "clue": "The star has moved on! Follow the heat again.",
+      "hint": "It has gone to the left of the city, below the market.",
+      "icon": "pic:etoile"
+    },
+    "etoile_c": {
+      "clue": "One more try! The star has hidden itself one last time.",
+      "hint": "Go down towards the great city gate.",
+      "icon": "pic:etoile"
+    }
+  },
+  "quizzes": {
+    "mages": [
+      {
+        "question": "Why did the wise men travel so far?",
+        "choices": [
+          {
+            "icon": "pic:priere",
+            "text": "To worship Jesus"
+          },
+          {
+            "icon": "pic:or",
+            "text": "To become rich"
+          },
+          {
+            "icon": "pic:chemin",
+            "text": "To go for a walk"
+          }
+        ],
+        "hint": "They said it as soon as they saw the star.",
+        "praise": "Yes! They walked for days on end, just to tell Jesus: \"You are our King.\""
+      },
+      {
+        "question": "Herod said he wanted to worship Jesus. Was it true?",
+        "choices": [
+          {
+            "icon": "pic:masque",
+            "text": "No, he was lying"
+          },
+          {
+            "icon": "pic:coeur",
+            "text": "Yes, with all his heart"
+          },
+          {
+            "icon": "pic:etoile",
+            "text": "Yes, he followed the star"
+          }
+        ],
+        "hint": "Herod was afraid of losing his throne.",
+        "praise": "Yes, he was lying. People can say nice words without meaning them. But God looks at the heart."
+      },
+      {
+        "question": "Who did Jesus come for?",
+        "choices": [
+          {
+            "icon": "pic:monde",
+            "text": "For all peoples"
+          },
+          {
+            "icon": "pic:couronne",
+            "text": "Only for kings"
+          },
+          {
+            "icon": "pic:maison",
+            "text": "Only for his village"
+          }
+        ],
+        "hint": "The wise men came from a very distant land.",
+        "praise": "Yes, for everyone! For you, for your family, and for people on the other side of the world."
+      }
+    ]
+  },
+  "pairs": {
+    "tresors": {
+      "question": "Discover the secret of each treasure",
+      "items": [
+        {
+          "icon": "pic:or",
+          "name": "Gold",
+          "text": "Gold is the gift for kings: Jesus is King."
+        },
+        {
+          "icon": "pic:encens",
+          "name": "Incense",
+          "text": "Incense rises to heaven like a prayer: Jesus is God with us."
+        },
+        {
+          "icon": "pic:myrrhe",
+          "name": "Myrrh",
+          "text": "Myrrh is a precious perfume. It reminds us that Jesus will give his life for us."
+        },
+        {
+          "icon": "pic:etoile",
+          "name": "The star",
+          "text": "The star shows the way. We too can lead others to Jesus."
+        },
+        {
+          "icon": "pic:livre",
+          "name": "The book",
+          "text": "Long before, a prophet had written it: the Savior would be born in Bethlehem."
+        },
+        {
+          "icon": "pic:joie",
+          "name": "Joy",
+          "text": "When they saw the star again, the wise men had a very great joy."
+        }
+      ]
+    }
+  },
+  "prayers": {
+    "tresor": {
+      "intro": "The wise men knelt down. Now it's your turn: light the candle.",
+      "lines": [
+        "Jesus, you are my King.",
+        "The wise men brought you their treasures.",
+        "I have no gold and no incense.",
+        "But I bring you the best of what I have.",
+        "Take it, and make something beautiful with it.",
+        "And lead me, too, on a new path."
+      ],
+      "ask": "Which treasure do you want to give Jesus?",
+      "gifts": [
+        {
+          "icon": "pic:coeur",
+          "text": "My heart"
+        },
+        {
+          "icon": "pic:temps",
+          "text": "My time"
+        },
+        {
+          "icon": "pic:talent",
+          "text": "My talents"
+        },
+        {
+          "icon": "pic:jouet",
+          "text": "My toys, to share them"
+        }
+      ]
+    }
+  },
+  "idle": {
+    "passant": [
+      {
+        "who": "passant",
+        "text": "Have you seen that big star? I have never seen one so bright!",
+        "audio": "/audio/en/idle/59f26029.mp3"
+      }
+    ]
+  },
+  "ending": {
+    "message": "The wise men gave their treasures to Jesus. The most beautiful treasure I can give him is myself.",
+    "reflection": "What am I good at? How could I use it for God and for others?"
+  },
+  "life": {
+    "bibleRef": "Matthew 2, verses 1 to 12",
+    "bibleQuery": "Matthew 2:1-12",
+    "bibleWhere": "Matthew is the very first book of the New Testament. Find chapter 2. Look closely at verse 11: the wise men find Jesus in a house! They came a little later than the shepherds.",
+    "bibleQuestion": "What do the wise men feel when they see the star again? And what do they do before the child?",
+    "challenge": "Today, I choose a toy, a book or clothes that are still nice, and I give them to a child who needs them.",
+    "followup": "So, what did you give, and to whom?",
+    "verse": "When they saw the star, they rejoiced with exceedingly great joy.",
+    "verseRef": "Matthew 2:10",
+    "family": [
+      "For little ones: what gifts did the wise men give?",
+      "For older ones: why was King Herod afraid of a baby?",
+      "For everyone: what treasure could our family give to Jesus?"
+    ],
+    "activity": "Make a paper star. On each point, write the name of someone you would like to lead to Jesus, and pray for them.",
+    "prayer": "Jesus, you are my King. The wise men brought you their treasures. I have no gold and no incense. But I bring you the best of what I have. Take it, and make something beautiful with it. Amen."
+  }
+}

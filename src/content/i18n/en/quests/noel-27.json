@@ -1,0 +1,348 @@
+{
+  "title": "Simeon and Anna",
+  "summary": "Mary and Joseph present Jesus to God. Discover what \"consecrate\" means, and give yourself to God, from head to toe.",
+  "reference": "Luke 2, verses 22 to 38",
+  "daily": {
+    "learn": "Today, I learn to consecrate myself to God.",
+    "gift": "me, from head to toe",
+    "tease": "At the temple, Simeon and Anna have been waiting for Jesus for a very long time. How will they recognize him?",
+    "card": "Simeon waited for Jesus all his life. You don't need to wait: you can give yourself to him today."
+  },
+  "trait": {
+    "name": "Given to God",
+    "description": "To consecrate ourselves to God is to belong to him completely, and to live each day with him.",
+    "jesus": "Jesus belonged completely to his Father. He said: \"I always do what pleases him.\"",
+    "jesusRef": "John 8:29"
+  },
+  "names": {
+    "esther": "Grandma Esther",
+    "tobie": "Grandpa Tobias",
+    "lydie": "Grandma Lydia",
+    "hanna": "Hannah",
+    "simon": "Simon"
+  },
+  "objectives": {
+    "bonjour": "Go and see Ezra, the Keeper, near the stable.",
+    "retour": "Go back to Ezra, near the stable.",
+    "approche": "Come close to the stable to pray."
+  },
+  "dialogs": {
+    "intro": [
+      {
+        "who": "gardien",
+        "text": "Come closer, little watcher! Today, I will teach you an important word: consecrate.",
+        "audio": "/audio/en/noel-27/intro-0-ea65d7c0.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "To consecrate is to give to God, just for him. Listen.",
+        "audio": "/audio/en/noel-27/intro-1-a481939c.mp3"
+      }
+    ],
+    "anciens": [
+      {
+        "who": "gardien",
+        "text": "In Zion too, grandparents have been praying for the children for years. They have a blessing for you.",
+        "audio": "/audio/en/noel-27/anciens-0-b292f0c8.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "I will describe them to you, one after the other. It's up to you to recognize the right person!",
+        "audio": "/audio/en/noel-27/anciens-1-35c320c1.mp3"
+      }
+    ],
+    "esther": [
+      {
+        "who": "esther",
+        "text": "You found me! My child, may God keep your eyes, so that you see good everywhere.",
+        "audio": "/audio/en/noel-27/esther-0-2691e85d.mp3"
+      }
+    ],
+    "tobie": [
+      {
+        "who": "tobie",
+        "text": "Ah, there you are! May God keep your feet on the right path, every day of your life.",
+        "audio": "/audio/en/noel-27/tobie-0-43c96d3b.mp3"
+      }
+    ],
+    "lydie": [
+      {
+        "who": "lydie",
+        "text": "Come close to me. May God fill your heart with his peace, by night and by day.",
+        "audio": "/audio/en/noel-27/lydie-0-164e073e.mp3"
+      }
+    ],
+    "retour": [
+      {
+        "who": "gardien",
+        "text": "You have received three blessings! Keep them well. And look who has just arrived…",
+        "audio": "/audio/en/noel-27/retour-0-49341c32.mp3"
+      },
+      {
+        "who": "narrator",
+        "text": "Two doves land on the roof of the stable, like the offering of Mary and Joseph at the temple.",
+        "fx": "dove",
+        "audio": "/audio/en/noel-27/retour-1-744a66aa.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Simeon said a prayer while holding Jesus in his arms. Can you put it back in order?",
+        "audio": "/audio/en/noel-27/retour-2-c68aaf50.mp3"
+      }
+    ],
+    "demain": [
+      {
+        "who": "gardien",
+        "text": "You belong to God, little watcher. No one can snatch you out of his hand.",
+        "audio": "/audio/en/noel-27/demain-0-afe598a4.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "The Spirit of God was guiding Simeon. He is also the one who can make us born anew.",
+        "audio": "/audio/en/noel-27/demain-1-03725299.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Tomorrow, a very learned man comes to see Jesus in the middle of the night, with a strange question. Come back tomorrow!",
+        "audio": "/audio/en/noel-27/demain-2-566c69bd.mp3"
+      }
+    ]
+  },
+  "scrolls": {
+    "temple": {
+      "title": "Jesus presented at the temple",
+      "reference": "Luke 2, verses 22 to 38",
+      "panels": [
+        {
+          "icon": "ill:temple-route",
+          "text": "A few weeks after Jesus was born, Mary and Joseph took him to the temple in Jerusalem, to consecrate him to God.",
+          "audio": "/audio/en/noel-27/scroll-temple-0-de403264.mp3"
+        },
+        {
+          "icon": "ill:temple-colombes",
+          "text": "They came with a small offering, two young birds: it was the offering of families who did not have much money.",
+          "audio": "/audio/en/noel-27/scroll-temple-1-b10d3c2c.mp3"
+        },
+        {
+          "icon": "ill:temple-simeon",
+          "text": "There was Simeon, a faithful man. God had promised him: \"Before you die, you will see the Savior.\" He was waiting, and hoping.",
+          "audio": "/audio/en/noel-27/scroll-temple-2-6a5e7621.mp3"
+        },
+        {
+          "icon": "ill:temple-bras",
+          "text": "Simeon took Jesus in his arms and said: \"Lord, now I can go in peace: my eyes have seen your salvation, a light for all peoples!\"",
+          "audio": "/audio/en/noel-27/scroll-temple-3-69dfb4b8.mp3"
+        },
+        {
+          "icon": "ill:temple-anne",
+          "text": "Anna was there too. She was very old, and she prayed to God night and day. She began to tell everyone about Jesus.",
+          "audio": "/audio/en/noel-27/scroll-temple-4-0763f59a.mp3"
+        }
+      ]
+    }
+  },
+  "riddles": {
+    "esther": {
+      "clue": "I wear a purple scarf, and I like to rest near the vine.",
+      "hint": "Go to the bottom left of the city, near the vine, and look for the purple scarf.",
+      "icon": "pic:yeux"
+    },
+    "tobie": {
+      "clue": "I have a big white beard, and I walk with a stick. I went to listen to the music, near the stage.",
+      "hint": "Go to the top right of the city, near the stage, and look for the white beard.",
+      "icon": "pic:pieds"
+    },
+    "lydie": {
+      "clue": "I wear a white scarf and carry a lantern. I watch over the sick, in front of the house of care.",
+      "hint": "Go to the top left of the city, in front of the house of care, and look for the lantern.",
+      "icon": "pic:coeur"
+    }
+  },
+  "quizzes": {
+    "temple": [
+      {
+        "question": "What does \"consecrate\" mean?",
+        "choices": [
+          {
+            "icon": "pic:offrir",
+            "text": "To give to God, just for him"
+          },
+          {
+            "icon": "pic:cacher",
+            "text": "To hide, so that nobody sees"
+          },
+          {
+            "icon": "pic:or",
+            "text": "To sell for a lot of money"
+          }
+        ],
+        "hint": "Ezra told you just before the story.",
+        "praise": "Yes! And you too can give yourself to God. He welcomes you with joy."
+      },
+      {
+        "question": "What was Simeon waiting for?",
+        "choices": [
+          {
+            "icon": "pic:creche",
+            "text": "To see the Savior"
+          },
+          {
+            "icon": "pic:couronne",
+            "text": "To become king"
+          },
+          {
+            "icon": "pic:chemin",
+            "text": "To go on a journey"
+          }
+        ],
+        "hint": "God had made him a promise.",
+        "praise": "Yes. God always keeps his promises, even when we have to wait."
+      },
+      {
+        "question": "What did Anna do, night and day?",
+        "choices": [
+          {
+            "icon": "pic:priere",
+            "text": "She prayed to God"
+          },
+          {
+            "icon": "pic:lit",
+            "text": "She slept"
+          },
+          {
+            "icon": "pic:panier",
+            "text": "She sold fruit"
+          }
+        ],
+        "hint": "She never left the temple.",
+        "praise": "Yes! You are never too old, or too little, to pray."
+      }
+    ]
+  },
+  "orders": {
+    "simeon": {
+      "question": "Put Simeon's prayer back in order",
+      "hint": "Simeon first speaks of peace, then of what his eyes have seen, and finally of the light.",
+      "items": [
+        {
+          "icon": "pic:mains",
+          "text": "Now you are releasing your servant, Master,"
+        },
+        {
+          "icon": "pic:paix",
+          "text": "according to your word, in peace;"
+        },
+        {
+          "icon": "pic:yeux",
+          "text": "for my eyes have seen your salvation,"
+        },
+        {
+          "icon": "pic:monde",
+          "text": "which you have prepared before the face of all peoples;"
+        },
+        {
+          "icon": "pic:lanterne",
+          "text": "a light for revelation to the nations."
+        }
+      ]
+    }
+  },
+  "prayers": {
+    "consacre": {
+      "intro": "Today, you can give your whole self to God. Light the candle.",
+      "lines": [
+        "My God, I belong to you.",
+        "Here are my eyes: may they see those who need help.",
+        "Here is my mouth: may it say words that do good.",
+        "Here are my hands: may they serve and share.",
+        "Here are my feet: may they walk on your path.",
+        "May your Spirit give me a new heart.",
+        "I consecrate myself to you, from head to toe."
+      ],
+      "ask": "What do you want to consecrate to God today?",
+      "gifts": [
+        {
+          "icon": "pic:yeux",
+          "text": "My eyes, to see what is good"
+        },
+        {
+          "icon": "pic:bouche",
+          "text": "My mouth, to say what is good"
+        },
+        {
+          "icon": "pic:mains",
+          "text": "My hands, to serve"
+        },
+        {
+          "icon": "pic:pieds",
+          "text": "My feet, to follow Jesus"
+        }
+      ]
+    }
+  },
+  "idle": {
+    "passant": [
+      {
+        "who": "passant",
+        "text": "Simeon waited for Jesus his whole life. What patience!",
+        "audio": "/audio/en/idle/a763d7da.mp3"
+      }
+    ],
+    "esther": [
+      {
+        "who": "esther",
+        "text": "What a beautiful night to pray, my child.",
+        "audio": "/audio/en/idle/80980a57.mp3"
+      }
+    ],
+    "tobie": [
+      {
+        "who": "tobie",
+        "text": "I love this music. It reminds me of my youth.",
+        "audio": "/audio/en/idle/43ee4129.mp3"
+      }
+    ],
+    "lydie": [
+      {
+        "who": "lydie",
+        "text": "Quiet, please… The sick are sleeping.",
+        "audio": "/audio/en/idle/593ba43b.mp3"
+      }
+    ],
+    "hanna": [
+      {
+        "who": "hanna",
+        "text": "Good evening! My scarf is green. Maybe you are looking for someone else?",
+        "audio": "/audio/en/idle/280b61ad.mp3"
+      }
+    ],
+    "simon": [
+      {
+        "who": "simon",
+        "text": "Good evening! My beard is all black. Take another look around you!",
+        "audio": "/audio/en/idle/9a74e25c.mp3"
+      }
+    ]
+  },
+  "ending": {
+    "message": "To consecrate myself to God is to tell him: \"I am yours.\" I can tell him again every morning.",
+    "reflection": "What changes in my day, if my eyes, my mouth and my hands belong to God?"
+  },
+  "life": {
+    "bibleRef": "Luke 2, verses 22 to 38",
+    "bibleQuery": "Luke 2:22-38",
+    "bibleWhere": "Luke is the third book of the New Testament. Find chapter 2, after the story of the shepherds.",
+    "bibleQuestion": "What had God promised Simeon? And what did Anna do at the temple?",
+    "challenge": "Tonight and tomorrow morning, I touch my eyes, my mouth, my hands and my feet, and I say: \"Lord, they are yours.\"",
+    "followup": "So, did you give your day to God, from head to toe?",
+    "verse": "For my eyes have seen your salvation.",
+    "verseRef": "Luke 2:30",
+    "family": [
+      "For little ones: who took Jesus in his arms, at the temple?",
+      "For older ones: why could Simeon go in peace?",
+      "For everyone: who are the Simeons and Annas around us, the older people who pray for us?"
+    ],
+    "activity": "Visit an older person, or call them. Ask them to tell you how God has helped them in their life. Then pray with them.",
+    "prayer": "My God, I belong to you. Here are my eyes: may they see those who need help. Here is my mouth: may it say words that do good. Here are my hands: may they serve and share. Here are my feet: may they walk on your path. I consecrate myself to you, from head to toe. Amen."
+  }
+}

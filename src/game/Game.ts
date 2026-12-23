@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 import type { DialogLine, QuestDef, QuestText, SoundName } from '../types';
-import { QuestRunner, TRAIT_KEY, scrollKey, type RunnerAction } from '../quest/QuestRunner';
+import { QuestRunner, TRAIT_KEY, gameKey, scrollKey, type RunnerAction } from '../quest/QuestRunner';
 import { getWorld } from '../content';
-import { questText, t, worldText } from '../core/i18n';
+import { questText, t, typo, worldText } from '../core/i18n';
 import { audio } from '../core/audio';
 import { music } from '../core/music';
 import { speech } from '../core/speech';
@@ -12,6 +12,7 @@ import { $, announce, fadeThrough } from '../ui/dom';
 import type { Hud } from '../ui/Hud';
 import type { DialogBox } from '../ui/DialogBox';
 import type { ScrollView, TraitCard } from '../ui/Overlays';
+import type { GameBoard } from '../ui/Games';
 import type { Engine } from './Engine';
 import { Effects } from './Effects';
 import { Input } from './Input';
@@ -19,6 +20,7 @@ import { Player } from './Player';
 import { World, type EntityState } from './World';
 import { preload } from './assets';
 import { markerHeight } from './models';
+import { findPath } from './pathfind';
 
 /**
  * Une partie en cours (une quête).
@@ -37,6 +39,7 @@ export interface GameUI {
   dialog: DialogBox;
   scroll: ScrollView;
   trait: TraitCard;
+  games: GameBoard;
 }
 
 export interface GameCallbacks {
@@ -54,10 +57,10 @@ interface Target {
 }
 
 /** Caméra : position par rapport au joueur, et distance à laquelle elle regarde devant lui. */
-const CAMERA_LANDSCAPE = { offset: new THREE.Vector3(0, 9, 10.5), ahead: 1 };
+const CAMERA_LANDSCAPE = { offset: new THREE.Vector3(0, 9, 10.5), ahead: 1, talk: -0.4 };
 // En portrait (téléphone), l'écran est haut et étroit : on monte la caméra et on
 // regarde plus loin devant, pour que le joueur soit dans le tiers bas de l'écran.
-const CAMERA_PORTRAIT = { offset: new THREE.Vector3(0, 14, 10), ahead: 5 };
+const CAMERA_PORTRAIT = { offset: new THREE.Vector3(0, 14, 10), ahead: 5, talk: 1.2 };
 
 export class Game {
   private readonly runner: QuestRunner;
@@ -79,10 +82,27 @@ export class Game {
   /** Marche automatique : vers un point touché, ou vers l'objectif (guide). */
   private walkTo: Target | null = null;
   private guiding = false;
+  private guideMode = false;
+  private autoActTimer = -1;
+  private path: { x: number; z: number }[] | null = null;
+  private pathGoal = { x: Infinity, z: Infinity };
+  private arrowOn = false;
+  private arrowTimer = 0;
+  private arrowTo: { x: number; z: number } | null = null;
+  private lostTimer = 0;
+  private lostHints = 0;
   private stuck = { best: Infinity, timer: 0, detour: 0, side: 1, sideUntil: 0 };
   private nearest: EntityState | null = null;
   private beaconTimer = 1.5;
   private objectivePending = false;
+  private objectiveSpeech = '';
+  private help = 0;
+  private misses = 0;
+  private guidePaused = false;
+  private heat = -1;
+  private heatTimer = 0;
+  private lastStar: string | null = null;
+  private ahead = 0;
   private fountainAt: THREE.Vector3 | null = null;
   private readonly raycaster = new THREE.Raycaster();
   private readonly groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
@@ -127,19 +147,22 @@ export class Game {
   setPaused(paused: boolean): void {
     this.paused = paused;
     this.input.enabled = !paused;
+    this.ui.games.setPaused(paused);
     if (paused) this.stopWalking();
   }
 
   /** Bouton d'action (clavier, bouton à l'écran, ou touche Entrée). */
   onAction(): void {
     if (this.paused || this.disposed) return;
+    this.autoActTimer = -1;
     if (this.ui.dialog.open) {
       this.ui.dialog.advance();
       return;
     }
     if (this.uiBusy || !this.nearest) return;
     const id = this.nearest.def.id;
-    const actions = this.runner.act(id);
+    const decoy = this.runner.step.type === 'search' && this.nearest.def.model !== 'spot' && !this.runner.wanted().includes(id);
+    const actions = decoy ? [] : this.runner.step.type === 'gather' ? this.runner.touch(id) : this.runner.act(id);
     if (actions.length) {
       this.stopWalking();
       this.handle(actions);
@@ -154,27 +177,71 @@ export class Game {
 
   toggleGuide(): void {
     if (this.paused || this.uiBusy) return;
-    if (this.guiding) {
-      this.stopWalking();
+    if (this.guideMode) {
+      this.setGuideMode(false);
       return;
     }
-    const target = this.guideTarget();
-    if (!target) {
+    if (this.askHelp()) return;
+    this.setGuideMode(true);
+    if (!this.startGuiding(true)) {
       this.ui.hud.toast(t('where.none'));
-      return;
+      speech.speak(t('where.none'));
     }
+    this.focusGame();
+  }
+
+  private get secret(): boolean {
+    const s = this.runner.step;
+    return (!!s.quiet || s.type === 'search' || s.type === 'give') && this.help < 2;
+  }
+
+  private askHelp(): boolean {
+    if (!this.secret) return false;
+    this.help++;
+    this.lostTimer = 0;
+    if (this.help >= 2) return false;
+    this.say(this.hint(), 7000);
+    this.focusGame();
+    return true;
+  }
+
+  private hint(): string {
+    const s = this.runner.step;
+    if (s.type === 'give') return t(this.runner.following.length ? 'give.hintWho' : 'give.hintNeed');
+    const id = s.type === 'search' ? (this.guideTarget()?.entity?.def.id ?? this.runner.wanted()[0]) : s.id;
+    return this.text.riddles?.[id]?.hint ?? t('search.hint');
+  }
+
+  private say(message: string, ms?: number): void {
+    this.ui.hud.toast(message, ms);
+    speech.speak(message);
+  }
+
+  private setGuideMode(on: boolean): void {
+    this.guideMode = on;
+    this.autoActTimer = -1;
+    if (!on) this.stopWalking();
+    this.lostTimer = 0;
+    this.ui.hud.setGuiding(on);
+  }
+
+  private startGuiding(say: boolean): boolean {
+    const target = this.guideTarget();
+    if (!target) return false;
     this.guiding = true;
     this.walkTo = target;
     this.resetStuck();
-    this.ui.hud.setGuiding(true);
-    this.ui.hud.toast(t('where.guiding', { name: target.name }));
-    speech.speak(t('where.guiding', { name: target.name }));
-    this.focusGame();
+    if (say) {
+      this.ui.hud.toast(t('where.guiding', { name: target.name }));
+      speech.speak(t('where.guiding', { name: target.name }));
+    }
+    return true;
   }
 
   /** Décrit en mots où se trouve l'objectif (pour tous, et surtout sans la vue). */
   describeWhere(): void {
     if (this.paused || this.uiBusy || !this.player) return;
+    if (this.askHelp()) return;
     const target = this.guideTarget();
     if (!target) {
       this.ui.hud.toast(t('where.none'));
@@ -184,15 +251,18 @@ export class Game {
     const dx = target.pos.x - this.player.position.x;
     const dz = target.pos.z - this.player.position.z;
     const dist = Math.hypot(dx, dz);
-    let sentence: string;
-    if (dist <= target.stop + 0.6) {
-      sentence = t('where.here', { name: target.name });
+    let parts: string[];
+    if (dist <= arrivedAt(target)) {
+      parts = [t('where.here', { name: target.name })];
     } else {
       const distance = dist < 4 ? t('where.close') : dist < 12 ? t('where.near') : t('where.far');
-      sentence = t('where.sentence', { name: target.name, distance, dir: t(`where.dirs.${screenDirection(dx, dz)}`) });
+      parts = [t('where.looking', { name: target.name }), t('where.direction', { distance, dir: t(`where.dirs.${screenDirection(dx, dz)}`) })];
+      this.arrowOn = true;
+      this.arrowTimer = 0;
     }
-    this.ui.hud.toast(sentence, 5000);
-    speech.speak(sentence);
+    this.ui.hud.toast(parts.join(' '), 5000);
+    if (this.arrowOn && !this.guideMode) parts.push(t(matchMedia('(pointer: coarse)').matches ? 'where.followTouch' : 'where.followKeys'));
+    speech.speak(parts);
     this.focusGame();
   }
 
@@ -205,13 +275,16 @@ export class Game {
     audio.stopAll();
     speech.cancel();
     if (this.ui.dialog.open) this.ui.dialog.close();
+    if (this.ui.scroll.open) this.ui.scroll.close();
+    if (this.ui.trait.open) this.ui.trait.close();
+    if (this.ui.games.open) this.ui.games.close();
     this.ui.hud.reset();
   }
 
   /* -------------------------------------------------- file d'actions */
 
   private get uiBusy(): boolean {
-    return this.pending > 0 || this.ui.dialog.open || this.ui.scroll.open || this.ui.trait.open;
+    return this.pending > 0 || this.ui.dialog.open || this.ui.scroll.open || this.ui.trait.open || this.ui.games.open;
   }
 
   private enqueue(fn: () => void | Promise<void>): void {
@@ -247,9 +320,34 @@ export class Game {
         world?.move(a.moves);
         return;
       case 'follow':
-        world?.follow(a.id);
         audio.pickup();
+        if (this.runner.step.type === 'give') {
+          world?.carry(a.id);
+          this.say(t('give.carry', { name: this.names[a.id] ?? a.id }));
+          return;
+        }
+        world?.follow(a.id);
         this.ui.hud.toast(t('announce.follow', { name: this.names[a.id] ?? a.id }));
+        return;
+      case 'found':
+        this.onFound(a.id);
+        return;
+      case 'miss': {
+        this.misses++;
+        audio.play('drum', 0, 0.3);
+        if (this.misses > 1) this.help = Math.max(this.help, 1);
+        const parts = this.misses > 1 ? [t('search.nothing'), this.hint()] : [t('search.nothing')];
+        this.ui.hud.toast(parts.join(' '), 5000);
+        speech.speak(parts);
+        return;
+      }
+      case 'putback':
+        world?.putBack(a.id);
+        return;
+      case 'given':
+        this.quietAgain();
+        if (this.player) world?.giveTo(a.id, a.to, this.player.position);
+        audio.play('chime');
         return;
       case 'deliver':
         world?.deliver(a.id, a.zone);
@@ -280,6 +378,13 @@ export class Game {
         this.focusGame();
         this.handle(this.runner.done(TRAIT_KEY));
         return;
+      case 'game':
+        this.ui.games.calm = this.calm;
+        this.ui.games.easy = this.settings.level === 'petit';
+        await this.ui.games.play(a.step, this.text, this.def.id);
+        this.focusGame();
+        this.handle(this.runner.done(gameKey(a.step.id)));
+        return;
       case 'complete':
         save.quests[this.def.id] = { step: 0, done: true };
         persist();
@@ -290,19 +395,68 @@ export class Game {
 
   private onStep(): void {
     const step = this.runner.step;
-    const objective = this.text.objectives[step.id] ?? null;
-    this.ui.hud.setObjective(objective);
-    if (step.type !== 'gather') this.ui.hud.setCounter(0, 0);
+    if (step.type !== 'gather' && step.type !== 'search' && step.type !== 'give') this.ui.hud.setCounter(0, 0);
     this.world?.highlightZone(step.type === 'gather' || step.type === 'reach' ? step.zone : null);
-    this.objectivePending = !!objective;
+    this.world?.showSpots(step.type === 'search' && !step.auto ? (step.spots ?? this.world.spots) : []);
     this.stopWalking();
+    this.lastStar = null;
+    this.quietAgain();
+    if (!this.secret && this.guidePaused) {
+      this.guidePaused = false;
+      this.setGuideMode(true);
+    }
+    this.showObjective();
+    this.autoActTimer = -1;
+    this.lostTimer = 0;
+    this.lostHints = 0;
+    this.arrowOn = false;
     const prev = save.quests[this.def.id];
     save.quests[this.def.id] = { step: this.runner.index, done: prev?.done ?? false };
     persist();
   }
 
+  private showObjective(): void {
+    const step = this.runner.step;
+    const clue = step.type === 'search' && !step.free ? this.text.riddles?.[this.runner.wanted()[0]]?.clue : undefined;
+    const text = clue ?? this.text.objectives[step.id] ?? null;
+    this.ui.hud.setObjective(text, t(clue ? 'search.riddle' : 'hud.objective'));
+    this.objectiveSpeech = clue ?? (text ? t('announce.objective', { text }) : '');
+    this.objectivePending = !!text;
+  }
+
+  private quietAgain(): void {
+    this.help = 0;
+    this.misses = 0;
+    this.heat = -1;
+    this.arrowOn = false;
+    this.lostTimer = 0;
+    this.lostHints = 0;
+    if (this.secret && this.guideMode) {
+      this.guidePaused = true;
+      this.setGuideMode(false);
+    }
+  }
+
+  private onFound(id: string): void {
+    const icon = this.text.riddles?.[id]?.icon;
+    this.stopWalking();
+    this.quietAgain();
+    audio.pickup();
+    if (icon) this.ui.hud.reward(icon);
+    this.ui.hud.setHeat(null);
+    const star = this.world?.entity(id);
+    if (star?.def.hidden) {
+      if (this.lastStar) this.world!.hide([this.lastStar]);
+      star.obj.position.copy(this.player!.position);
+      this.world!.show([id]);
+      this.lastStar = id;
+    }
+    this.showObjective();
+  }
+
   private async playLines(lines: DialogLine[]): Promise<void> {
     this.ui.hud.setAction(null);
+    this.ui.hud.hideToast();
     await this.ui.dialog.play(lines, {
       names: this.names,
       colors: this.colors,
@@ -336,6 +490,7 @@ export class Game {
     await fadeThrough(async () => {
       // Téléchargement des modèles 3D de ce lieu (une seule fois ; ensuite ils sont en cache).
       await preload(World.assetsNeeded(wdef, chapter), (done, total) => this.ui.hud.loading(done, total));
+      if (this.disposed) return;
       this.effects?.dispose();
       this.world?.dispose();
       this.worldId = chapter.world;
@@ -363,9 +518,10 @@ export class Game {
       };
       this.colors = { narrator: '#ffc21a', player: wdef.player.look.tunic };
       for (const [id, e] of this.world.entities) this.colors[id] = e.def.look?.tunic ?? this.def.color;
-      this.ui.hud.setSouvenir(wdef.souvenir ? `${t('hud.souvenir')} · ${wtext.name}` : null);
+      this.ui.hud.setSouvenir(wdef.souvenir ? typo(`${t('hud.souvenir')} : ${wtext.name}`) : null);
       this.snapCamera();
     }, this.calm);
+    if (this.disposed) return;
     announce(t('announce.worldEnter', { place: wtext.name }));
     music.play(wdef.souvenir ? 'souvenir' : 'zion');
     // Ambiance sonore : oiseaux partout, eau si le lieu a une fontaine.
@@ -387,10 +543,12 @@ export class Game {
     let dir = { x: 0, y: 0 };
     if (active) {
       if (this.input.hasManualInput()) {
+        if (this.guideMode) this.setGuideMode(false);
         if (this.walkTo) this.stopWalking();
         dir = this.input.direction();
-      } else if (this.walkTo) {
-        dir = this.steer(dt);
+      } else {
+        if (this.guideMode && !this.walkTo && this.autoActTimer < 0 && !this.objectivePending) this.startGuiding(false);
+        if (this.walkTo) dir = this.steer(dt);
       }
     }
     player.update(dt, dir, world);
@@ -402,23 +560,30 @@ export class Game {
     this.followCamera(dt);
 
     const target = this.runner.busy ? null : this.guideTarget();
-    world.setMarker(target?.entity ? target.pos : target?.zone ? target.pos : null, target?.entity ? markerHeight(target.entity.def.model, target.entity.def.look) : 1.2);
+    const shown = this.secret && !target?.zone ? null : target;
+    world.setMarker(shown?.pos ?? null, shown?.entity ? markerHeight(shown.entity.def.model, shown.entity.def.look) : 1.2);
+
+    this.updateArrow(dt, time, active ? shown : null);
+    this.updateHeat(dt, target, active);
 
     if (!active) {
       this.ui.hud.setAction(null);
       return;
     }
     this.checkGather();
+    this.checkStars();
     this.checkZones();
     this.checkNearest();
     this.beacon(dt, target);
+    if (this.autoActTimer >= 0) {
+      this.autoActTimer -= dt;
+      if (this.autoActTimer < 0) this.onAction();
+    }
+    this.lostHint(dt, target);
     if (this.objectivePending) {
       this.objectivePending = false;
-      const text = this.text.objectives[this.runner.step.id];
-      if (text) {
-        announce(t('announce.objective', { text }));
-        speech.speak(t('announce.objective', { text }));
-      }
+      announce(this.objectiveSpeech);
+      speech.speak(this.objectiveSpeech);
     }
   }
 
@@ -430,6 +595,16 @@ export class Game {
       const e = this.world!.entity(id);
       if (!e || !e.obj.visible) continue;
       if (e.obj.position.distanceTo(p) <= Math.max(1.6, e.reach * 0.9)) this.handle(this.runner.touch(id));
+    }
+  }
+
+  private checkStars(): void {
+    const step = this.runner.step;
+    if (step.type !== 'search' || !step.auto) return;
+    const p = this.player!.position;
+    for (const id of this.runner.wanted()) {
+      const e = this.world!.entity(id);
+      if (e && e.obj.position.distanceTo(p) <= e.reach) return this.handle(this.runner.act(id));
     }
   }
 
@@ -452,16 +627,19 @@ export class Game {
   private checkNearest(): void {
     const p = this.player!.position;
     const step = this.runner.step;
-    const target = step.type === 'talk' || step.type === 'interact' ? step.target : null;
+    const targets = step.type === 'gather' ? [] : this.runner.pendingTargets();
+    const items = step.type === 'give' ? Object.keys(step.gifts).filter((k) => !this.runner.delivered.has(k)) : [];
+    const people = step.type === 'give' ? items.map((k) => step.gifts[k]) : [];
     const idle = { ...worldText(this.worldId).idle, ...this.text.idle };
     let best: EntityState | null = null;
     let bestD = Infinity;
     for (const [id, e] of this.world!.entities) {
-      if (!e.obj.visible || e.mode === 'follow') continue;
-      if (id !== target && !idle[id]) continue;
+      if (!e.obj.visible || e.mode === 'follow' || e.mode === 'carry') continue;
+      const useful = targets.includes(id) || items.includes(id) || people.includes(id) || e.def.model === 'spot';
+      if (!useful && !idle[id]) continue;
       const d = e.obj.position.distanceTo(p);
       // La cible de l'étape est prioritaire sur les bavardages.
-      const score = id === target ? d - 1 : d;
+      const score = this.guiding && this.walkTo?.entity === e ? -Infinity : useful ? d - 1 : d;
       if (d <= e.reach && score < bestD) {
         best = e;
         bestD = score;
@@ -475,15 +653,20 @@ export class Game {
     }
     const id = best.def.id;
     const name = this.names[id] ?? id;
-    const verb = this.text.verbs?.[id] ?? worldText(this.worldId).verbs?.[id];
-    const isUse = step.type === 'interact' && id === target;
+    const verb =
+      best.def.model === 'spot'
+        ? t('search.look')
+        : items.includes(id)
+          ? t('give.take', { name })
+          : people.includes(id) && this.runner.following.length
+            ? t('give.offer', { name })
+            : (this.text.verbs?.[id] ?? worldText(this.worldId).verbs?.[id]);
+    const isUse = step.type === 'interact' && targets.includes(id);
     this.ui.hud.setAction(verb ?? (isUse ? t('hud.use', { name }) : t('hud.talk', { name })));
-    // Arrivé près de la cible avec le guide : on s'arrête et on explique quoi faire.
-    if (this.guiding && id === target) {
+    // Un enfant qui ne lit pas encore ne sait pas quel bouton toucher : le guide agit à sa place.
+    if (this.guiding && this.walkTo?.entity === best) {
       this.stopWalking();
-      const msg = t('where.arrived', { name });
-      this.ui.hud.toast(msg);
-      speech.speak(msg);
+      this.autoActTimer = 0.8;
     }
   }
 
@@ -495,7 +678,7 @@ export class Game {
     const step = this.runner.step;
     const entityTarget = (id: string): Target | null => {
       const e = world.entity(id);
-      if (!e || !e.obj.visible) return null;
+      if (!e || (!e.obj.visible && !(step.type === 'search' && step.auto))) return null;
       return { pos: e.obj.position, stop: Math.max(1.2, e.reach * 0.7), name: this.names[id] ?? id, entity: e };
     };
     const zoneTarget = (id: string): Target | null => {
@@ -505,16 +688,16 @@ export class Game {
     };
     if (step.type === 'talk' || step.type === 'interact') return entityTarget(step.target);
     if (step.type === 'reach') return zoneTarget(step.zone);
-    if (step.type === 'gather') {
-      const p = player.position;
-      const pending = this.runner
-        .pendingTargets()
-        .map(entityTarget)
-        .filter((x): x is Target => !!x)
-        .sort((a, b) => a.pos.distanceTo(p) - b.pos.distanceTo(p));
-      return pending[0] ?? zoneTarget(step.zone);
-    }
-    return null;
+    const p = player.position;
+    const pending = this.runner.pendingTargets();
+    const current = this.guiding ? this.walkTo?.entity?.def.id : undefined;
+    const kept = current && pending.includes(current) ? entityTarget(current) : null;
+    if (kept) return kept;
+    const nearest = pending
+      .map(entityTarget)
+      .filter((x): x is Target => !!x)
+      .sort((a, b) => a.pos.distanceTo(p) - b.pos.distanceTo(p))[0];
+    return nearest ?? (step.type === 'gather' ? zoneTarget(step.zone) : null);
   }
 
   /** Direction de marche automatique, avec un petit contournement si on est bloqué. */
@@ -543,16 +726,28 @@ export class Game {
     } else {
       this.stuck.timer += dt;
     }
-    if (this.stuck.timer > 1.5) {
+    const stuck = this.stuck.timer > 1.5;
+    if (stuck) {
       this.stuck.detour = 0.9;
       this.stuck.timer = 0;
       this.stuck.best = d;
     }
     let x = dx / d;
     let y = -dz / d;
-    // Un obstacle sur la route ? On le longe par le côté le plus proche (vecteur perpendiculaire).
-    const obstacle = this.world!.firstObstacle(p, target.pos);
-    if (obstacle) {
+    const world = this.world!;
+    if (stuck || !this.path || Math.hypot(target.pos.x - this.pathGoal.x, target.pos.z - this.pathGoal.z) > 0.8) {
+      this.path = findPath(world.obstacles, world.radius, 0.5, p, target.pos, target.stop) ?? [];
+      this.pathGoal = { x: target.pos.x, z: target.pos.z };
+    }
+    const path = this.path;
+    while (path?.length && Math.hypot(path[0].x - p.x, path[0].z - p.z) < 0.4) path.shift();
+    const next = path?.[0];
+    const obstacle = next ? null : world.firstObstacle(p, target.pos);
+    if (next) {
+      const nd = Math.hypot(next.x - p.x, next.z - p.z) || 1;
+      x = (next.x - p.x) / nd;
+      y = -(next.z - p.z) / nd;
+    } else if (obstacle) {
       const ox = obstacle.x - p.x;
       const oz = obstacle.z - p.z;
       // Le côté choisi est gardé 2,5 s : un gros obstacle fait de plusieurs cercles
@@ -585,15 +780,62 @@ export class Game {
     return { x, y };
   }
 
+  /** La flèche suit le vrai chemin, pas la ligne droite : sinon elle mènerait dans un mur. */
+  private updateArrow(dt: number, time: number, target: Target | null): void {
+    const world = this.world!;
+    const p = this.player!.position;
+    if (!this.arrowOn || !target || Math.hypot(target.pos.x - p.x, target.pos.z - p.z) <= arrivedAt(target)) {
+      world.setArrow(p, null, time);
+      this.arrowTimer = 0;
+      return;
+    }
+    this.arrowTimer -= dt;
+    if (this.arrowTimer <= 0) {
+      this.arrowTimer = 0.4;
+      const path = findPath(world.obstacles, world.radius, 0.5, p, target.pos, target.stop);
+      this.arrowTo = path?.find((w) => Math.hypot(w.x - p.x, w.z - p.z) > 1) ?? { x: target.pos.x, z: target.pos.z };
+    }
+    world.setArrow(p, this.arrowTo, time);
+  }
+
+  private updateHeat(dt: number, target: Target | null, active: boolean): void {
+    const step = this.runner.step;
+    if (step.type !== 'search' || !target?.entity || !(this.help > 0 || step.auto || this.settings.level === 'petit')) {
+      this.ui.hud.setHeat(null);
+      return;
+    }
+    if (!active) return;
+    const dx = target.pos.x - this.player!.position.x;
+    const d = Math.hypot(dx, target.pos.z - this.player!.position.z);
+    const level = d < target.entity.reach + 0.8 ? 3 : d < 9 ? 2 : d < 16 ? 1 : 0;
+    this.ui.hud.setHeat(level);
+    if (level !== this.heat && this.heat >= 0 && !speech.speaking) speech.speak(t(`search.heat${level}`));
+    this.heat = level;
+    this.heatTimer -= dt;
+    if (this.heatTimer > 0) return;
+    this.heatTimer = 1.9 - level * 0.4;
+    audio.heat(level, this.settings.beacon ? Math.max(-1, Math.min(1, dx / 8)) : 0);
+  }
+
   private stopWalking(): void {
     this.walkTo = null;
-    if (this.guiding) {
-      this.guiding = false;
-      this.ui.hud.setGuiding(false);
-    }
+    this.guiding = false;
+    this.path = null;
+  }
+
+  private lostHint(dt: number, target: Target | null): void {
+    if (this.guideMode || !target || this.lostHints >= 3) return;
+    this.lostTimer += dt;
+    if (this.lostTimer < 25 + this.lostHints * 20) return;
+    this.lostTimer = 0;
+    this.lostHints++;
+    const touch = matchMedia('(pointer: coarse)').matches;
+    this.say(t(this.secret ? (touch ? 'search.lostTouch' : 'search.lostKeys') : touch ? 'hud.lostTouch' : 'hud.lostKeys'), 6000);
+    this.ui.hud.nudgeGuide();
   }
 
   private resetStuck(): void {
+    this.path = null;
     this.stuck = { best: Infinity, timer: 0, detour: 0, side: 1, sideUntil: 0 };
   }
 
@@ -609,8 +851,15 @@ export class Game {
     for (const e of this.world.entities.values()) {
       if (e.obj.visible && e.obj.position.distanceTo(hit) < 1.4) entity = e;
     }
+    // L'étincelle d'un endroit à fouiller flotte en l'air : on compare avec sa place à l'écran.
+    const finger = new THREE.Vector2(clientX - rect.left, clientY - rect.top);
+    for (const e of this.world.entities.values()) {
+      if (e.def.model !== 'spot' || !e.obj.visible) continue;
+      const at = e.obj.position.clone().setY(2.2).project(this.engine.camera);
+      if (at.z < 1 && finger.distanceTo(new THREE.Vector2(((at.x + 1) / 2) * rect.width, ((1 - at.y) / 2) * rect.height)) < 48) entity = e;
+    }
+    if (this.guideMode) this.setGuideMode(false);
     this.guiding = false;
-    this.ui.hud.setGuiding(false);
     this.resetStuck();
     this.walkTo = entity
       ? { pos: entity.obj.position, stop: Math.max(1.1, entity.reach * 0.7), name: entity.def.id, entity }
@@ -619,7 +868,11 @@ export class Game {
 
   /** Bip spatialisé vers l'objectif, toutes les ~2,5 s. */
   private beacon(dt: number, target: Target | null): void {
-    if (!this.settings.beacon || !target || !this.player) return;
+    if (!target || !this.player) return;
+    const step = this.runner.step;
+    // Ce qu'il faut trouver ne sonne pas, sauf si l'étape se joue justement à l'oreille.
+    const byEar = step.type === 'gather' && !!step.beacon && !!step.quiet;
+    if (!byEar && (this.secret || !this.settings.beacon)) return;
     this.beaconTimer -= dt;
     if (this.beaconTimer > 0) return;
     this.beaconTimer = 2.5;
@@ -629,7 +882,6 @@ export class Game {
     if (dist < target.stop + 0.5) return;
     const pan = Math.max(-1, Math.min(1, dx / 8));
     const volume = Math.max(0.3, Math.min(1, 1 - dist / 40));
-    const step = this.runner.step;
     const sound: SoundName = step.type === 'gather' && step.beacon && target.entity ? step.beacon : 'ping';
     this.playSound(sound, pan, volume);
   }
@@ -649,9 +901,11 @@ export class Game {
     const cam = this.engine.camera;
     const rig = this.cameraRig();
     const goal = p.clone().add(rig.offset);
-    cam.position.lerp(goal, dt >= 1 ? 1 : 1 - Math.exp(-dt * 5));
+    const ease = dt >= 1 ? 1 : 1 - Math.exp(-dt * 5);
+    cam.position.lerp(goal, ease);
+    this.ahead += ((this.ui.dialog.open ? rig.talk : rig.ahead) - this.ahead) * ease;
     // On vise un point devant le joueur, calculé depuis la position (lissée) de la caméra.
-    cam.lookAt(cam.position.x - rig.offset.x, 0.8, cam.position.z - rig.offset.z - rig.ahead);
+    cam.lookAt(cam.position.x - rig.offset.x, 0.8, cam.position.z - rig.offset.z - this.ahead);
   }
 
   private focusGame(): void {
@@ -677,8 +931,15 @@ export class Game {
       player: this.player ? [this.player.position.x, this.player.position.z] : null,
       target: this.guideTarget()?.name ?? null,
       targetId: this.guideTarget()?.entity?.def.id ?? null,
+      type: this.runner.step.type,
+      help: this.help,
+      heat: this.heat,
     };
   }
+}
+
+function arrivedAt(target: Target): number {
+  return target.entity ? Math.max(target.stop, target.entity.reach * 0.9) : target.stop;
 }
 
 /** Direction écran en 8 secteurs (haut = s'éloigner de la caméra). */

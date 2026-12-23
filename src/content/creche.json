@@ -1,0 +1,31 @@
+{
+  "_aide": "La crèche de Zion se remplit jour après jour. day = le jour (1 à 10) où l'élément arrive ; 0 = là depuis le début. L'élément du jour est caché : une étape de la mission le fait apparaître avec show.",
+  "player": { "pos": [9.8, 12], "rot": 180 },
+  "clear": [[15, 14], [6, 12], [13, -6]],
+  "zones": [{ "id": "creche", "pos": [10, 9], "radius": 1.7 }],
+  "entities": [
+    { "day": 0, "id": "gardien", "model": "person", "pos": [7.2, 10.2], "rot": 60, "wander": 0, "look": { "tunic": "#1a237e", "accent": "#ffc21a", "beard": "#f5f5f5", "hair": "#e0e0e0", "skin": "#7a4a2a", "staff": true, "lantern": true, "base": "man" } },
+    { "day": 0, "id": "guirlandes", "model": "garlands", "pos": [0, 0] },
+    { "day": 0, "id": "mouton_enclos_a", "model": "sheep", "pos": [18.6, 4.6], "rot": -40, "wander": 0.8 },
+    { "day": 0, "id": "mouton_enclos_b", "model": "sheep", "pos": [17.4, 3.2], "rot": 110, "wander": 0.8 },
+    { "day": 1, "id": "creche_etable", "model": "stable", "pos": [10, 5.4] },
+    { "day": 1, "id": "creche_marie", "model": "person", "pos": [8.9, 6.9], "rot": 20, "wander": 0, "look": { "base": "woman", "tunic": "#2b6fe0", "accent": "#ffffff", "scarf": "#ffffff", "skin": "#a8693a", "hair": "#2b1a10", "height": 0.94 } },
+    { "day": 2, "id": "creche_joseph", "model": "person", "pos": [11.2, 6.9], "rot": -20, "wander": 0, "look": { "base": "man", "tunic": "#a0522d", "accent": "#f2c14e", "beard": "#3e2410", "hair": "#3e2410", "skin": "#8d5524", "staff": true } },
+    { "day": 2, "id": "creche_bebe", "model": "manger", "pos": [10.05, 7.2] },
+    { "day": 2, "id": "creche_ane", "model": "donkey", "pos": [8.4, 4.9], "rot": 50 },
+    { "day": 3, "id": "creche_ange", "model": "angel", "pos": [10, 4.6] },
+    { "day": 3, "id": "creche_berger_a", "model": "person", "pos": [6.9, 6.6], "rot": 60, "wander": 0, "look": { "base": "man", "tunic": "#8d6e4a", "accent": "#e8d8b0", "beard": "#2b1a10", "hair": "#2b1a10", "skin": "#7a4a2a", "staff": true } },
+    { "day": 3, "id": "creche_berger_b", "model": "person", "pos": [7.4, 8.1], "rot": 70, "wander": 0, "look": { "base": "man2", "tunic": "#c0703a", "accent": "#ffffff", "hair": "#1b1b1b", "skin": "#5a3520", "height": 0.82 } },
+    { "day": 4, "id": "creche_etoile", "model": "noelstar", "pos": [10, 7.1] },
+    { "day": 4, "id": "creche_mage_or", "model": "person", "pos": [12.9, 7.6], "rot": -50, "wander": 0, "look": { "base": "man", "tunic": "#c8102e", "accent": "#ffd23f", "beard": "#e0e0e0", "hair": "#e0e0e0", "skin": "#c68642" } },
+    { "day": 4, "id": "creche_mage_encens", "model": "person", "pos": [13.7, 6.3], "rot": -60, "wander": 0, "look": { "base": "man2", "tunic": "#0f9d58", "accent": "#ffd23f", "hair": "#1b1b1b", "skin": "#4a2c1a" } },
+    { "day": 4, "id": "creche_mage_myrrhe", "model": "person", "pos": [13.3, 9], "rot": -70, "wander": 0, "look": { "base": "man", "tunic": "#7c4dff", "accent": "#ffd23f", "beard": "#1b1b1b", "hair": "#1b1b1b", "skin": "#8d5524" } },
+    { "day": 5, "id": "creche_colombes", "model": "doves", "pos": [10, 6.4] },
+    { "day": 6, "id": "creche_lanterne", "model": "lamp", "pos": [12.2, 10.6], "reach": 2.2 },
+    { "day": 7, "id": "creche_bougies", "model": "candles", "pos": [10, 9] },
+    { "day": 8, "id": "creche_panier", "model": "basket", "pos": [8.2, 9.2] },
+    { "day": 9, "id": "creche_fleurs_a", "model": "flowers", "pos": [8.6, 8.2], "scale": 1.8 },
+    { "day": 9, "id": "creche_fleurs_b", "model": "flowers", "pos": [11.6, 8.3], "scale": 1.8 },
+    { "day": 10, "id": "creche_pierres", "model": "memorial", "pos": [14.4, 10.1] }
+  ]
+}

@@ -158,19 +158,22 @@
     "lea": [
       {
         "who": "lea",
-        "text": "Bonne chance ! Regarde bien derrière les maisons, près des remparts."
+        "text": "Bonne chance ! Regarde bien derrière les maisons, près des remparts.",
+        "audio": "/audio/fr/idle/ac73535b.mp3"
       }
     ],
     "samy": [
       {
         "who": "samy",
-        "text": "On attend Timothée pour recommencer la ronde."
+        "text": "On attend Timothée pour recommencer la ronde.",
+        "audio": "/audio/fr/idle/3e281777.mp3"
       }
     ],
     "ana": [
       {
         "who": "ana",
-        "text": "Tu crois qu'il voudra bien revenir ?"
+        "text": "Tu crois qu'il voudra bien revenir ?",
+        "audio": "/audio/fr/idle/47927c2e.mp3"
       }
     ]
   },

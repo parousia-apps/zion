@@ -6,7 +6,7 @@
     "name": "Compassion",
     "description": "Having compassion means seeing someone's pain, feeling it in your heart, and stopping to help.",
     "jesus": "When Jesus saw people who were sick, lonely or sad, he was moved with compassion. He stopped, touched them and healed them. No one was too small or too different for him.",
-    "jesusRef": "Matthew 9:36 · Mark 1:40-41"
+    "jesusRef": "Matthew 9:36 and Mark 1:40-41"
   },
   "names": {
     "naomi_sol": "Naomi",
@@ -167,13 +167,15 @@
     "presse1": [
       {
         "who": "presse1",
-        "text": "Sorry, I'm very late! Someone else will take care of it."
+        "text": "Sorry, I'm very late! Someone else will take care of it.",
+        "audio": "/audio/en/idle/19febec8.mp3"
       }
     ],
     "presse2": [
       {
         "who": "presse2",
-        "text": "I haven't got time, I have business to do!"
+        "text": "I haven't got time, I have business to do!",
+        "audio": "/audio/en/idle/56d0acf5.mp3"
       }
     ]
   },

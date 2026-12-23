@@ -48,6 +48,7 @@ export class Speech {
   voiceURI = '';
   /** Prévenu quand une voix commence ou arrête de parler (pour baisser la musique). */
   onActivity: (speaking: boolean) => void = () => {};
+  speaking = false;
   private audioEl: HTMLAudioElement | null = null;
   private token = 0;
   /** Recueil des phrases enregistrées : clé → fichier mp3. */
@@ -89,15 +90,17 @@ export class Speech {
    * Lit un texte. `onEnd` est appelé à la fin de la lecture (ou tout de suite
    * si la lecture est désactivée ou impossible), jamais si elle est interrompue.
    */
-  speak(text: string | string[], opts: { audio?: string; onEnd?: () => void } = {}): void {
+  speak(text: string | string[], opts: { audio?: string; onEnd?: () => void; onPart?: (index: number) => void } = {}): void {
     this.cancel();
     const token = ++this.token;
     const end = () => {
       if (token !== this.token) return;
+      this.speaking = false;
       this.onActivity(false);
       opts.onEnd?.();
     };
     if (!this.enabled) return;
+    this.speaking = true;
     this.onActivity(true);
 
     const parts = (Array.isArray(text) ? text : [text]).filter((p) => p.trim());
@@ -109,6 +112,7 @@ export class Speech {
     const next = (i: number) => {
       if (token !== this.token) return;
       if (i >= parts.length) return end();
+      opts.onPart?.(i);
       const file = this.phrases[phraseKey(parts[i])];
       const synth = () => this.synth(parts[i], () => token === this.token && next(i + 1));
       if (file) this.play(file, () => next(i + 1), synth);
@@ -127,6 +131,7 @@ export class Speech {
 
   cancel(): void {
     this.token++;
+    this.speaking = false;
     this.onActivity(false);
     if (this.audioEl) {
       this.audioEl.pause();
@@ -154,6 +159,8 @@ function cleanForSpeech(text: string): string {
   return text
     .replace(/[«»"]/g, '')
     .replace(/\p{Extended_Pictographic}/gu, '')
+    // Les voix de l'appareil épellent « bêê » lettre par lettre : on leur donne un mot qui sonne pareil.
+    .replace(/\bbê+(?!\p{L})/giu, 'baie')
     .trim();
 }
 

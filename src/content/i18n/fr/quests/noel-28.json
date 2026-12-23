@@ -1,0 +1,400 @@
+{
+  "title": "Une naissance nouvelle",
+  "summary": "À Noël, on se souvient de la naissance de Jésus. Une nuit, il a parlé à Nicodème d'une autre naissance : celle qu'il veut t'offrir aujourd'hui.",
+  "reference": "Jean 3, versets 1 à 16",
+  "daily": {
+    "learn": "Aujourd'hui, j'apprends que Jésus me donne une vie nouvelle.",
+    "gift": "ma vie",
+    "tease": "Un homme très savant vient voir Jésus en pleine nuit. Quelle est sa question ?",
+    "card": "Naître de nouveau, c'est croire en Jésus et lui donner sa vie. Il pardonne, et il donne un cœur tout neuf. Veux-tu lui dire oui ?"
+  },
+  "trait": {
+    "name": "La vie nouvelle",
+    "description": "Avec Jésus, on peut naître de nouveau : il pardonne tout et nous donne un cœur neuf, pour une vie toute nouvelle.",
+    "jesus": "Jésus est venu pour que nous puissions naître de nouveau. Il a dit à Nicodème : « Dieu a tant aimé le monde qu'il a donné son Fils unique. »",
+    "jesusRef": "Jean 3.16"
+  },
+  "names": {
+    "joel": "Joël",
+    "maya": "Maya",
+    "kofi": "Kofi"
+  },
+  "verbs": {
+    "creche_lanterne": "Allumer la lanterne"
+  },
+  "objectives": {
+    "intro": "Va voir Ezra, le Gardien, près de la crèche.",
+    "lanterns": "Trouve Joël, Maya et Kofi, et amène-les à la crèche.",
+    "light": "Allume la grande lanterne, près de la crèche.",
+    "debrief": "Retourne voir Ezra, près de la crèche.",
+    "approche": "Approche-toi de la crèche pour prier."
+  },
+  "dialogs": {
+    "intro": [
+      {
+        "who": "gardien",
+        "text": "Bonsoir, petit veilleur ! Regarde comme Zion brille cette nuit : c'est le temps de Noël.",
+        "audio": "/audio/fr/noel-28/intro-0-d560ae35.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "À Noël, on se souvient de la naissance de Jésus. Il est venu tout petit, dans une crèche, parce que Dieu nous aime.",
+        "audio": "/audio/fr/noel-28/intro-1-58ae4b9f.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Depuis le début de nos dix jours, je te parle de naître de nouveau. Ce soir, tu vas comprendre.",
+        "audio": "/audio/fr/noel-28/intro-2-342d7716.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Et Jésus a parlé d'une autre naissance, une naissance nouvelle. Écoute ce qu'il a dit à un homme venu le voir en pleine nuit.",
+        "audio": "/audio/fr/noel-28/intro-3-3e80c095.mp3"
+      }
+    ],
+    "plan": [
+      {
+        "who": "gardien",
+        "text": "Bientôt, une nouvelle année va commencer. Ce soir, les veilleurs veulent la donner à Jésus.",
+        "audio": "/audio/fr/noel-28/plan-0-1f8ee20f.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Joël, Maya et Kofi se promènent dans la cité avec leur lanterne. Va les chercher, et amène-les à la crèche.",
+        "audio": "/audio/fr/noel-28/plan-1-fac3804c.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Écoute bien, je ne le dirai qu'une fois : Joël goûte les raisins de la vigne. Maya est partie voir le puits. Kofi lit sa Bible sous un palmier.",
+        "audio": "/audio/fr/noel-28/plan-2-fa709724.mp3"
+      }
+    ],
+    "joel": [
+      {
+        "who": "joel",
+        "text": "Tu viens me chercher pour prier ? Super !",
+        "audio": "/audio/fr/noel-28/joel-0-874dde1e.mp3"
+      },
+      {
+        "who": "joel",
+        "text": "Tu sais, cette année, je me suis souvent mis en colère. Je veux donner mes colères à Jésus, et apprendre à pardonner.",
+        "audio": "/audio/fr/noel-28/joel-1-bc5e026b.mp3"
+      }
+    ],
+    "maya": [
+      {
+        "who": "maya",
+        "text": "Oh, te voilà ! J'avais un peu peur toute seule dans le noir.",
+        "audio": "/audio/fr/noel-28/maya-0-d71a7682.mp3"
+      },
+      {
+        "who": "maya",
+        "text": "Je veux donner mes peurs à Jésus. Avec lui, je n'ai pas besoin d'avoir peur de la nuit, ni de la nouvelle année !",
+        "audio": "/audio/fr/noel-28/maya-1-7124eeb8.mp3"
+      }
+    ],
+    "kofi": [
+      {
+        "who": "kofi",
+        "text": "Je t'attendais ! J'ai même apporté ma Bible.",
+        "audio": "/audio/fr/noel-28/kofi-0-3907b586.mp3"
+      },
+      {
+        "who": "kofi",
+        "text": "Moi, je veux donner mes journées à Jésus : lui parler chaque matin, et lire ma Bible avec lui.",
+        "audio": "/audio/fr/noel-28/kofi-1-8fb7b1b1.mp3"
+      }
+    ],
+    "together": [
+      {
+        "who": "narrator",
+        "text": "Les trois enfants sont réunis devant la crèche, leur lanterne à la main.",
+        "audio": "/audio/fr/noel-28/together-0-3d5d1ae2.mp3"
+      },
+      {
+        "who": "kofi",
+        "text": "Viens, on allume la grande lanterne ensemble !",
+        "audio": "/audio/fr/noel-28/together-1-abad56f1.mp3"
+      }
+    ],
+    "light": [
+      {
+        "who": "narrator",
+        "text": "Tu allumes la grande lanterne. Sa lumière éclaire toute la crèche.",
+        "fx": "glow",
+        "audio": "/audio/fr/noel-28/light-0-e38b9997.mp3"
+      },
+      {
+        "who": "maya",
+        "text": "On prie ensemble ?",
+        "audio": "/audio/fr/noel-28/light-1-2aa6599a.mp3"
+      },
+      {
+        "who": "joel",
+        "text": "Jésus, merci d'être venu pour nous. Je te donne la fin de mon année, avec ce qui était beau et ce qui était difficile.",
+        "audio": "/audio/fr/noel-28/light-2-2b247915.mp3"
+      },
+      {
+        "who": "kofi",
+        "text": "Et je te donne ma nouvelle année, chaque jour, du premier au dernier. Amen !",
+        "audio": "/audio/fr/noel-28/light-3-5c31fc6f.mp3"
+      }
+    ],
+    "verset": [
+      {
+        "who": "kofi",
+        "text": "Regarde ce que Jésus a dit à Nicodème cette nuit-là. C'est mon verset préféré ! Tu m'aides à le remettre dans l'ordre ?",
+        "audio": "/audio/fr/noel-28/verset-0-63ad306b.mp3"
+      }
+    ],
+    "debrief": [
+      {
+        "who": "gardien",
+        "text": "Quelle belle lumière ! Tu as compris ce que Jésus a dit à Nicodème ?",
+        "audio": "/audio/fr/noel-28/debrief-0-c5af3559.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Naître de nouveau, ce n'est pas redevenir un bébé. C'est dire à Jésus : « Je crois en toi, je te donne ma vie. » Alors il nous pardonne, et son Esprit nous donne un cœur tout neuf.",
+        "audio": "/audio/fr/noel-28/debrief-1-05b553cb.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Tu peux le lui dire toi aussi, avec tes mots, ce soir ou quand tu veux. Et tu peux en parler à tes parents, ou à quelqu'un de ton église.",
+        "audio": "/audio/fr/noel-28/debrief-2-79a5a6b8.mp3"
+      }
+    ],
+    "demain": [
+      {
+        "who": "gardien",
+        "text": "Dieu a vu ton cœur, petit veilleur. Chaque jour avec lui est un nouveau départ.",
+        "audio": "/audio/fr/noel-28/demain-0-ffafb7af.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Si tu as donné ta vie à Jésus ce soir, dis-le à quelqu'un que tu aimes et qui prie avec toi. C'est une grande joie !",
+        "audio": "/audio/fr/noel-28/demain-1-145d6f89.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Demain, Jésus nous apprend à prier. Reviens demain : trois morceaux de sa prière se sont perdus dans la ville !",
+        "audio": "/audio/fr/noel-28/demain-2-90773c97.mp3"
+      }
+    ]
+  },
+  "scrolls": {
+    "story": {
+      "title": "Nicodème et la naissance nouvelle",
+      "reference": "Jean 3, versets 1 à 16",
+      "panels": [
+        {
+          "icon": "ill:nico-nuit",
+          "text": "À Jérusalem vivait Nicodème, un chef très respecté, qui connaissait par cœur la loi de Dieu. Une nuit, sans que personne le sache, il va voir Jésus.",
+          "audio": "/audio/fr/noel-28/scroll-story-0-e119a891.mp3"
+        },
+        {
+          "icon": "ill:nico-rencontre",
+          "text": "« Maître, dit-il, nous savons que Dieu t'a envoyé. » Jésus lui répond : « Si quelqu'un ne naît pas de nouveau, il ne peut pas voir le royaume de Dieu. »",
+          "audio": "/audio/fr/noel-28/scroll-story-1-1832c43a.mp3"
+        },
+        {
+          "icon": "ill:nico-question",
+          "text": "Nicodème ne comprend pas : « Comment un homme déjà vieux peut-il naître ? Il ne peut pas redevenir un bébé ! »",
+          "audio": "/audio/fr/noel-28/scroll-story-2-b47fa9d9.mp3"
+        },
+        {
+          "icon": "ill:nico-vent",
+          "text": "Jésus explique : « Il faut naître de l'Esprit de Dieu. C'est comme le vent : tu ne le vois pas, mais tu l'entends, et tu vois ce qu'il fait. »",
+          "audio": "/audio/fr/noel-28/scroll-story-3-a1c3355b.mp3"
+        },
+        {
+          "icon": "ill:nico-amour",
+          "text": "Puis Jésus dit : « Dieu a tant aimé le monde qu'il a donné son Fils unique, pour que tous ceux qui croient en lui ne meurent pas, mais aient la vie éternelle. »",
+          "audio": "/audio/fr/noel-28/scroll-story-4-fc5120b2.mp3"
+        },
+        {
+          "icon": "ill:nico-parfum",
+          "text": "L'histoire de Nicodème ne s'arrête pas là. Plus tard, il a défendu Jésus devant les autres chefs. Et quand Jésus est mort, il est venu prendre soin de son corps, avec des parfums précieux. Avec Jésus, on peut toujours commencer une vie nouvelle.",
+          "audio": "/audio/fr/noel-28/scroll-story-5-0fa05172.mp3"
+        }
+      ]
+    }
+  },
+  "riddles": {
+    "lanterns": {
+      "clue": "Joël, Maya et Kofi sont dans la ville.",
+      "hint": "Joël est à la vigne, en bas à gauche. Maya est près du puits. Kofi est sous un palmier, en haut à droite."
+    }
+  },
+  "quizzes": {
+    "nicodeme": [
+      {
+        "question": "Quand Nicodème vient-il voir Jésus ?",
+        "choices": [
+          {
+            "icon": "pic:nuit",
+            "text": "En pleine nuit"
+          },
+          {
+            "icon": "pic:soleil",
+            "text": "Le matin"
+          },
+          {
+            "icon": "pic:pain",
+            "text": "À l'heure du repas"
+          }
+        ],
+        "hint": "Il ne voulait pas que tout le monde le sache.",
+        "praise": "Oui, en cachette ! Et Jésus l'a accueilli. On peut venir à lui à toute heure."
+      },
+      {
+        "question": "Que veut dire « naître de nouveau » ?",
+        "choices": [
+          {
+            "icon": "pic:coeur",
+            "text": "Recevoir de Dieu un cœur neuf"
+          },
+          {
+            "icon": "pic:creche",
+            "text": "Redevenir un bébé"
+          },
+          {
+            "icon": "pic:gateau",
+            "text": "Fêter son anniversaire"
+          }
+        ],
+        "hint": "C'est l'Esprit de Dieu qui le fait, dans notre cœur.",
+        "praise": "Oui ! On ne redevient pas petit : c'est le cœur qui devient tout neuf."
+      },
+      {
+        "question": "À quoi Jésus compare-t-il l'Esprit de Dieu ?",
+        "choices": [
+          {
+            "icon": "pic:vent",
+            "text": "Au vent"
+          },
+          {
+            "icon": "pic:pierre",
+            "text": "À une pierre"
+          },
+          {
+            "icon": "pic:etoile",
+            "text": "À une étoile"
+          }
+        ],
+        "hint": "On ne le voit pas, mais on l'entend.",
+        "praise": "Exactement. On ne voit pas l'Esprit de Dieu, mais on voit ce qu'il change en nous."
+      }
+    ]
+  },
+  "orders": {
+    "verset": {
+      "question": "Remets dans l'ordre le verset de Kofi",
+      "hint": "Ça commence par l'amour de Dieu, et ça finit par la vie éternelle.",
+      "items": [
+        {
+          "icon": "pic:monde",
+          "text": "Car Dieu a tant aimé le monde"
+        },
+        {
+          "icon": "pic:creche",
+          "text": "qu'il a donné son Fils unique,"
+        },
+        {
+          "icon": "pic:coeur",
+          "text": "afin que quiconque croit en lui"
+        },
+        {
+          "icon": "pic:mains",
+          "text": "ne périsse point,"
+        },
+        {
+          "icon": "pic:soleil",
+          "text": "mais qu'il ait la vie éternelle."
+        }
+      ]
+    }
+  },
+  "prayers": {
+    "vie": {
+      "intro": "Jésus t'écoute, comme il a écouté Nicodème. Allume la bougie.",
+      "lines": [
+        "Jésus, merci d'être venu pour moi.",
+        "Je crois en toi, et je te donne ma vie.",
+        "Je te donne la fin de cette année, avec ce qui était beau et ce qui était difficile.",
+        "Et je te donne ma nouvelle année, chaque jour.",
+        "Donne-moi un cœur tout neuf."
+      ],
+      "ask": "Que veux-tu donner à Jésus ce soir ?",
+      "gifts": [
+        {
+          "icon": "pic:coeur",
+          "text": "Ma vie, tout entière"
+        },
+        {
+          "icon": "pic:pardon",
+          "text": "Mes fautes, pour qu'il les pardonne"
+        },
+        {
+          "icon": "pic:chemin",
+          "text": "Mes choix"
+        },
+        {
+          "icon": "pic:soleil",
+          "text": "Mes journées"
+        }
+      ]
+    }
+  },
+  "idle": {
+    "passant": [
+      {
+        "who": "passant",
+        "text": "Il est tard, mais ce soir, personne n'a envie de dormir.",
+        "audio": "/audio/fr/idle/b520b78f.mp3"
+      }
+    ],
+    "joel": [
+      {
+        "who": "joel",
+        "text": "Je te suis ! On va à la crèche ?",
+        "audio": "/audio/fr/idle/fabd9699.mp3"
+      }
+    ],
+    "maya": [
+      {
+        "who": "maya",
+        "text": "Avec ma lanterne, je vois le chemin.",
+        "audio": "/audio/fr/idle/9acd41b9.mp3"
+      }
+    ],
+    "kofi": [
+      {
+        "who": "kofi",
+        "text": "Regarde toutes ces lumières dans la cité !",
+        "audio": "/audio/fr/idle/d01e4409.mp3"
+      }
+    ]
+  },
+  "ending": {
+    "message": "Quand je donne ma vie à Jésus, il me donne un cœur neuf, et chaque jour devient un nouveau départ avec lui.",
+    "reflection": "Qu'est-ce que j'aimerais laisser derrière moi en finissant cette année ? Et qu'est-ce que j'aimerais vivre avec Jésus dans la nouvelle année ?"
+  },
+  "life": {
+    "bibleRef": "Jean 3, versets 1 à 16",
+    "bibleQuery": "Jean 3:1-16",
+    "bibleWhere": "Jean est le quatrième livre du Nouveau Testament, après Matthieu, Marc et Luc. Cherche le chapitre 3. La suite de l'histoire de Nicodème est au chapitre 7, verset 50, et au chapitre 19, verset 39.",
+    "bibleQuestion": "Quand Nicodème est-il venu voir Jésus ? Et qu'est-ce que Jésus lui a dit sur l'amour de Dieu ?",
+    "challenge": "Jusqu'au 1er janvier, chaque matin en me réveillant, je dis à Jésus : « Je te donne cette journée. »",
+    "followup": "Alors, as-tu donné tes journées à Jésus ?",
+    "verse": "Si quelqu'un est en Christ, il est une nouvelle créature. Les choses anciennes sont passées ; voici, toutes choses sont devenues nouvelles.",
+    "verseRef": "2 Corinthiens 5.17",
+    "family": [
+      "Pour les petits : à quel moment de la journée Nicodème est-il allé voir Jésus ?",
+      "Pour les grands : que veut dire « naître de nouveau » ? Pourquoi Nicodème avait-il du mal à comprendre ?",
+      "Pour tous : qu'aimerions-nous donner à Jésus pour la nouvelle année, chacun et en famille ?"
+    ],
+    "activity": "Chacun écrit ou dessine sur un papier ce qu'il veut donner à Jésus pour la nouvelle année. Mettez tous les papiers dans une boîte, priez ensemble, et rouvrez la boîte à Noël prochain.",
+    "prayer": "Jésus, merci d'être venu pour moi. Je crois en toi, et je te donne ma vie. Je te donne la fin de cette année, avec ce qui était beau et ce qui était difficile. Et je te donne ma nouvelle année, chaque jour. Donne-moi un cœur tout neuf. Amen."
+  }
+}

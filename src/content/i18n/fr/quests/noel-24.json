@@ -1,0 +1,280 @@
+{
+  "title": "Une place pour Jésus",
+  "summary": "Marie et Joseph frappent aux portes de Bethléem. Qui va leur faire une place ? Et toi, as-tu une place pour Jésus ?",
+  "reference": "Luc 2, versets 1 à 7",
+  "daily": {
+    "learn": "Aujourd'hui, j'apprends à faire une place à Jésus.",
+    "gift": "une place dans mon cœur",
+    "tease": "Marie et Joseph cherchent où dormir dans Bethléem. Qui va leur ouvrir la porte ?",
+    "card": "Il n'y avait pas de place pour Jésus à Bethléem. Aujourd'hui, il frappe à la porte de ton cœur. Quand tu lui ouvres, une vie nouvelle commence."
+  },
+  "trait": {
+    "name": "L'humilité",
+    "description": "Être humble, c'est ne pas se croire plus important que les autres, et se faire tout petit par amour.",
+    "jesus": "Jésus est le Fils de Dieu. Pourtant, il n'a pas choisi un palais : il est venu tout petit, dans une mangeoire, pour être tout près de nous.",
+    "jesusRef": "Philippiens 2.6-7"
+  },
+  "names": {
+    "aubergiste_a": "Un habitant",
+    "aubergiste_b": "Une habitante",
+    "aubergiste_c": "L'aubergiste",
+    "porte_bleue": "la porte bleue",
+    "porte_orange": "la porte orange",
+    "porte_violette": "la porte violette",
+    "porte_rouge": "la porte rouge",
+    "porte_rose": "la porte rose",
+    "porte_verte": "la porte verte"
+  },
+  "objectives": {
+    "bonjour": "Va voir Ezra, le Gardien, près de la crèche.",
+    "accueil": "Va accueillir Marie et Joseph, à la grande porte de la ville.",
+    "conduire": "Conduis Marie et Joseph jusqu'à l'étable.",
+    "approche": "Approche-toi de la crèche pour prier."
+  },
+  "dialogs": {
+    "intro": [
+      {
+        "who": "gardien",
+        "text": "C'est la veille de Noël. Deux voyageurs très fatigués arrivent à la porte de la ville.",
+        "audio": "/audio/fr/noel-24/intro-0-3ea29da1.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Écoute d'abord d'où ils viennent.",
+        "audio": "/audio/fr/noel-24/intro-1-1b278fbf.mp3"
+      }
+    ],
+    "accueil": [
+      {
+        "who": "creche_joseph",
+        "text": "Bonsoir ! Nous venons de Nazareth. Nous marchons depuis des jours, et Marie est très fatiguée.",
+        "audio": "/audio/fr/noel-24/accueil-0-9988188c.mp3"
+      },
+      {
+        "who": "creche_marie",
+        "text": "Le bébé va bientôt naître. Connais-tu une maison où nous pourrions dormir ?",
+        "audio": "/audio/fr/noel-24/accueil-1-34756ef9.mp3"
+      },
+      {
+        "who": "narrator",
+        "text": "Marie et Joseph te suivent. Écoute les énigmes, et frappe aux bonnes portes.",
+        "audio": "/audio/fr/noel-24/accueil-2-e374a1dc.mp3"
+      }
+    ],
+    "porte_bleue": [
+      {
+        "who": "aubergiste_a",
+        "text": "Désolé, ma maison est pleine ! Des voyageurs dorment jusque dans la cuisine.",
+        "audio": "/audio/fr/noel-24/porte_bleue-0-263d1546.mp3"
+      },
+      {
+        "who": "creche_joseph",
+        "text": "Merci quand même. Essayons une autre porte.",
+        "audio": "/audio/fr/noel-24/porte_bleue-1-71a59193.mp3"
+      }
+    ],
+    "porte_orange": [
+      {
+        "who": "aubergiste_b",
+        "text": "Encore du monde ? Il est tard, et toutes mes chambres sont prises. Il n'y a plus de place.",
+        "audio": "/audio/fr/noel-24/porte_orange-0-987f02d5.mp3"
+      },
+      {
+        "who": "creche_marie",
+        "text": "Ne perdons pas courage. Dieu ne nous a pas oubliés.",
+        "audio": "/audio/fr/noel-24/porte_orange-1-a759fbb3.mp3"
+      }
+    ],
+    "porte_violette": [
+      {
+        "who": "aubergiste_c",
+        "text": "Ma maison est pleine aussi… Mais attendez ! Je ne peux pas vous laisser dehors toute la nuit.",
+        "audio": "/audio/fr/noel-24/porte_violette-0-59cf3480.mp3"
+      },
+      {
+        "who": "aubergiste_c",
+        "text": "Il y a une étable, à droite de la fontaine. Ce n'est pas grand, mais il y fait chaud, et la paille est propre.",
+        "audio": "/audio/fr/noel-24/porte_violette-1-abbe0f14.mp3"
+      }
+    ],
+    "arrivee": [
+      {
+        "who": "creche_joseph",
+        "text": "De la paille propre, un toit, une lanterne. Merci, mon ami. C'est tout ce qu'il nous fallait.",
+        "audio": "/audio/fr/noel-24/arrivee-0-27dcbd90.mp3"
+      }
+    ],
+    "naissance": [
+      {
+        "who": "narrator",
+        "text": "Cette nuit-là, dans la petite étable, Jésus est né.",
+        "fx": "glow",
+        "audio": "/audio/fr/noel-24/naissance-0-2d0d4dd4.mp3"
+      },
+      {
+        "who": "narrator",
+        "text": "Marie l'enveloppa bien au chaud et le coucha dans une mangeoire, là où mangent les animaux.",
+        "audio": "/audio/fr/noel-24/naissance-1-d7f1d5b1.mp3"
+      },
+      {
+        "who": "creche_marie",
+        "text": "Regarde comme il est petit. C'est lui, le Sauveur du monde.",
+        "audio": "/audio/fr/noel-24/naissance-2-3e491f0d.mp3"
+      }
+    ],
+    "raconte": [
+      {
+        "who": "gardien",
+        "text": "Quelle nuit ! Peux-tu me raconter toute l'histoire, dans le bon ordre ?",
+        "audio": "/audio/fr/noel-24/raconte-0-47d7fdd0.mp3"
+      }
+    ],
+    "demain": [
+      {
+        "who": "gardien",
+        "text": "Ce soir, il y a une place pour Jésus à Zion : c'est ton cœur.",
+        "audio": "/audio/fr/noel-24/demain-0-3f89965f.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Et quand Jésus entre dans un cœur, il y fait tout nouveau !",
+        "audio": "/audio/fr/noel-24/demain-1-5f7a9468.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Demain, des bergers vont entendre la plus belle nouvelle du monde. Reviens demain : tu vas la raconter partout !",
+        "audio": "/audio/fr/noel-24/demain-2-38bb72a7.mp3"
+      }
+    ]
+  },
+  "scrolls": {
+    "voyage": {
+      "title": "Le voyage vers Bethléem",
+      "reference": "Luc 2, versets 1 à 7",
+      "panels": [
+        {
+          "icon": "ill:beth-ordre",
+          "text": "L'empereur de Rome voulait compter tous les habitants de son empire. Chacun devait aller s'inscrire dans la ville de sa famille.",
+          "audio": "/audio/fr/noel-24/scroll-voyage-0-9352c101.mp3"
+        },
+        {
+          "icon": "ill:beth-route",
+          "text": "Joseph partit donc avec Marie, de Nazareth jusqu'à Bethléem, la ville du roi David. La route était longue, et Marie attendait son bébé.",
+          "audio": "/audio/fr/noel-24/scroll-voyage-1-126a1161.mp3"
+        },
+        {
+          "icon": "ill:beth-porte",
+          "text": "Quand ils arrivèrent, la ville était pleine de monde. Il n'y avait plus une seule place pour dormir.",
+          "audio": "/audio/fr/noel-24/scroll-voyage-2-a62122ee.mp3"
+        }
+      ]
+    }
+  },
+  "riddles": {
+    "porte_bleue": {
+      "clue": "Ma porte a la couleur du ciel et de la mer. J'habite tout près de la grande porte de la ville.",
+      "hint": "Cherche la porte bleue, à gauche de la grande porte.",
+      "icon": "pic:porte"
+    },
+    "porte_orange": {
+      "clue": "Ma porte a le même nom qu'un fruit bien rond et plein de jus.",
+      "hint": "Cherche la porte orange, à droite de la grande porte.",
+      "icon": "pic:porte"
+    },
+    "porte_violette": {
+      "clue": "Mélange du rouge et du bleu : voilà la couleur de ma porte !",
+      "hint": "Cherche la porte violette, en haut à droite de la ville.",
+      "icon": "pic:lanterne"
+    }
+  },
+  "orders": {
+    "naissance": {
+      "question": "Raconte l'histoire de cette nuit",
+      "hint": "Au début, l'empereur veut compter tout le monde. À la fin, le bébé est dans la mangeoire.",
+      "items": [
+        {
+          "icon": "ill:beth-ordre",
+          "text": "L'empereur compte les gens"
+        },
+        {
+          "icon": "ill:beth-route",
+          "text": "Marie et Joseph voyagent"
+        },
+        {
+          "icon": "ill:beth-porte",
+          "text": "Il n'y a plus de place"
+        },
+        {
+          "icon": "ill:beth-etable",
+          "text": "Ils trouvent une étable"
+        },
+        {
+          "icon": "ill:beth-naissance",
+          "text": "Jésus est né"
+        }
+      ]
+    }
+  },
+  "prayers": {
+    "place": {
+      "intro": "La nuit est calme. Jésus est là. Allume la bougie pour lui.",
+      "lines": [
+        "Jésus, cette nuit-là, il n'y avait pas de place pour toi.",
+        "Moi, je veux te faire une place.",
+        "Entre dans ma maison. Entre dans mon cœur.",
+        "Fais en moi une vie toute nouvelle.",
+        "Reste avec moi, le jour et la nuit.",
+        "Tu es le bienvenu chez moi, Jésus."
+      ],
+      "ask": "Où veux-tu faire une place à Jésus ?",
+      "gifts": [
+        {
+          "icon": "pic:famille",
+          "text": "Dans ma famille"
+        },
+        {
+          "icon": "pic:ecole",
+          "text": "À l'école"
+        },
+        {
+          "icon": "pic:amis",
+          "text": "Avec mes amis"
+        },
+        {
+          "icon": "pic:lit",
+          "text": "Dans ma chambre, quand je suis tranquille"
+        }
+      ]
+    }
+  },
+  "idle": {
+    "passant": [
+      {
+        "who": "passant",
+        "text": "Marie et Joseph ont fait une très longue route. Ils doivent être bien fatigués.",
+        "audio": "/audio/fr/idle/cdeaa0d2.mp3"
+      }
+    ]
+  },
+  "ending": {
+    "message": "Jésus n'a pas besoin d'un palais. Il cherche des cœurs qui lui ouvrent la porte.",
+    "reflection": "Qu'est-ce qui prend toute la place dans mes journées ? À quel moment pourrais-je faire une place à Jésus ?"
+  },
+  "life": {
+    "bibleRef": "Luc 2, versets 1 à 7",
+    "bibleQuery": "Luc 2:1-7",
+    "bibleWhere": "Luc est le troisième livre du Nouveau Testament. Cherche le chapitre 2 : c'est l'histoire de Noël ! La Bible ne dit pas qui a prêté l'étable : ici, on l'a imaginé.",
+    "bibleQuestion": "Où Marie a-t-elle couché Jésus ? Et pourquoi ?",
+    "challenge": "Ce soir, au repas, je mets une chaise en plus à table, pour me rappeler que Jésus est avec nous. Et j'explique pourquoi à ma famille.",
+    "followup": "Alors, as-tu mis une chaise pour Jésus ? Qu'a dit ta famille ?",
+    "verse": "Voici, je me tiens à la porte, et je frappe. Si quelqu'un entend ma voix et ouvre la porte, j'entrerai chez lui, je souperai avec lui, et lui avec moi.",
+    "verseRef": "Apocalypse 3.20",
+    "family": [
+      "Pour les petits : où le bébé Jésus a-t-il dormi ?",
+      "Pour les grands : pourquoi Dieu a-t-il choisi une mangeoire plutôt qu'un palais ?",
+      "Pour tous : qui pourrions-nous accueillir à notre table pendant ces jours de Noël ?"
+    ],
+    "activity": "Éteignez les lumières et allumez une seule bougie. Lisez ensemble Luc 2, versets 1 à 7. Puis chacun dit : « Jésus, tu es le bienvenu chez nous. »",
+    "prayer": "Jésus, cette nuit-là, il n'y avait pas de place pour toi. Moi, je veux te faire une place. Entre dans ma maison. Entre dans mon cœur. Reste avec moi, le jour et la nuit. Tu es le bienvenu chez moi, Jésus. Amen."
+  }
+}

@@ -1,0 +1,313 @@
+{
+  "title": "Apprends-nous à prier",
+  "summary": "Les amis de Jésus lui demandent : « Apprends-nous à prier. » Retrouve les morceaux perdus de la prière qu'il leur a donnée.",
+  "reference": "Luc 11, versets 1 à 13",
+  "daily": {
+    "learn": "Aujourd'hui, j'apprends la prière que Jésus nous a donnée.",
+    "gift": "mes prières",
+    "tease": "Jésus a appris une prière à ses amis. Trois morceaux sont perdus dans Zion : sauras-tu les retrouver ?",
+    "card": "Quand on naît de nouveau, Dieu devient notre Père. Tu peux lui parler partout, à tout moment. Il t'écoute."
+  },
+  "trait": {
+    "name": "La prière",
+    "description": "Prier, c'est parler avec Dieu comme à un Père qui nous aime. On peut tout lui dire, partout et tout le temps.",
+    "jesus": "Jésus allait souvent dans un endroit calme, tout seul, pour parler à son Père.",
+    "jesusRef": "Luc 5.16"
+  },
+  "names": {},
+  "objectives": {
+    "bonjour": "Va voir Ezra, le Gardien, près de la crèche.",
+    "retour": "Rapporte les morceaux de la prière à Ezra.",
+    "approche": "Approche-toi de la crèche pour prier."
+  },
+  "dialogs": {
+    "intro": [
+      {
+        "who": "gardien",
+        "text": "Dis-moi, petit veilleur : sais-tu ce que Jésus faisait, très tôt le matin, quand tout le monde dormait encore ?",
+        "audio": "/audio/fr/noel-29/intro-0-379c0e9e.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Il priait. Ses amis l'ont vu, et ils ont eu envie d'apprendre.",
+        "audio": "/audio/fr/noel-29/intro-1-bbb25f17.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Un bébé qui vient de naître apprend peu à peu à parler. Quand on naît de nouveau, on apprend à parler à Dieu, notre Père. Écoute.",
+        "audio": "/audio/fr/noel-29/intro-2-fd4fcbb7.mp3"
+      }
+    ],
+    "morceaux": [
+      {
+        "who": "gardien",
+        "text": "Jésus leur a donné une prière. Aujourd'hui encore, on la dit partout dans le monde, dans toutes les langues.",
+        "audio": "/audio/fr/noel-29/morceaux-0-d9f9996d.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "J'en avais une belle copie, mais le vent du soir a emporté trois morceaux ! Résous mes énigmes pour les retrouver.",
+        "audio": "/audio/fr/noel-29/morceaux-1-0c2b1ec6.mp3"
+      }
+    ],
+    "fontaine": [
+      {
+        "who": "narrator",
+        "text": "Le premier morceau, tout mouillé ! On peut y lire : « Notre Père, qui es aux cieux. »",
+        "audio": "/audio/fr/noel-29/fontaine-0-3e0da013.mp3"
+      }
+    ],
+    "vigne": [
+      {
+        "who": "narrator",
+        "text": "Le deuxième morceau, accroché à une branche : « Donne-nous aujourd'hui notre pain de ce jour. »",
+        "audio": "/audio/fr/noel-29/vigne-0-714a3094.mp3"
+      }
+    ],
+    "tour": [
+      {
+        "who": "narrator",
+        "text": "Le troisième morceau, au pied de la tour : « Pardonne-nous nos offenses. »",
+        "audio": "/audio/fr/noel-29/tour-0-edfa41d5.mp3"
+      }
+    ],
+    "retour": [
+      {
+        "who": "gardien",
+        "text": "Bravo, tu as tout retrouvé ! Et regarde : les habitants ont allumé des bougies devant la crèche, une pour chaque prière.",
+        "audio": "/audio/fr/noel-29/retour-0-b39904bb.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Il ne reste plus qu'à remettre la prière de Jésus dans l'ordre.",
+        "audio": "/audio/fr/noel-29/retour-1-989b2c66.mp3"
+      }
+    ],
+    "demain": [
+      {
+        "who": "gardien",
+        "text": "Quand tu ne sais pas quoi dire à Dieu, tu peux dire cette prière. Et tu peux aussi lui parler avec tes mots à toi.",
+        "audio": "/audio/fr/noel-29/demain-0-29245525.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Demain, Jésus va faire une chose que personne n'attendait d'un roi. Reviens demain, et prépare tes mains !",
+        "audio": "/audio/fr/noel-29/demain-1-a2f89690.mp3"
+      }
+    ]
+  },
+  "scrolls": {
+    "histoire": {
+      "title": "La prière de Jésus",
+      "reference": "Luc 11, versets 1 à 13",
+      "panels": [
+        {
+          "icon": "ill:prier-matin",
+          "text": "Souvent, Jésus se levait très tôt, quand il faisait encore nuit. Il partait dans un endroit calme, pour parler à son Père.",
+          "audio": "/audio/fr/noel-29/scroll-histoire-0-566fc5b3.mp3"
+        },
+        {
+          "icon": "ill:prier-demande",
+          "text": "Un jour, un de ses amis lui demanda : « Seigneur, apprends-nous à prier. »",
+          "audio": "/audio/fr/noel-29/scroll-histoire-1-0f53be3e.mp3"
+        },
+        {
+          "icon": "ill:prier-chambre",
+          "text": "Jésus leur dit : « Pas besoin de longs discours, ni de se faire remarquer. Va dans ta chambre, ferme la porte, et parle à ton Père. Il te voit, même en secret. »",
+          "audio": "/audio/fr/noel-29/scroll-histoire-2-89db3857.mp3"
+        },
+        {
+          "icon": "ill:prier-pere",
+          "text": "« Votre Père sait de quoi vous avez besoin, avant même que vous le demandiez. Dites-lui : Notre Père, qui es aux cieux, que ton nom soit sanctifié, que ton règne vienne, que ta volonté soit faite sur la terre comme au ciel.",
+          "audio": "/audio/fr/noel-29/scroll-histoire-3-d96f4c1e.mp3"
+        },
+        {
+          "icon": "ill:trait-priere",
+          "text": "Donne-nous aujourd'hui notre pain de ce jour. Pardonne-nous nos offenses, comme nous pardonnons aussi à ceux qui nous ont offensés. Et ne nous laisse pas entrer en tentation, mais délivre-nous du mal. Car c'est à toi qu'appartiennent le règne, la puissance et la gloire, pour les siècles des siècles. Amen. »",
+          "audio": "/audio/fr/noel-29/scroll-histoire-4-ae436f2b.mp3"
+        },
+        {
+          "icon": "ill:prier-porte",
+          "text": "Et Jésus ajouta : « Demandez, et l'on vous donnera. Cherchez, et vous trouverez. Frappez, et l'on vous ouvrira. »",
+          "audio": "/audio/fr/noel-29/scroll-histoire-5-9bc92dd5.mp3"
+        }
+      ]
+    }
+  },
+  "riddles": {
+    "lieu_fontaine": {
+      "clue": "Je chante jour et nuit, et pourtant je n'ai pas de bouche. Tu me trouveras au milieu de la grande place.",
+      "hint": "C'est la fontaine, au milieu de la ville.",
+      "icon": "pic:parchemin"
+    },
+    "lieu_vigne": {
+      "clue": "J'ai des branches, mais je ne suis pas un arbre. Avec mes fruits, on fait du jus sucré.",
+      "hint": "C'est la vigne, en bas à gauche de la ville.",
+      "icon": "pic:parchemin"
+    },
+    "lieu_tour": {
+      "clue": "Personne n'est plus haut que moi dans la ville. Ma flamme ne s'éteint jamais.",
+      "hint": "C'est la tour du Gardien, tout en haut, derrière la fontaine.",
+      "icon": "pic:parchemin"
+    }
+  },
+  "quizzes": {
+    "prier": [
+      {
+        "question": "Quand Jésus partait-il prier tout seul ?",
+        "choices": [
+          {
+            "icon": "pic:nuit",
+            "text": "Très tôt, avant le lever du soleil"
+          },
+          {
+            "icon": "pic:pain",
+            "text": "Au milieu du repas"
+          },
+          {
+            "icon": "pic:jouet",
+            "text": "Quand il n'avait rien d'autre à faire"
+          }
+        ],
+        "hint": "Il faisait encore nuit.",
+        "praise": "Oui ! Commencer la journée avec Dieu, c'est une belle habitude."
+      },
+      {
+        "question": "Pourquoi n'a-t-on pas besoin de longs discours pour prier ?",
+        "choices": [
+          {
+            "icon": "pic:coeur",
+            "text": "Dieu sait déjà de quoi j'ai besoin"
+          },
+          {
+            "icon": "pic:temps",
+            "text": "Dieu n'a pas le temps"
+          },
+          {
+            "icon": "pic:lit",
+            "text": "Dieu dort"
+          }
+        ],
+        "hint": "Un bon père connaît bien ses enfants.",
+        "praise": "Oui. Il te connaît par cœur, et il aime t'écouter."
+      },
+      {
+        "question": "Où peut-on prier ?",
+        "choices": [
+          {
+            "icon": "pic:monde",
+            "text": "Partout, même en secret"
+          },
+          {
+            "icon": "pic:palais",
+            "text": "Seulement à l'église"
+          },
+          {
+            "icon": "pic:soleil",
+            "text": "Seulement quand il fait beau"
+          }
+        ],
+        "hint": "Jésus a prié dehors, la nuit, et chez ses amis.",
+        "praise": "Oui ! Dans ton lit, à l'école, sur la route : Dieu t'entend partout."
+      }
+    ]
+  },
+  "orders": {
+    "pere": {
+      "question": "Remets dans l'ordre la prière de Jésus",
+      "hint": "On parle d'abord à Dieu, de son nom et de son règne. Ensuite, on lui demande le pain, le pardon et sa protection.",
+      "items": [
+        {
+          "icon": "pic:ciel",
+          "text": "Notre Père, qui es aux cieux,"
+        },
+        {
+          "icon": "pic:couronne",
+          "text": "que ton nom soit sanctifié,"
+        },
+        {
+          "icon": "pic:monde",
+          "text": "que ton règne vienne, que ta volonté soit faite sur la terre comme au ciel."
+        },
+        {
+          "icon": "pic:pain",
+          "text": "Donne-nous aujourd'hui notre pain de ce jour."
+        },
+        {
+          "icon": "pic:pardon",
+          "text": "Pardonne-nous nos offenses, comme nous pardonnons aussi à ceux qui nous ont offensés."
+        },
+        {
+          "icon": "pic:mains",
+          "text": "Et ne nous laisse pas entrer en tentation, mais délivre-nous du mal."
+        },
+        {
+          "icon": "pic:soleil",
+          "text": "Car c'est à toi qu'appartiennent le règne, la puissance et la gloire, pour les siècles des siècles. Amen."
+        }
+      ]
+    }
+  },
+  "prayers": {
+    "pere": {
+      "intro": "Des enfants du monde entier disent cette prière. Allume la bougie, et dis-la avec eux.",
+      "lines": [
+        "Notre Père, qui es aux cieux, que ton nom soit sanctifié,",
+        "que ton règne vienne, que ta volonté soit faite sur la terre comme au ciel.",
+        "Donne-nous aujourd'hui notre pain de ce jour.",
+        "Pardonne-nous nos offenses, comme nous pardonnons aussi à ceux qui nous ont offensés.",
+        "Et ne nous laisse pas entrer en tentation, mais délivre-nous du mal.",
+        "Car c'est à toi qu'appartiennent le règne, la puissance et la gloire, pour les siècles des siècles. Amen."
+      ],
+      "ask": "Pour qui veux-tu prier aujourd'hui ?",
+      "gifts": [
+        {
+          "icon": "pic:famille",
+          "text": "Pour ma famille"
+        },
+        {
+          "icon": "pic:amis",
+          "text": "Pour mes amis"
+        },
+        {
+          "icon": "pic:triste",
+          "text": "Pour quelqu'un qui est malade"
+        },
+        {
+          "icon": "pic:pardon",
+          "text": "Pour quelqu'un avec qui je me suis disputé"
+        }
+      ]
+    }
+  },
+  "idle": {
+    "passant": [
+      {
+        "who": "passant",
+        "text": "Écoute comme la ville est calme. C'est un bon moment pour prier.",
+        "audio": "/audio/fr/idle/000ff04b.mp3"
+      }
+    ]
+  },
+  "ending": {
+    "message": "Dieu est un Père qui aime écouter ses enfants. Je peux lui parler partout, à voix haute ou dans mon cœur.",
+    "reflection": "Quand est-ce que je parle à Dieu ? Qu'est-ce que je ne lui ai encore jamais dit ?"
+  },
+  "life": {
+    "bibleRef": "Luc 11, versets 1 à 13",
+    "bibleQuery": "Luc 11:1-13",
+    "bibleWhere": "Luc est le troisième livre du Nouveau Testament. Cherche le chapitre 11. Tu trouveras aussi la prière complète dans Matthieu, au chapitre 6.",
+    "bibleQuestion": "Que demande un ami de Jésus, au verset 1 ? Et que promet Jésus, aux versets 9 et 10 ?",
+    "challenge": "Ce soir, avant de dormir, je dis le Notre Père lentement, en pensant à chaque phrase.",
+    "followup": "Alors, as-tu dit le Notre Père ? Quelle phrase as-tu préférée ?",
+    "verse": "Et moi, je vous dis : Demandez, et l'on vous donnera ; cherchez, et vous trouverez ; frappez, et l'on vous ouvrira.",
+    "verseRef": "Luc 11.9",
+    "family": [
+      "Pour les petits : où Jésus allait-il pour prier ?",
+      "Pour les grands : que veut dire « comme nous pardonnons aussi à ceux qui nous ont offensés » ?",
+      "Pour tous : pour qui notre famille pourrait-elle prier chaque soir, jusqu'au premier janvier ?"
+    ],
+    "activity": "Préparez un petit coin de prière à la maison : une bougie, une Bible et une boîte. Chacun y glisse le nom d'une personne pour qui prier.",
+    "prayer": "Notre Père, qui es aux cieux, que ton nom soit sanctifié, que ton règne vienne, que ta volonté soit faite sur la terre comme au ciel. Donne-nous aujourd'hui notre pain de ce jour. Pardonne-nous nos offenses, comme nous pardonnons aussi à ceux qui nous ont offensés. Et ne nous laisse pas entrer en tentation, mais délivre-nous du mal. Car c'est à toi qu'appartiennent le règne, la puissance et la gloire, pour les siècles des siècles. Amen."
+  }
+}

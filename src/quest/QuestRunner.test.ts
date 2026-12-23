@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { QuestRunner, TRAIT_KEY, scrollKey } from './QuestRunner';
-import type { QuestDef } from '../types';
+import { QuestRunner, TRAIT_KEY, gameKey, scrollKey } from './QuestRunner';
+import type { QuestDef, StepDef } from '../types';
 
 const quest: QuestDef = {
   id: 'test',
@@ -106,5 +106,51 @@ describe('QuestRunner', () => {
   it("restaure l'historique du chapitre courant", () => {
     const r = new QuestRunner(quest, 3);
     expect(r.historyInChapter().map((s) => s.id)).toEqual(['animals']);
+  });
+
+  const only = (...steps: StepDef[]): QuestRunner => {
+    const r = new QuestRunner({ ...quest, chapters: [{ world: 'zion', steps }] });
+    r.start();
+    return r;
+  };
+
+  it('search : une énigme après l’autre, un mauvais endroit ne bloque pas', () => {
+    const r = only({ id: 's', type: 'search', finds: ['puits', 'tour'], foundDialogs: { puits: 'eau' } }, { id: 't', type: 'trait' });
+    expect(r.wanted()).toEqual(['puits']);
+    expect(r.act('tour')).toEqual([{ kind: 'miss', id: 'tour' }]);
+    expect(r.act('puits')).toEqual([{ kind: 'found', id: 'puits' }, { kind: 'progress', done: 1, total: 2 }, { kind: 'dialog', key: 'eau' }]);
+    expect(r.act('puits')).toEqual([]);
+    expect(kinds(r.act('tour'))).toEqual(['found', 'progress', 'step', 'trait']);
+  });
+
+  it('search libre : dans n’importe quel ordre', () => {
+    const r = only({ id: 's', type: 'search', free: true, finds: ['a', 'b'], dialog: 'fin' });
+    expect(kinds(r.act('b'))).toEqual(['found', 'progress']);
+    expect(r.wanted()).toEqual(['a']);
+    expect(r.act('a')).toContainEqual({ kind: 'dialog', key: 'fin' });
+    expect(r.done('fin')).toEqual([{ kind: 'complete' }]);
+  });
+
+  it('give : le bon objet à la bonne personne, un seul à la fois', () => {
+    const r = only({
+      id: 'g', type: 'give', gifts: { pain: 'rebecca', eau: 'tabitha' },
+      needDialogs: { rebecca: 'faim', tabitha: 'soif' }, givenDialogs: { rebecca: 'merci-r', tabitha: 'merci-t' }, wrongDialog: 'non',
+    });
+    expect(r.act('rebecca')).toEqual([{ kind: 'dialog', key: 'faim' }]);
+    expect(r.act('eau')).toEqual([{ kind: 'follow', id: 'eau' }]);
+    expect(r.act('rebecca')).toEqual([{ kind: 'dialog', key: 'non' }, { kind: 'dialog', key: 'faim' }]);
+    expect(r.act('pain')).toEqual([{ kind: 'putback', id: 'eau' }, { kind: 'follow', id: 'pain' }]);
+    expect(r.pendingTargets()).toEqual(['rebecca']);
+    expect(kinds(r.act('rebecca'))).toEqual(['given', 'progress', 'dialog']);
+    expect(r.act('rebecca')).toEqual([]);
+    r.act('eau');
+    expect(kinds(r.act('tabitha'))).toEqual(['given', 'progress', 'dialog', 'complete']);
+  });
+
+  it('épreuve en plein écran : on attend qu’elle soit finie', () => {
+    const r = new QuestRunner({ ...quest, chapters: [{ world: 'zion', steps: [{ id: 'q', type: 'quiz', game: 'oui' }] }] });
+    expect(kinds(r.start())).toEqual(['chapter', 'step', 'game']);
+    expect(r.busy).toBe(true);
+    expect(r.done(gameKey('q'))).toEqual([{ kind: 'complete' }]);
   });
 });

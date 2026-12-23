@@ -1,0 +1,173 @@
+{
+  "id": "noel-30",
+  "day": "12-30",
+  "order": 17,
+  "icon": "ill:pieds-bassine",
+  "traitIcon": "ill:trait-service",
+  "color": "#ff7a1a",
+  "chapters": [
+    {
+      "world": "zion",
+      "creche": 8,
+      "env": {
+        "sky": [
+          "#2a1250",
+          "#8a4a9a"
+        ],
+        "ground": "#3f6e3a",
+        "night": true
+      },
+      "entities": [
+        {
+          "id": "tobie",
+          "model": "person",
+          "pos": [
+            7.2,
+            -13.6
+          ],
+          "rot": 60,
+          "wander": 0,
+          "look": {
+            "base": "man",
+            "tunic": "#6c3483",
+            "accent": "#ffd23f",
+            "beard": "#ffffff",
+            "hair": "#f0f0f0",
+            "skin": "#8d5524",
+            "staff": true
+          }
+        },
+        {
+          "id": "voyageur",
+          "model": "person",
+          "pos": [
+            1.6,
+            20.8
+          ],
+          "rot": 20,
+          "wander": 0,
+          "look": {
+            "base": "man2",
+            "tunic": "#117a65",
+            "accent": "#ffd23f",
+            "hair": "#1b1b1b",
+            "skin": "#6b3f22"
+          }
+        },
+        {
+          "id": "couverture",
+          "model": "blanket",
+          "pos": [
+            7.4,
+            11.9
+          ],
+          "color": "#c8102e",
+          "hidden": true
+        },
+        {
+          "id": "pain",
+          "model": "basket",
+          "pos": [
+            8.6,
+            11
+          ],
+          "hidden": true
+        },
+        {
+          "id": "cruche",
+          "model": "jug",
+          "pos": [
+            11.2,
+            11.2
+          ],
+          "hidden": true
+        },
+        {
+          "id": "lanterne",
+          "model": "lantern",
+          "pos": [
+            13,
+            11.6
+          ],
+          "hidden": true
+        }
+      ],
+      "steps": [
+        {
+          "id": "bonjour",
+          "type": "talk",
+          "target": "gardien",
+          "dialog": "intro"
+        },
+        {
+          "id": "histoire",
+          "type": "scroll",
+          "scroll": "histoire"
+        },
+        {
+          "id": "questions",
+          "type": "quiz",
+          "game": "servir"
+        },
+        {
+          "id": "donner",
+          "type": "give",
+          "startDialog": "besoins",
+          "show": [
+            "couverture",
+            "pain",
+            "cruche",
+            "lanterne"
+          ],
+          "gifts": {
+            "couverture": "tobie",
+            "pain": "marchande",
+            "cruche": "soigneuse",
+            "lanterne": "voyageur"
+          },
+          "needDialogs": {
+            "tobie": "besoin_tobie",
+            "marchande": "besoin_rebecca",
+            "soigneuse": "besoin_tabitha",
+            "voyageur": "besoin_voyageur"
+          },
+          "givenDialogs": {
+            "tobie": "merci_tobie",
+            "marchande": "merci_rebecca",
+            "soigneuse": "merci_tabitha",
+            "voyageur": "merci_voyageur"
+          },
+          "wrongDialog": "pas_ca"
+        },
+        {
+          "id": "retour",
+          "type": "talk",
+          "target": "gardien",
+          "show": [
+            "creche_panier"
+          ],
+          "dialog": "retour"
+        },
+        {
+          "id": "trait",
+          "type": "trait"
+        },
+        {
+          "id": "approche",
+          "type": "reach",
+          "zone": "creche"
+        },
+        {
+          "id": "priere",
+          "type": "pray",
+          "game": "mains"
+        },
+        {
+          "id": "demain",
+          "type": "scene",
+          "dialog": "demain"
+        }
+      ]
+    }
+  ]
+}

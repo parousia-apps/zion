@@ -37,10 +37,12 @@ export interface SaveData {
   journal: JournalEntry[];
   /** Versets appris (références). */
   verses: string[];
+  /** Ce que l'enfant a donné à Jésus pendant la prière : mission → numéros de ses choix. */
+  gifts: Record<string, number[]>;
 }
 
 function fresh(): SaveData {
-  return { version: VERSION, settings: defaultSettings(), quests: {}, journal: [], verses: [] };
+  return { version: VERSION, settings: defaultSettings(), quests: {}, journal: [], verses: [], gifts: {} };
 }
 
 function load(): SaveData {
@@ -56,6 +58,7 @@ function load(): SaveData {
       quests: data.quests ?? {},
       journal: data.journal ?? [],
       verses: data.verses ?? [],
+      gifts: data.gifts ?? {},
     };
   } catch {
     // Navigation privée, stockage plein ou JSON abîmé : on repart de zéro sans planter.
@@ -77,5 +80,6 @@ export function resetProgress(): void {
   save.quests = {};
   save.journal = [];
   save.verses = [];
+  save.gifts = {};
   persist();
 }

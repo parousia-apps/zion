@@ -6,7 +6,7 @@
     "name": "Faithfulness",
     "description": "Being faithful means keeping your word and trusting God, even when it's hard or when others make fun of you.",
     "jesus": "Jesus trusted his Father all the way, out of love for us. And he keeps his promises: \"I am with you always.\"",
-    "jesusRef": "Matthew 26:39 · Matthew 28:20"
+    "jesusRef": "Matthew 26:39 and Matthew 28:20"
   },
   "names": {
     "ruth": "Grandma Ruth",
@@ -224,19 +224,22 @@
     "noe": [
       {
         "who": "noe",
-        "text": "Keep going! The stag and the doe, two horses, two zebras. They're waiting for your help!"
+        "text": "Keep going! The stag and the doe, two horses, two zebras. They're waiting for your help!",
+        "audio": "/audio/en/idle/b0327b94.mp3"
       }
     ],
     "moqueur1": [
       {
         "who": "moqueur1",
-        "text": "We're playing tag! Want to join?"
+        "text": "We're playing tag! Want to join?",
+        "audio": "/audio/en/idle/393f88c5.mp3"
       }
     ],
     "moqueur2": [
       {
         "who": "moqueur2",
-        "text": "Look at that lovely sky… well, almost blue."
+        "text": "Look at that lovely sky… well, almost blue.",
+        "audio": "/audio/en/idle/40632645.mp3"
       }
     ]
   },

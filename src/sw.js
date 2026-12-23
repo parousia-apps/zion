@@ -72,8 +72,9 @@ self.addEventListener('fetch', (event) => {
   }
 
   // Le reste : cache d'abord, sinon réseau (et on garde une copie des voix et des chants).
+  // Sans ignoreVary, un hébergeur qui répond « Vary: Origin » rend le code du jeu introuvable hors ligne.
   event.respondWith(
-    caches.match(req).then(
+    caches.match(req, { ignoreVary: true }).then(
       (hit) =>
         hit ||
         fetch(req).then((res) => {

@@ -1,9 +1,10 @@
 import type { QuestText } from '../types';
-import { QUESTS } from '../content';
+import { QUESTS, getQuest } from '../content';
 import { currentLanguage, questText, t, typo } from '../core/i18n';
 import { persist, save, type JournalEntry } from '../core/save';
 import { speech } from '../core/speech';
 import { audio } from '../core/audio';
+import { shuffle } from '../core/shuffle';
 import { $, announce, esc } from './dom';
 import { renderIcon } from './illustrations';
 
@@ -63,7 +64,7 @@ export function renderLife(questId: string, calm: boolean): void {
     </article>
 
     <article class="life-step">
-      <h4><span aria-hidden="true">🌱</span> ${esc(t('life.challenge'))}</h4>
+      <h4><span aria-hidden="true">🌱</span> ${esc(t(getQuest(questId)?.day ? 'daily.challenge' : 'life.challenge'))}</h4>
       <p>${esc(typo(life.challenge))}</p>
       <button class="btn btn-primary btn-small" id="life-accept" ${accepted ? 'disabled' : ''}>${esc(accepted ? t('life.accepted') : t('life.accept'))}</button>
     </article>
@@ -98,16 +99,6 @@ export function renderLife(questId: string, calm: boolean): void {
 /* ------------------------------------------------------------------ */
 /* Jeu du verset : remettre les mots dans l'ordre                       */
 /* ------------------------------------------------------------------ */
-
-function shuffle<T>(list: T[]): T[] {
-  const a = [...list];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  // Jamais déjà dans l'ordre : sinon il n'y a rien à faire.
-  return a.every((v, i) => v === list[i]) && a.length > 1 ? shuffle(list) : a;
-}
 
 export function openVerseGame(verse: string, ref: string, calm: boolean): void {
   const dlg = $<HTMLDialogElement>('dlg-verse');
@@ -166,7 +157,7 @@ export function openVerseGame(verse: string, ref: string, calm: boolean): void {
 
 /** Défi accepté il y a au moins un jour, dont le Gardien n'a pas encore demandé de nouvelles. */
 function pendingFollowup(): JournalEntry | undefined {
-  return save.journal.find((j) => !j.asked && !j.lived && Date.now() - j.acceptedAt > DAY);
+  return save.journal.find((j) => questText(j.questId) && !j.asked && !j.lived && Date.now() - j.acceptedAt > DAY);
 }
 
 export function renderFollowup(onOpenJournal: () => void): void {
@@ -219,7 +210,7 @@ export function renderJournal(): void {
         const date = new Date(j.acceptedAt).toLocaleDateString(lang, { day: 'numeric', month: 'long' });
         return `<li class="journal-entry page${j.family ? ' family' : ''}">
           <div class="journal-head"><span class="mini-ill">${q ? renderIcon(q.traitIcon) : ''}</span>
-            <div><p class="journal-trait">${esc(text?.trait.name ?? '')}${j.family ? ` · ${esc(t('journal.family'))}` : ''}</p><p class="note">${esc(t('journal.since', { date }))}</p></div></div>
+            <div><p class="journal-trait">${esc(text?.trait.name ?? '')}${j.family ? ` (${esc(t('journal.family'))})` : ''}</p><p class="note">${esc(t('journal.since', { date }))}</p></div></div>
           <p>${esc(typo(text?.life?.challenge ?? ''))}</p>
           <label class="switch"><input type="checkbox" role="switch" data-lived="${i}" ${j.lived ? 'checked' : ''}/><span>${esc(t('journal.lived'))}</span></label>
           <label class="field"><span>${esc(t('journal.tell'))}</span><textarea data-note="${i}" rows="3" placeholder="${esc(t('journal.placeholder'))}">${esc(j.note ?? '')}</textarea></label>

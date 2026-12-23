@@ -1,0 +1,348 @@
+{
+  "title": "Siméon et Anne",
+  "summary": "Marie et Joseph présentent Jésus à Dieu. Découvre ce que veut dire « consacrer », et donne-toi à Dieu, de la tête aux pieds.",
+  "reference": "Luc 2, versets 22 à 38",
+  "daily": {
+    "learn": "Aujourd'hui, j'apprends à me consacrer à Dieu.",
+    "gift": "moi, de la tête aux pieds",
+    "tease": "Au temple, Siméon et Anne attendent Jésus depuis très longtemps. Comment vont-ils le reconnaître ?",
+    "card": "Siméon a attendu Jésus toute sa vie. Toi, tu n'as pas besoin d'attendre : tu peux te donner à lui aujourd'hui."
+  },
+  "trait": {
+    "name": "Donné à Dieu",
+    "description": "Se consacrer à Dieu, c'est lui appartenir tout entier, et vivre chaque jour avec lui.",
+    "jesus": "Jésus appartenait tout entier à son Père. Il disait : « Je fais toujours ce qui lui plaît. »",
+    "jesusRef": "Jean 8.29"
+  },
+  "names": {
+    "esther": "Mamie Esther",
+    "tobie": "Papi Tobie",
+    "lydie": "Mamie Lydie",
+    "hanna": "Hanna",
+    "simon": "Simon"
+  },
+  "objectives": {
+    "bonjour": "Va voir Ezra, le Gardien, près de la crèche.",
+    "retour": "Retourne voir Ezra, près de la crèche.",
+    "approche": "Approche-toi de la crèche pour prier."
+  },
+  "dialogs": {
+    "intro": [
+      {
+        "who": "gardien",
+        "text": "Approche, petit veilleur ! Aujourd'hui, je vais t'apprendre un mot important : consacrer.",
+        "audio": "/audio/fr/noel-27/intro-0-898be9f9.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Consacrer, c'est donner à Dieu, rien que pour lui. Écoute.",
+        "audio": "/audio/fr/noel-27/intro-1-ae1c4220.mp3"
+      }
+    ],
+    "anciens": [
+      {
+        "who": "gardien",
+        "text": "À Zion aussi, des grands-parents prient pour les enfants depuis des années. Ils ont une bénédiction pour toi.",
+        "audio": "/audio/fr/noel-27/anciens-0-b469d631.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Je te les décris, l'un après l'autre. À toi de reconnaître la bonne personne !",
+        "audio": "/audio/fr/noel-27/anciens-1-cba31a01.mp3"
+      }
+    ],
+    "esther": [
+      {
+        "who": "esther",
+        "text": "Tu m'as trouvée ! Mon enfant, que Dieu garde tes yeux, pour que tu voies le bien partout.",
+        "audio": "/audio/fr/noel-27/esther-0-1d5b9f8c.mp3"
+      }
+    ],
+    "tobie": [
+      {
+        "who": "tobie",
+        "text": "Ah, te voilà ! Que Dieu garde tes pieds sur le bon chemin, tous les jours de ta vie.",
+        "audio": "/audio/fr/noel-27/tobie-0-e2fa3418.mp3"
+      }
+    ],
+    "lydie": [
+      {
+        "who": "lydie",
+        "text": "Viens tout près de moi. Que Dieu remplisse ton cœur de sa paix, la nuit comme le jour.",
+        "audio": "/audio/fr/noel-27/lydie-0-dda42da3.mp3"
+      }
+    ],
+    "retour": [
+      {
+        "who": "gardien",
+        "text": "Tu as reçu trois bénédictions ! Garde-les bien. Et regarde qui vient d'arriver…",
+        "audio": "/audio/fr/noel-27/retour-0-a8158cd3.mp3"
+      },
+      {
+        "who": "narrator",
+        "text": "Deux colombes se posent sur le toit de l'étable, comme l'offrande de Marie et Joseph au temple.",
+        "fx": "dove",
+        "audio": "/audio/fr/noel-27/retour-1-cb71dc88.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Siméon a dit une prière en tenant Jésus dans ses bras. Sauras-tu la remettre dans l'ordre ?",
+        "audio": "/audio/fr/noel-27/retour-2-66c074bc.mp3"
+      }
+    ],
+    "demain": [
+      {
+        "who": "gardien",
+        "text": "Tu appartiens à Dieu, petit veilleur. Personne ne peut t'arracher de sa main.",
+        "audio": "/audio/fr/noel-27/demain-0-60ffbaab.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "L'Esprit de Dieu conduisait Siméon. C'est lui aussi qui peut nous faire naître de nouveau.",
+        "audio": "/audio/fr/noel-27/demain-1-69e63acb.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Demain, un homme très savant vient voir Jésus en pleine nuit, avec une drôle de question. Reviens demain !",
+        "audio": "/audio/fr/noel-27/demain-2-b8359af0.mp3"
+      }
+    ]
+  },
+  "scrolls": {
+    "temple": {
+      "title": "Jésus présenté au temple",
+      "reference": "Luc 2, versets 22 à 38",
+      "panels": [
+        {
+          "icon": "ill:temple-route",
+          "text": "Quelques semaines après la naissance de Jésus, Marie et Joseph l'emmenèrent au temple de Jérusalem, pour le consacrer à Dieu.",
+          "audio": "/audio/fr/noel-27/scroll-temple-0-2f617e33.mp3"
+        },
+        {
+          "icon": "ill:temple-colombes",
+          "text": "Ils venaient avec une petite offrande, deux jeunes oiseaux : c'était l'offrande des familles qui n'avaient pas beaucoup d'argent.",
+          "audio": "/audio/fr/noel-27/scroll-temple-1-d1cf2d6a.mp3"
+        },
+        {
+          "icon": "ill:temple-simeon",
+          "text": "Là se trouvait Siméon, un homme fidèle. Dieu lui avait promis : « Avant de mourir, tu verras le Sauveur. » Il attendait, et il espérait.",
+          "audio": "/audio/fr/noel-27/scroll-temple-2-4f40c634.mp3"
+        },
+        {
+          "icon": "ill:temple-bras",
+          "text": "Siméon prit Jésus dans ses bras et dit : « Seigneur, maintenant je peux partir en paix : mes yeux ont vu ton salut, une lumière pour tous les peuples ! »",
+          "audio": "/audio/fr/noel-27/scroll-temple-3-98534082.mp3"
+        },
+        {
+          "icon": "ill:temple-anne",
+          "text": "Anne aussi était là. Elle était très âgée, et elle priait Dieu nuit et jour. Elle se mit à parler de Jésus à tout le monde.",
+          "audio": "/audio/fr/noel-27/scroll-temple-4-10e64b64.mp3"
+        }
+      ]
+    }
+  },
+  "riddles": {
+    "esther": {
+      "clue": "Je porte un foulard violet, et j'aime me reposer près de la vigne.",
+      "hint": "Va en bas à gauche de la ville, près de la vigne, et cherche le foulard violet.",
+      "icon": "pic:yeux"
+    },
+    "tobie": {
+      "clue": "J'ai une grande barbe blanche, et je marche avec un bâton. Je suis allé écouter la musique, près de la scène.",
+      "hint": "Va en haut à droite de la ville, près de la scène, et cherche la barbe blanche.",
+      "icon": "pic:pieds"
+    },
+    "lydie": {
+      "clue": "Je porte un foulard blanc et une lanterne. Je veille sur les malades, devant la maison de soins.",
+      "hint": "Va en haut à gauche de la ville, devant la maison de soins, et cherche la lanterne.",
+      "icon": "pic:coeur"
+    }
+  },
+  "quizzes": {
+    "temple": [
+      {
+        "question": "Que veut dire « consacrer » ?",
+        "choices": [
+          {
+            "icon": "pic:offrir",
+            "text": "Donner à Dieu, rien que pour lui"
+          },
+          {
+            "icon": "pic:cacher",
+            "text": "Cacher, pour que personne ne voie"
+          },
+          {
+            "icon": "pic:or",
+            "text": "Vendre très cher"
+          }
+        ],
+        "hint": "Ezra te l'a dit juste avant l'histoire.",
+        "praise": "Oui ! Et toi aussi, tu peux te donner à Dieu. Il te reçoit avec joie."
+      },
+      {
+        "question": "Qu'est-ce que Siméon attendait ?",
+        "choices": [
+          {
+            "icon": "pic:creche",
+            "text": "Voir le Sauveur"
+          },
+          {
+            "icon": "pic:couronne",
+            "text": "Devenir roi"
+          },
+          {
+            "icon": "pic:chemin",
+            "text": "Partir en voyage"
+          }
+        ],
+        "hint": "Dieu lui avait fait une promesse.",
+        "praise": "Oui. Dieu tient toujours ses promesses, même quand il faut attendre."
+      },
+      {
+        "question": "Que faisait Anne, nuit et jour ?",
+        "choices": [
+          {
+            "icon": "pic:priere",
+            "text": "Elle priait Dieu"
+          },
+          {
+            "icon": "pic:lit",
+            "text": "Elle dormait"
+          },
+          {
+            "icon": "pic:panier",
+            "text": "Elle vendait des fruits"
+          }
+        ],
+        "hint": "Elle ne quittait jamais le temple.",
+        "praise": "Oui ! On n'est jamais trop vieux, ni trop petit, pour prier."
+      }
+    ]
+  },
+  "orders": {
+    "simeon": {
+      "question": "Remets dans l'ordre la prière de Siméon",
+      "hint": "Siméon parle d'abord de paix, puis de ce que ses yeux ont vu, et enfin de la lumière.",
+      "items": [
+        {
+          "icon": "pic:mains",
+          "text": "Maintenant, Seigneur, tu laisses ton serviteur"
+        },
+        {
+          "icon": "pic:paix",
+          "text": "s'en aller en paix, selon ta parole."
+        },
+        {
+          "icon": "pic:yeux",
+          "text": "Car mes yeux ont vu ton salut,"
+        },
+        {
+          "icon": "pic:monde",
+          "text": "salut que tu as préparé devant tous les peuples,"
+        },
+        {
+          "icon": "pic:lanterne",
+          "text": "lumière pour éclairer les nations."
+        }
+      ]
+    }
+  },
+  "prayers": {
+    "consacre": {
+      "intro": "Aujourd'hui, tu peux te donner à Dieu, tout entier. Allume la bougie.",
+      "lines": [
+        "Mon Dieu, je t'appartiens.",
+        "Voici mes yeux : qu'ils voient ceux qui ont besoin d'aide.",
+        "Voici ma bouche : qu'elle dise des paroles qui font du bien.",
+        "Voici mes mains : qu'elles servent et qu'elles partagent.",
+        "Voici mes pieds : qu'ils marchent sur ton chemin.",
+        "Que ton Esprit me donne un cœur nouveau.",
+        "Je me consacre à toi, de la tête aux pieds."
+      ],
+      "ask": "Que veux-tu consacrer à Dieu aujourd'hui ?",
+      "gifts": [
+        {
+          "icon": "pic:yeux",
+          "text": "Mes yeux, pour voir le bien"
+        },
+        {
+          "icon": "pic:bouche",
+          "text": "Ma bouche, pour dire du bien"
+        },
+        {
+          "icon": "pic:mains",
+          "text": "Mes mains, pour servir"
+        },
+        {
+          "icon": "pic:pieds",
+          "text": "Mes pieds, pour suivre Jésus"
+        }
+      ]
+    }
+  },
+  "idle": {
+    "passant": [
+      {
+        "who": "passant",
+        "text": "Siméon a attendu Jésus toute sa vie. Quelle patience !",
+        "audio": "/audio/fr/idle/8bce3807.mp3"
+      }
+    ],
+    "esther": [
+      {
+        "who": "esther",
+        "text": "Quelle belle nuit pour prier, mon enfant.",
+        "audio": "/audio/fr/idle/c2676797.mp3"
+      }
+    ],
+    "tobie": [
+      {
+        "who": "tobie",
+        "text": "J'aime cette musique. Elle me rappelle ma jeunesse.",
+        "audio": "/audio/fr/idle/bb2a8547.mp3"
+      }
+    ],
+    "lydie": [
+      {
+        "who": "lydie",
+        "text": "Chut… Les malades dorment.",
+        "audio": "/audio/fr/idle/161a2ca1.mp3"
+      }
+    ],
+    "hanna": [
+      {
+        "who": "hanna",
+        "text": "Bonsoir ! Moi, mon foulard est vert. Tu cherches peut-être quelqu'un d'autre ?",
+        "audio": "/audio/fr/idle/38b1b4fb.mp3"
+      }
+    ],
+    "simon": [
+      {
+        "who": "simon",
+        "text": "Bonsoir ! Moi, ma barbe est toute noire. Regarde encore autour de toi !",
+        "audio": "/audio/fr/idle/e107e75c.mp3"
+      }
+    ]
+  },
+  "ending": {
+    "message": "Me consacrer à Dieu, c'est lui dire : « Je suis à toi. » Je peux le lui redire chaque matin.",
+    "reflection": "Qu'est-ce qui change dans ma journée, si mes yeux, ma bouche et mes mains appartiennent à Dieu ?"
+  },
+  "life": {
+    "bibleRef": "Luc 2, versets 22 à 38",
+    "bibleQuery": "Luc 2:22-38",
+    "bibleWhere": "Luc est le troisième livre du Nouveau Testament. Cherche le chapitre 2, après l'histoire des bergers.",
+    "bibleQuestion": "Qu'est-ce que Dieu avait promis à Siméon ? Et que faisait Anne au temple ?",
+    "challenge": "Ce soir et demain matin, je touche mes yeux, ma bouche, mes mains et mes pieds, et je dis : « Seigneur, ils sont à toi. »",
+    "followup": "Alors, as-tu donné ta journée à Dieu, de la tête aux pieds ?",
+    "verse": "Car mes yeux ont vu ton salut.",
+    "verseRef": "Luc 2.30",
+    "family": [
+      "Pour les petits : qui a pris Jésus dans ses bras, au temple ?",
+      "Pour les grands : pourquoi Siméon pouvait-il partir en paix ?",
+      "Pour tous : qui sont les Siméon et les Anne autour de nous, ces personnes âgées qui prient pour nous ?"
+    ],
+    "activity": "Rendez visite à une personne âgée, ou appelez-la. Demandez-lui de raconter comment Dieu l'a aidée dans sa vie. Puis priez avec elle.",
+    "prayer": "Mon Dieu, je t'appartiens. Voici mes yeux : qu'ils voient ceux qui ont besoin d'aide. Voici ma bouche : qu'elle dise des paroles qui font du bien. Voici mes mains : qu'elles servent et qu'elles partagent. Voici mes pieds : qu'ils marchent sur ton chemin. Je me consacre à toi, de la tête aux pieds. Amen."
+  }
+}

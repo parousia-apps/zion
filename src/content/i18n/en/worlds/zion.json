@@ -14,69 +14,170 @@
     "stele_eau": "Stone of living water",
     "stele_berger": "Stone of the good shepherd",
     "stele_cep": "Stone of the vine",
-    "stele_graine": "Stone of the seed"
+    "stele_graine": "Stone of the seed",
+    "creche": "the stable",
+    "creche_marie": "Mary",
+    "creche_joseph": "Joseph",
+    "creche_bebe": "baby Jesus",
+    "creche_ane": "the donkey",
+    "creche_ange": "the angel",
+    "creche_berger_a": "A shepherd",
+    "creche_berger_b": "A young shepherd",
+    "creche_etoile": "the Christmas star",
+    "creche_mage_or": "The wise man with gold",
+    "creche_mage_encens": "The wise man with incense",
+    "creche_mage_myrrhe": "The wise man with myrrh",
+    "creche_colombes": "the doves",
+    "creche_lanterne": "the great lantern",
+    "lieu_puits": "the well",
+    "lieu_fontaine": "the fountain",
+    "lieu_charrette": "the cart",
+    "lieu_tonneaux": "the barrels",
+    "lieu_scene": "the festival stage",
+    "lieu_enclos": "Grandma Ruth's pen",
+    "lieu_arbre": "the big tree",
+    "lieu_vigne": "the vine",
+    "lieu_ble": "the wheat field",
+    "lieu_tour": "the Keeper's tower",
+    "lieu_soins": "the house of care",
+    "lieu_porte": "the great gate",
+    "lieu_palmier": "the palm tree"
   },
   "idle": {
     "gardien": [
       {
         "who": "gardien",
-        "text": "A watcher keeps their eyes open… and their heart too. Go on, I'm counting on you!"
+        "text": "A watcher keeps their eyes open… and their heart too. Go on, I'm counting on you!",
+        "audio": "/audio/en/idle/d1bda904.mp3"
       }
     ],
     "soigneuse": [
       {
         "who": "soigneuse",
-        "text": "Here we care for everyone, no exceptions. That's what Jesus did."
+        "text": "Here we care for everyone, no exceptions. That's what Jesus did.",
+        "audio": "/audio/en/idle/b8c55333.mp3"
       }
     ],
     "marchande": [
       {
         "who": "marchande",
-        "text": "Dates, figs, warm bread! Have a fig, little watcher, it's on me."
+        "text": "Dates, figs, warm bread! Have a fig, little watcher, it's on me.",
+        "audio": "/audio/en/idle/53082541.mp3"
       }
     ],
     "passant": [
       {
         "who": "passant",
-        "text": "Lovely day in Zion! Have you seen the Keeper's lantern? It never goes out."
+        "text": "Lovely day in Zion! Have you seen the Keeper's lantern? It never goes out.",
+        "audio": "/audio/en/idle/11ca0acc.mp3"
       }
     ],
     "stele_lumiere": [
       {
         "who": "narrator",
-        "text": "Carved in the stone: Jesus said: \"I am the light of the world. Whoever follows me will never walk in the dark.\" (John 8:12)"
+        "text": "Carved in the stone: Jesus said: \"I am the light of the world. Whoever follows me will never walk in the dark.\" (John 8:12)",
+        "audio": "/audio/en/idle/1d542beb.mp3"
       },
       {
         "who": "narrator",
-        "text": "The flame of the tower never goes out, to remind every watcher that the light of Jesus shines for them."
+        "text": "The flame of the tower never goes out, to remind every watcher that the light of Jesus shines for them.",
+        "audio": "/audio/en/idle/12dd4145.mp3"
       }
     ],
     "stele_eau": [
       {
         "who": "narrator",
-        "text": "Carved in the stone: Jesus said: \"Whoever drinks the water I give will never be thirsty again. It will become a spring of life inside them.\" (John 4:14)"
+        "text": "Carved in the stone: Jesus said: \"Whoever drinks the water I give will never be thirsty again. It will become a spring of life inside them.\" (John 4:14)",
+        "audio": "/audio/en/idle/6c9e9b0b.mp3"
       }
     ],
     "stele_berger": [
       {
         "who": "narrator",
-        "text": "Carved in the stone: Jesus said: \"I am the good shepherd. I know my sheep, my sheep know me, and I give my life for them.\" (John 10:11-14)"
+        "text": "Carved in the stone: Jesus said: \"I am the good shepherd. I know my sheep, my sheep know me, and I give my life for them.\" (John 10:11-14)",
+        "audio": "/audio/en/idle/a325ab04.mp3"
       }
     ],
     "stele_cep": [
       {
         "who": "narrator",
-        "text": "Carved in the stone: Jesus said: \"I am the vine, you are the branches. Stay joined to me, and you will bear lots of good fruit.\" (John 15:5)"
+        "text": "Carved in the stone: Jesus said: \"I am the vine, you are the branches. Stay joined to me, and you will bear lots of good fruit.\" (John 15:5)",
+        "audio": "/audio/en/idle/cb7ae443.mp3"
       }
     ],
     "stele_graine": [
       {
         "who": "narrator",
-        "text": "Carved in the stone: Jesus said: \"The Kingdom of God is like a tiny seed. It is planted, and it grows into a big tree where the birds come to make their nests.\" (Matthew 13:31-32)"
+        "text": "Carved in the stone: Jesus said: \"The Kingdom of God is like a tiny seed. It is planted, and it grows into a big tree where the birds come to make their nests.\" (Matthew 13:31-32)",
+        "audio": "/audio/en/idle/23699b08.mp3"
       },
       {
         "who": "narrator",
-        "text": "Look at the tree beside you: it grows each time you live a mission. God's Kingdom grows in your heart too."
+        "text": "Look at the tree beside you: it grows each time you live a mission. God's Kingdom grows in your heart too.",
+        "audio": "/audio/en/idle/dc73141c.mp3"
+      }
+    ],
+    "creche_marie": [
+      {
+        "who": "creche_marie",
+        "text": "I treasure all these things, and I ponder them in my heart.",
+        "audio": "/audio/en/idle/c4eccefe.mp3"
+      }
+    ],
+    "creche_joseph": [
+      {
+        "who": "creche_joseph",
+        "text": "God told me not to be afraid. So I did what he asked.",
+        "audio": "/audio/en/idle/9ef4e0ce.mp3"
+      }
+    ],
+    "creche_bebe": [
+      {
+        "who": "narrator",
+        "text": "A tiny child, lying in the straw. He is the Son of God, who came very close to us.",
+        "audio": "/audio/en/idle/b6c301e7.mp3"
+      }
+    ],
+    "creche_ane": [
+      {
+        "who": "narrator",
+        "text": "The donkey closes its eyes and rests its head against you. It has come a long way too.",
+        "audio": "/audio/en/idle/33b3f25c.mp3"
+      }
+    ],
+    "creche_berger_a": [
+      {
+        "who": "creche_berger_a",
+        "text": "That night, the whole sky began to sing. And we were the ones the angel spoke to!",
+        "audio": "/audio/en/idle/3f6a96f4.mp3"
+      }
+    ],
+    "creche_berger_b": [
+      {
+        "who": "creche_berger_b",
+        "text": "We ran all the way to the stable. I got here first!",
+        "audio": "/audio/en/idle/b2ffe34b.mp3"
+      }
+    ],
+    "creche_mage_or": [
+      {
+        "who": "creche_mage_or",
+        "text": "We followed the star for days and days.",
+        "audio": "/audio/en/idle/849eda9c.mp3"
+      }
+    ],
+    "creche_mage_encens": [
+      {
+        "who": "creche_mage_encens",
+        "text": "We come from very far away. Jesus is the King of all peoples.",
+        "audio": "/audio/en/idle/39e4bce9.mp3"
+      }
+    ],
+    "creche_mage_myrrhe": [
+      {
+        "who": "creche_mage_myrrhe",
+        "text": "When you have met Jesus, you don't go home by the same road.",
+        "audio": "/audio/en/idle/bb4fbee6.mp3"
       }
     ]
   },
@@ -85,6 +186,8 @@
     "stele_eau": "Read the stone",
     "stele_berger": "Read the stone",
     "stele_cep": "Read the stone",
-    "stele_graine": "Read the stone"
+    "stele_graine": "Read the stone",
+    "creche_bebe": "Look at the child",
+    "creche_ane": "Pet the donkey"
   }
 }

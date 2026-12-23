@@ -1,12 +1,12 @@
 {
   "title": "David et le regard de Dieu",
   "summary": "Revis le jour où Dieu a choisi le petit berger David, puis forme l'équipe de musique de la Fête des lumières… sans oublier personne.",
-  "reference": "1 Samuel 16 · Psaume 23",
+  "reference": "1 Samuel 16 et Psaume 23",
   "trait": {
     "name": "Regarder le cœur",
     "description": "Regarder le cœur, c'est ne pas juger les gens sur leur taille, leur force ou leur apparence, mais voir qui ils sont vraiment.",
     "jesus": "Les disciples voulaient éloigner les enfants, mais Jésus a dit : « Laissez-les venir à moi. » Il voyait la valeur de chacun : les petits, les malades, les oubliés.",
-    "jesusRef": "Marc 10.13-16 · 1 Samuel 16.7"
+    "jesusRef": "Marc 10.13-16 et 1 Samuel 16.7"
   },
   "names": {
     "myriam": "Myriam, la cheffe de chœur",
@@ -180,7 +180,7 @@
       {
         "who": "sarah",
         "text": "Ma flûte est prête. Allons-y !",
-        "audio": "/audio/fr/coeur/sarah-0-d951618b.mp3"
+        "audio": "/audio/fr/coeur/sarah-0-d7e613c8.mp3"
       }
     ],
     "elie": [
@@ -192,7 +192,7 @@
       {
         "who": "player",
         "text": "Moi, je pense à toi. Tu joues de la harpe comme le roi David !",
-        "audio": "/audio/fr/coeur/elie-1-4e188a7d.mp3"
+        "audio": "/audio/fr/coeur/elie-1-105c46ed.mp3"
       },
       {
         "who": "elie",
@@ -253,25 +253,29 @@
     "myriam": [
       {
         "who": "myriam",
-        "text": "Ben est au marché, Sarah près des maisons à l'est, et Élie… vers la maison rose, à l'ouest, je crois."
+        "text": "Ben est au marché, Sarah près des maisons à l'est, et Élie… vers la maison rose, à l'ouest, je crois.",
+        "audio": "/audio/fr/idle/5fe929da.mp3"
       }
     ],
     "samuel": [
       {
         "who": "samuel",
-        "text": "Nous ne nous mettrons pas à table avant que le plus jeune soit arrivé."
+        "text": "Nous ne nous mettrons pas à table avant que le plus jeune soit arrivé.",
+        "audio": "/audio/fr/idle/ce47d292.mp3"
       }
     ],
     "jesse": [
       {
         "who": "jesse",
-        "text": "Samuel nous attend tous. Ramène vite les moutons !"
+        "text": "Samuel nous attend tous. Ramène vite les moutons !",
+        "audio": "/audio/fr/idle/13540f68.mp3"
       }
     ],
     "eliab": [
       {
         "who": "eliab",
-        "text": "Le prophète est venu ! Il va sûrement me choisir, moi, l'aîné."
+        "text": "Le prophète est venu ! Il va sûrement me choisir, moi, l'aîné.",
+        "audio": "/audio/fr/idle/458ba7ff.mp3"
       }
     ]
   },

@@ -1,0 +1,133 @@
+{
+  "id": "noel-26",
+  "day": "12-26",
+  "order": 13,
+  "icon": "ill:mage-route",
+  "traitIcon": "ill:trait-roi",
+  "color": "#7c4dff",
+  "chapters": [
+    {
+      "world": "zion",
+      "creche": 4,
+      "env": {
+        "sky": [
+          "#1a0f52",
+          "#5b3aa8"
+        ],
+        "ground": "#3f6e3a",
+        "night": true
+      },
+      "entities": [
+        {
+          "id": "etoile_a",
+          "model": "noelstar",
+          "scale": 0.7,
+          "pos": [
+            11.5,
+            -11.5
+          ],
+          "hidden": true,
+          "reach": 3
+        },
+        {
+          "id": "etoile_b",
+          "model": "noelstar",
+          "scale": 0.7,
+          "pos": [
+            -10,
+            8.6
+          ],
+          "hidden": true,
+          "reach": 3
+        },
+        {
+          "id": "etoile_c",
+          "model": "noelstar",
+          "scale": 0.7,
+          "pos": [
+            1.2,
+            19.4
+          ],
+          "hidden": true,
+          "reach": 3
+        }
+      ],
+      "steps": [
+        {
+          "id": "bonjour",
+          "type": "talk",
+          "target": "gardien",
+          "dialog": "intro"
+        },
+        {
+          "id": "mages",
+          "type": "scroll",
+          "scroll": "mages"
+        },
+        {
+          "id": "etoile",
+          "type": "search",
+          "auto": true,
+          "finds": [
+            "etoile_a",
+            "etoile_b",
+            "etoile_c"
+          ],
+          "startDialog": "etoile",
+          "foundDialogs": {
+            "etoile_a": "etoile_a",
+            "etoile_b": "etoile_b",
+            "etoile_c": "etoile_c"
+          }
+        },
+        {
+          "id": "arrivee",
+          "type": "reach",
+          "zone": "creche",
+          "hide": [
+            "etoile_a",
+            "etoile_b",
+            "etoile_c"
+          ],
+          "show": [
+            "creche_etoile",
+            "creche_mage_or",
+            "creche_mage_encens",
+            "creche_mage_myrrhe"
+          ],
+          "dialog": "arrivee"
+        },
+        {
+          "id": "tresors",
+          "type": "pairs",
+          "game": "tresors"
+        },
+        {
+          "id": "questions",
+          "type": "quiz",
+          "game": "mages",
+          "startDialog": "questions"
+        },
+        {
+          "id": "trait",
+          "type": "trait"
+        },
+        {
+          "id": "approche",
+          "type": "reach",
+          "zone": "creche"
+        },
+        {
+          "id": "priere",
+          "type": "pray",
+          "game": "tresor"
+        },
+        {
+          "id": "demain",
+          "type": "scene",
+          "dialog": "demain"
+        }
+      ]
+    }
+  ]
+}

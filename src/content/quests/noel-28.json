@@ -1,0 +1,155 @@
+{
+  "id": "noel-28",
+  "day": "12-28",
+  "order": 15,
+  "icon": "ill:mission-noel",
+  "traitIcon": "ill:trait-noel",
+  "color": "#d6336c",
+  "chapters": [
+    {
+      "world": "zion",
+      "creche": 6,
+      "env": {
+        "sky": [
+          "#0b1240",
+          "#2a3a8a"
+        ],
+        "ground": "#3f6e3a",
+        "night": true
+      },
+      "entities": [
+        {
+          "id": "joel",
+          "model": "person",
+          "pos": [
+            -10.3,
+            11
+          ],
+          "rot": 60,
+          "wander": 0,
+          "look": {
+            "tunic": "#2340ff",
+            "accent": "#ffd23f",
+            "hair": "#1b1b1b",
+            "skin": "#7a4a2a",
+            "height": 0.78,
+            "lantern": true
+          }
+        },
+        {
+          "id": "maya",
+          "model": "person",
+          "pos": [
+            9.2,
+            -5.2
+          ],
+          "rot": -60,
+          "wander": 0,
+          "look": {
+            "base": "woman",
+            "tunic": "#ff4f7b",
+            "accent": "#ffffff",
+            "hair": "#2b1a10",
+            "skin": "#8d5524",
+            "height": 0.76,
+            "lantern": true
+          }
+        },
+        {
+          "id": "kofi",
+          "model": "person",
+          "pos": [
+            17,
+            -11.8
+          ],
+          "rot": 200,
+          "wander": 0,
+          "look": {
+            "tunic": "#00a86b",
+            "accent": "#ffc21a",
+            "hair": "#1b1b1b",
+            "skin": "#5a3520",
+            "height": 0.8,
+            "lantern": true
+          }
+        }
+      ],
+      "steps": [
+        {
+          "id": "intro",
+          "type": "talk",
+          "target": "gardien",
+          "dialog": "intro"
+        },
+        {
+          "id": "story",
+          "type": "scroll",
+          "scroll": "story"
+        },
+        {
+          "id": "questions",
+          "type": "quiz",
+          "game": "nicodeme"
+        },
+        {
+          "id": "lanterns",
+          "type": "gather",
+          "targets": [
+            "joel",
+            "maya",
+            "kofi"
+          ],
+          "zone": "creche",
+          "quiet": true,
+          "startDialog": "plan",
+          "pickupDialogs": {
+            "joel": "joel",
+            "maya": "maya",
+            "kofi": "kofi"
+          },
+          "dialog": "together"
+        },
+        {
+          "id": "light",
+          "type": "interact",
+          "target": "creche_lanterne",
+          "show": [
+            "creche_lanterne"
+          ],
+          "dialog": "light"
+        },
+        {
+          "id": "verset",
+          "type": "order",
+          "game": "verset",
+          "startDialog": "verset"
+        },
+        {
+          "id": "debrief",
+          "type": "talk",
+          "target": "gardien",
+          "dialog": "debrief"
+        },
+        {
+          "id": "trait",
+          "type": "trait"
+        },
+        {
+          "id": "approche",
+          "type": "reach",
+          "zone": "creche"
+        },
+        {
+          "id": "priere",
+          "type": "pray",
+          "game": "vie"
+        },
+        {
+          "id": "demain",
+          "type": "scene",
+          "dialog": "demain"
+        }
+      ]
+    }
+  ]
+}

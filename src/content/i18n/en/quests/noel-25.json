@@ -1,0 +1,385 @@
+{
+  "title": "The shepherds' joy",
+  "summary": "It's Christmas! Shepherds hear the sky singing. Help them find Jesus, then tell the good news to the whole city.",
+  "reference": "Luke 2, verses 8 to 20",
+  "daily": {
+    "learn": "Today, I learn to share the good news.",
+    "gift": "my voice",
+    "tease": "It's Christmas! Shepherds hear the most beautiful news in the world. Who will you tell?",
+    "card": "Merry Christmas! Jesus came so that you could be born anew. It is the most beautiful gift, and it is for you."
+  },
+  "trait": {
+    "name": "Joy",
+    "description": "True joy comes from God. It stays in our hearts, even on hard days, and it grows when we share it.",
+    "jesus": "Jesus told his friends that he wanted to put his own joy in them, so that their joy would be complete.",
+    "jesusRef": "John 15:11"
+  },
+  "names": {
+    "troupeau": "the flock",
+    "brebis_a": "a sheep",
+    "brebis_b": "a sheep",
+    "brebis_c": "a sheep",
+    "brebis_d": "a sheep"
+  },
+  "objectives": {
+    "bonjour": "Go and see Ezra, the Keeper, near the stable.",
+    "moutons": "Listen for the bleating, and bring the four sheep back near the stable.",
+    "annoncer": "Find Rebecca, Tabitha and Yohan, and tell them that Jesus is born.",
+    "approche": "Come back to the stable to pray."
+  },
+  "dialogs": {
+    "intro": [
+      {
+        "who": "gardien",
+        "text": "Merry Christmas, little watcher! Jesus is born!",
+        "audio": "/audio/en/noel-25/intro-0-5b7e50ae.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "He came so that we too could be born anew.",
+        "audio": "/audio/en/noel-25/intro-1-38c4e96b.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Do you know who heard it first? Not the king, not the leaders: ordinary shepherds, who were spending the night outdoors.",
+        "audio": "/audio/en/noel-25/intro-2-cc23fd1b.mp3"
+      }
+    ],
+    "chant": [
+      {
+        "who": "gardien",
+        "text": "The angels sang. Now it's your turn! Here are the bells of Zion: listen, then play their song.",
+        "audio": "/audio/en/noel-25/chant-0-07339796.mp3"
+      }
+    ],
+    "accourent": [
+      {
+        "who": "creche_berger_a",
+        "text": "Where is he? Where is the baby? The angel told us everything!",
+        "audio": "/audio/en/noel-25/accourent-0-a3836108.mp3"
+      },
+      {
+        "who": "creche_berger_b",
+        "text": "We ran so fast that our sheep scattered all over the city… Will you help us?",
+        "audio": "/audio/en/noel-25/accourent-1-597b82e5.mp3"
+      },
+      {
+        "who": "creche_berger_a",
+        "text": "There are four of them. Listen carefully: they are bleating. The closer you get, the better you hear them!",
+        "audio": "/audio/en/noel-25/accourent-2-b72b3daf.mp3"
+      }
+    ],
+    "moutons": [
+      {
+        "who": "creche_berger_b",
+        "text": "They are all here! Thank you!",
+        "audio": "/audio/en/noel-25/moutons-0-7a027ceb.mp3"
+      },
+      {
+        "who": "creche_berger_a",
+        "text": "Come closer. It is really him: a baby, lying in a manger, just as the angel said.",
+        "audio": "/audio/en/noel-25/moutons-1-fb337002.mp3"
+      }
+    ],
+    "gloire": [
+      {
+        "who": "narrator",
+        "text": "Above the stable, an angel appears. \"Glory to God! And peace on earth!\"",
+        "fx": "celebrate",
+        "audio": "/audio/en/noel-25/gloire-0-63cc24be.mp3"
+      }
+    ],
+    "annoncer": [
+      {
+        "who": "gardien",
+        "text": "Three people don't know yet that Jesus is born: Rebecca, the merchant, Tabitha, the healer, and Yohan, who loves to stroll.",
+        "audio": "/audio/en/noel-25/annoncer-0-e786ef20.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Do as the shepherds did: go and tell them the good news!",
+        "audio": "/audio/en/noel-25/annoncer-1-d5165ac1.mp3"
+      }
+    ],
+    "rebecca": [
+      {
+        "who": "player",
+        "text": "Rebecca! A Savior has been born! His name is Jesus!",
+        "audio": "/audio/en/noel-25/rebecca-0-c7d3d338.mp3"
+      },
+      {
+        "who": "marchande",
+        "text": "A Savior, for me too? I'm closing my shop, and running to see him!",
+        "audio": "/audio/en/noel-25/rebecca-1-b14069bc.mp3"
+      }
+    ],
+    "tabitha": [
+      {
+        "who": "player",
+        "text": "Tabitha, God has come very close to us! Jesus is born!",
+        "audio": "/audio/en/noel-25/tabitha-0-54416132.mp3"
+      },
+      {
+        "who": "soigneuse",
+        "text": "Then the sick and the little ones are never alone again. What joy!",
+        "audio": "/audio/en/noel-25/tabitha-1-481b7133.mp3"
+      }
+    ],
+    "yohan": [
+      {
+        "who": "player",
+        "text": "Yohan, have you heard the good news? Jesus is born!",
+        "audio": "/audio/en/noel-25/yohan-0-4949ea8a.mp3"
+      },
+      {
+        "who": "passant",
+        "text": "Really? And I was feeling sad tonight… Thank you for coming to tell me.",
+        "audio": "/audio/en/noel-25/yohan-1-8052e0b4.mp3"
+      }
+    ],
+    "demain": [
+      {
+        "who": "gardien",
+        "text": "Your voice has filled the city with joy!",
+        "audio": "/audio/en/noel-25/demain-0-a7e40dc3.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Watch the sky closely tonight: a new star has risen. Come back tomorrow, and we will follow it!",
+        "audio": "/audio/en/noel-25/demain-1-e9755bd9.mp3"
+      }
+    ]
+  },
+  "scrolls": {
+    "bergers": {
+      "title": "The night the sky sang",
+      "reference": "Luke 2, verses 8 to 20",
+      "panels": [
+        {
+          "icon": "ill:berg-nuit",
+          "text": "Near Bethlehem, shepherds were watching over their sheep during the night. Everything was quiet.",
+          "audio": "/audio/en/noel-25/scroll-bergers-0-203b7544.mp3"
+        },
+        {
+          "icon": "ill:berg-ange",
+          "text": "Suddenly, a great light shone around them, and an angel of the Lord stood before them. They were very afraid.",
+          "audio": "/audio/en/noel-25/scroll-bergers-1-66c559ff.mp3"
+        },
+        {
+          "icon": "ill:berg-nouvelle",
+          "text": "\"Don't be afraid!\" said the angel. \"I bring you news of great joy for all the people: today, a Savior has been born for you. You will find him lying in a manger.\"",
+          "audio": "/audio/en/noel-25/scroll-bergers-2-274a1d27.mp3"
+        },
+        {
+          "icon": "ill:berg-choeur",
+          "text": "Then a crowd of angels began to sing: \"Glory to God in the highest heaven, and peace on earth!\"",
+          "audio": "/audio/en/noel-25/scroll-bergers-3-ac1b0f7c.mp3"
+        },
+        {
+          "icon": "ill:berg-creche",
+          "text": "The shepherds ran to Bethlehem and found Jesus. Then they told everyone what they had seen and heard.",
+          "audio": "/audio/en/noel-25/scroll-bergers-4-9edde0e9.mp3"
+        }
+      ]
+    }
+  },
+  "riddles": {
+    "moutons": {
+      "clue": "Listen for the bleating.",
+      "hint": "Walk, then listen: the nearest sheep bleats on the left or on the right."
+    },
+    "marchande": {
+      "clue": "Rebecca sells bread and fruit.",
+      "hint": "Rebecca is at the market, to the left of the fountain.",
+      "icon": "pic:joie"
+    },
+    "soigneuse": {
+      "clue": "Tabitha cares for the sick.",
+      "hint": "Tabitha is in front of the house of care, at the top left of the city.",
+      "icon": "pic:joie"
+    },
+    "passant": {
+      "clue": "Yohan loves to stroll.",
+      "hint": "Yohan is strolling on the path, very close to the fountain.",
+      "icon": "pic:joie"
+    }
+  },
+  "quizzes": {
+    "bergers": [
+      {
+        "question": "What is the first thing the angel says to the shepherds?",
+        "choices": [
+          {
+            "icon": "pic:paix",
+            "text": "\"Don't be afraid!\""
+          },
+          {
+            "icon": "pic:silence",
+            "text": "\"Be quiet!\""
+          },
+          {
+            "icon": "pic:fuite",
+            "text": "\"Go away, quickly!\""
+          }
+        ],
+        "hint": "The shepherds were shaking with fear. The angel comforted them.",
+        "praise": "Yes! When God comes near, we don't need to be afraid."
+      },
+      {
+        "question": "How did the shepherds recognize Jesus?",
+        "choices": [
+          {
+            "icon": "pic:creche",
+            "text": "He was in a manger"
+          },
+          {
+            "icon": "pic:couronne",
+            "text": "He was wearing a crown"
+          },
+          {
+            "icon": "pic:palais",
+            "text": "He lived in a palace"
+          }
+        ],
+        "hint": "It was the sign given by the angel: a very surprising bed for a king!",
+        "praise": "Exactly. The Savior became very small, so that everyone could come close."
+      },
+      {
+        "question": "What did the shepherds do after seeing Jesus?",
+        "choices": [
+          {
+            "icon": "pic:voix",
+            "text": "They told everyone about it"
+          },
+          {
+            "icon": "pic:cacher",
+            "text": "They kept it a secret"
+          },
+          {
+            "icon": "pic:lit",
+            "text": "They went to sleep"
+          }
+        ],
+        "hint": "Such good news can't be kept to yourself!",
+        "praise": "Yes! And now it's your turn."
+      }
+    ]
+  },
+  "melodies": {
+    "anges": {
+      "question": "Play the song of the angels",
+      "song": "Angels We Have Heard on High",
+      "notes": [
+        65,
+        67,
+        69,
+        70,
+        72
+      ],
+      "rounds": [
+        [
+          2,
+          2,
+          2,
+          4
+        ],
+        [
+          2,
+          2,
+          2,
+          4,
+          4,
+          3,
+          2
+        ],
+        [
+          2,
+          1,
+          2,
+          4,
+          2,
+          1,
+          0
+        ]
+      ],
+      "finale": [
+        2,
+        2,
+        2,
+        4,
+        4,
+        3,
+        2,
+        2,
+        1,
+        2,
+        4,
+        2,
+        1,
+        0
+      ]
+    }
+  },
+  "prayers": {
+    "joie": {
+      "intro": "It's Christmas. Light the candle, and say thank you to Jesus.",
+      "lines": [
+        "Jesus, thank you for being born for me.",
+        "You came so that I could be born anew.",
+        "Thank you for coming for the little ones and for the grown-ups.",
+        "Put your joy in my heart, even on the days when I feel like crying.",
+        "Give me courage to talk about you.",
+        "I give you my voice: may it speak good things, and sing for you."
+      ],
+      "ask": "Who do you want to tell about Jesus?",
+      "gifts": [
+        {
+          "icon": "pic:amis",
+          "text": "A friend"
+        },
+        {
+          "icon": "pic:famille",
+          "text": "My family"
+        },
+        {
+          "icon": "pic:maison",
+          "text": "My neighbors"
+        },
+        {
+          "icon": "pic:triste",
+          "text": "Someone who is sad"
+        }
+      ]
+    }
+  },
+  "idle": {
+    "passant": [
+      {
+        "who": "passant",
+        "text": "Merry Christmas! Did you hear the shepherds singing?",
+        "audio": "/audio/en/idle/c89f7a53.mp3"
+      }
+    ]
+  },
+  "ending": {
+    "message": "The good news of Christmas is not a secret: a Savior has been born for everyone. Like the shepherds, I can tell it.",
+    "reflection": "Who around me needs to hear good news? What could I tell them?"
+  },
+  "life": {
+    "bibleRef": "Luke 2, verses 8 to 20",
+    "bibleQuery": "Luke 2:8-20",
+    "bibleWhere": "Luke is the third book of the New Testament. The story of the shepherds is in chapter 2, right after the birth of Jesus.",
+    "bibleQuestion": "What were the angels singing? And what did Mary do with everything she heard?",
+    "challenge": "Today, I wish three people a merry Christmas, and I tell them why: Jesus was born for us!",
+    "followup": "So, who did you tell the good news to?",
+    "verse": "For there is born to you, this day, in the city of David, a Savior, who is Christ the Lord.",
+    "verseRef": "Luke 2:11",
+    "family": [
+      "For little ones: who sang in the sky?",
+      "For older ones: why did God choose shepherds to hear the news first?",
+      "For everyone: what good news do we want to share today?"
+    ],
+    "activity": "Sing your favorite Christmas song together. Then call or visit someone who is alone, to wish them a merry Christmas.",
+    "prayer": "Jesus, thank you for being born for me. Thank you for coming for the little ones and for the grown-ups. Put your joy in my heart, even on the days when I feel like crying. Give me courage to talk about you. I give you my voice: may it speak good things, and sing for you. Amen."
+  }
+}

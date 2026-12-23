@@ -1,0 +1,385 @@
+{
+  "title": "La joie des bergers",
+  "summary": "C'est Noël ! Des bergers entendent chanter le ciel. Aide-les à trouver Jésus, puis raconte la bonne nouvelle à toute la ville.",
+  "reference": "Luc 2, versets 8 à 20",
+  "daily": {
+    "learn": "Aujourd'hui, j'apprends à partager la bonne nouvelle.",
+    "gift": "ma voix",
+    "tease": "C'est Noël ! Des bergers entendent la plus belle nouvelle du monde. À qui vas-tu la raconter ?",
+    "card": "Joyeux Noël ! Jésus est venu pour que tu puisses naître de nouveau. C'est le plus beau cadeau, et il est pour toi."
+  },
+  "trait": {
+    "name": "La joie",
+    "description": "La vraie joie vient de Dieu. Elle reste dans le cœur, même les jours difficiles, et elle grandit quand on la partage.",
+    "jesus": "Jésus a dit à ses amis qu'il voulait mettre sa propre joie en eux, pour que leur joie soit complète.",
+    "jesusRef": "Jean 15.11"
+  },
+  "names": {
+    "troupeau": "le troupeau",
+    "brebis_a": "un mouton",
+    "brebis_b": "un mouton",
+    "brebis_c": "un mouton",
+    "brebis_d": "un mouton"
+  },
+  "objectives": {
+    "bonjour": "Va voir Ezra, le Gardien, près de la crèche.",
+    "moutons": "Écoute les bêlements, et ramène les quatre moutons près de la crèche.",
+    "annoncer": "Trouve Rebecca, Tabitha et Yohan, et annonce-leur que Jésus est né.",
+    "approche": "Reviens à la crèche pour prier."
+  },
+  "dialogs": {
+    "intro": [
+      {
+        "who": "gardien",
+        "text": "Joyeux Noël, petit veilleur ! Jésus est né !",
+        "audio": "/audio/fr/noel-25/intro-0-7c7b4e66.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Il est venu pour que nous puissions, nous aussi, naître de nouveau.",
+        "audio": "/audio/fr/noel-25/intro-1-85cb22c5.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Sais-tu qui l'a appris en premier ? Ni le roi, ni les chefs : de simples bergers, qui passaient la nuit dehors.",
+        "audio": "/audio/fr/noel-25/intro-2-ab673360.mp3"
+      }
+    ],
+    "chant": [
+      {
+        "who": "gardien",
+        "text": "Les anges ont chanté. À ton tour ! Voici les cloches de Zion : écoute, puis rejoue leur chant.",
+        "audio": "/audio/fr/noel-25/chant-0-59565e10.mp3"
+      }
+    ],
+    "accourent": [
+      {
+        "who": "creche_berger_a",
+        "text": "Où est-il ? Où est le bébé ? L'ange nous a tout dit !",
+        "audio": "/audio/fr/noel-25/accourent-0-8efd4129.mp3"
+      },
+      {
+        "who": "creche_berger_b",
+        "text": "On a couru si vite que nos moutons se sont dispersés dans la ville… Tu nous aides ?",
+        "audio": "/audio/fr/noel-25/accourent-1-e8a8c7a3.mp3"
+      },
+      {
+        "who": "creche_berger_a",
+        "text": "Il y en a quatre. Tends l'oreille : ils bêlent. Plus tu t'approches, plus tu les entends !",
+        "audio": "/audio/fr/noel-25/accourent-2-ba751863.mp3"
+      }
+    ],
+    "moutons": [
+      {
+        "who": "creche_berger_b",
+        "text": "Ils sont tous là ! Merci !",
+        "audio": "/audio/fr/noel-25/moutons-0-aa71d930.mp3"
+      },
+      {
+        "who": "creche_berger_a",
+        "text": "Viens, approche. C'est bien lui : un bébé, couché dans une mangeoire, comme l'ange l'avait dit.",
+        "audio": "/audio/fr/noel-25/moutons-1-5bfb5f24.mp3"
+      }
+    ],
+    "gloire": [
+      {
+        "who": "narrator",
+        "text": "Au-dessus de l'étable, un ange apparaît. « Gloire à Dieu ! Et paix sur la terre ! »",
+        "fx": "celebrate",
+        "audio": "/audio/fr/noel-25/gloire-0-bd92832b.mp3"
+      }
+    ],
+    "annoncer": [
+      {
+        "who": "gardien",
+        "text": "Trois personnes ne savent pas encore que Jésus est né : Rebecca, la marchande, Tabitha, la soigneuse, et Yohan, qui aime se promener.",
+        "audio": "/audio/fr/noel-25/annoncer-0-0219dfdf.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Fais comme les bergers : va leur annoncer la bonne nouvelle !",
+        "audio": "/audio/fr/noel-25/annoncer-1-9e436dc0.mp3"
+      }
+    ],
+    "rebecca": [
+      {
+        "who": "player",
+        "text": "Rebecca ! Un Sauveur est né ! Il s'appelle Jésus !",
+        "audio": "/audio/fr/noel-25/rebecca-0-60cfbfdf.mp3"
+      },
+      {
+        "who": "marchande",
+        "text": "Un Sauveur, pour moi aussi ? Je ferme ma boutique, et je cours le voir !",
+        "audio": "/audio/fr/noel-25/rebecca-1-abc36252.mp3"
+      }
+    ],
+    "tabitha": [
+      {
+        "who": "player",
+        "text": "Tabitha, Dieu est venu tout près de nous ! Jésus est né !",
+        "audio": "/audio/fr/noel-25/tabitha-0-a97c40ab.mp3"
+      },
+      {
+        "who": "soigneuse",
+        "text": "Alors, les malades et les petits ne sont plus jamais seuls. Quelle joie !",
+        "audio": "/audio/fr/noel-25/tabitha-1-5dc689fa.mp3"
+      }
+    ],
+    "yohan": [
+      {
+        "who": "player",
+        "text": "Yohan, as-tu entendu la bonne nouvelle ? Jésus est né !",
+        "audio": "/audio/fr/noel-25/yohan-0-59043074.mp3"
+      },
+      {
+        "who": "passant",
+        "text": "C'est vrai ? Moi qui étais triste ce soir… Merci d'être venu me le dire.",
+        "audio": "/audio/fr/noel-25/yohan-1-e2172378.mp3"
+      }
+    ],
+    "demain": [
+      {
+        "who": "gardien",
+        "text": "Ta voix a rempli la ville de joie !",
+        "audio": "/audio/fr/noel-25/demain-0-26ccdaa5.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Regarde bien le ciel cette nuit : une étoile nouvelle s'est levée. Reviens demain, nous la suivrons !",
+        "audio": "/audio/fr/noel-25/demain-1-c170d183.mp3"
+      }
+    ]
+  },
+  "scrolls": {
+    "bergers": {
+      "title": "La nuit où le ciel a chanté",
+      "reference": "Luc 2, versets 8 à 20",
+      "panels": [
+        {
+          "icon": "ill:berg-nuit",
+          "text": "Près de Bethléem, des bergers gardaient leurs moutons pendant la nuit. Tout était calme.",
+          "audio": "/audio/fr/noel-25/scroll-bergers-0-91f006ec.mp3"
+        },
+        {
+          "icon": "ill:berg-ange",
+          "text": "Soudain, une grande lumière les entoura, et un ange du Seigneur se tint devant eux. Ils eurent très peur.",
+          "audio": "/audio/fr/noel-25/scroll-bergers-1-a43e7c96.mp3"
+        },
+        {
+          "icon": "ill:berg-nouvelle",
+          "text": "« N'ayez pas peur ! dit l'ange. Je vous annonce une grande joie pour tout le peuple : aujourd'hui, un Sauveur est né pour vous. Vous le trouverez couché dans une mangeoire. »",
+          "audio": "/audio/fr/noel-25/scroll-bergers-2-9ec518d0.mp3"
+        },
+        {
+          "icon": "ill:berg-choeur",
+          "text": "Alors une foule d'anges se mit à chanter : « Gloire à Dieu au plus haut des cieux, et paix sur la terre ! »",
+          "audio": "/audio/fr/noel-25/scroll-bergers-3-8f82396a.mp3"
+        },
+        {
+          "icon": "ill:berg-creche",
+          "text": "Les bergers coururent à Bethléem et trouvèrent Jésus. Puis ils racontèrent à tout le monde ce qu'ils avaient vu et entendu.",
+          "audio": "/audio/fr/noel-25/scroll-bergers-4-4931b676.mp3"
+        }
+      ]
+    }
+  },
+  "riddles": {
+    "moutons": {
+      "clue": "Écoute les bêlements.",
+      "hint": "Avance, puis écoute : le mouton le plus proche bêle à gauche ou à droite."
+    },
+    "marchande": {
+      "clue": "Rebecca vend du pain et des fruits.",
+      "hint": "Rebecca est au marché, à gauche de la fontaine.",
+      "icon": "pic:joie"
+    },
+    "soigneuse": {
+      "clue": "Tabitha soigne les malades.",
+      "hint": "Tabitha est devant la maison de soins, en haut à gauche de la ville.",
+      "icon": "pic:joie"
+    },
+    "passant": {
+      "clue": "Yohan aime se promener.",
+      "hint": "Yohan se promène sur le chemin, tout près de la fontaine.",
+      "icon": "pic:joie"
+    }
+  },
+  "quizzes": {
+    "bergers": [
+      {
+        "question": "Quelle est la première chose que l'ange dit aux bergers ?",
+        "choices": [
+          {
+            "icon": "pic:paix",
+            "text": "« N'ayez pas peur ! »"
+          },
+          {
+            "icon": "pic:silence",
+            "text": "« Taisez-vous ! »"
+          },
+          {
+            "icon": "pic:fuite",
+            "text": "« Partez vite ! »"
+          }
+        ],
+        "hint": "Les bergers tremblaient de peur. L'ange les a rassurés.",
+        "praise": "Oui ! Quand Dieu s'approche, on n'a pas besoin d'avoir peur."
+      },
+      {
+        "question": "Comment les bergers ont-ils reconnu Jésus ?",
+        "choices": [
+          {
+            "icon": "pic:creche",
+            "text": "Il était dans une mangeoire"
+          },
+          {
+            "icon": "pic:couronne",
+            "text": "Il portait une couronne"
+          },
+          {
+            "icon": "pic:palais",
+            "text": "Il vivait dans un palais"
+          }
+        ],
+        "hint": "C'était le signe donné par l'ange : un lit très surprenant pour un roi !",
+        "praise": "Exactement. Le Sauveur s'est fait tout petit, pour que tout le monde puisse s'approcher."
+      },
+      {
+        "question": "Qu'ont fait les bergers après avoir vu Jésus ?",
+        "choices": [
+          {
+            "icon": "pic:voix",
+            "text": "Ils l'ont raconté à tout le monde"
+          },
+          {
+            "icon": "pic:cacher",
+            "text": "Ils ont gardé le secret"
+          },
+          {
+            "icon": "pic:lit",
+            "text": "Ils sont allés dormir"
+          }
+        ],
+        "hint": "Une si bonne nouvelle, on ne peut pas la garder pour soi !",
+        "praise": "Oui ! Et maintenant, c'est ton tour."
+      }
+    ]
+  },
+  "melodies": {
+    "anges": {
+      "question": "Joue le chant des anges",
+      "song": "Les anges dans nos campagnes",
+      "notes": [
+        65,
+        67,
+        69,
+        70,
+        72
+      ],
+      "rounds": [
+        [
+          2,
+          2,
+          2,
+          4
+        ],
+        [
+          2,
+          2,
+          2,
+          4,
+          4,
+          3,
+          2
+        ],
+        [
+          2,
+          1,
+          2,
+          4,
+          2,
+          1,
+          0
+        ]
+      ],
+      "finale": [
+        2,
+        2,
+        2,
+        4,
+        4,
+        3,
+        2,
+        2,
+        1,
+        2,
+        4,
+        2,
+        1,
+        0
+      ]
+    }
+  },
+  "prayers": {
+    "joie": {
+      "intro": "C'est Noël. Allume la bougie, et dis merci à Jésus.",
+      "lines": [
+        "Jésus, merci d'être né pour moi.",
+        "Tu es venu pour que je puisse naître de nouveau.",
+        "Merci d'être venu pour les petits et pour les grands.",
+        "Mets ta joie dans mon cœur, même les jours où j'ai envie de pleurer.",
+        "Donne-moi du courage pour parler de toi.",
+        "Je te donne ma voix : qu'elle dise du bien, et qu'elle chante pour toi."
+      ],
+      "ask": "À qui veux-tu parler de Jésus ?",
+      "gifts": [
+        {
+          "icon": "pic:amis",
+          "text": "À un ami"
+        },
+        {
+          "icon": "pic:famille",
+          "text": "À ma famille"
+        },
+        {
+          "icon": "pic:maison",
+          "text": "À mes voisins"
+        },
+        {
+          "icon": "pic:triste",
+          "text": "À quelqu'un qui est triste"
+        }
+      ]
+    }
+  },
+  "idle": {
+    "passant": [
+      {
+        "who": "passant",
+        "text": "Joyeux Noël ! As-tu entendu les bergers chanter ?",
+        "audio": "/audio/fr/idle/99c06f4b.mp3"
+      }
+    ]
+  },
+  "ending": {
+    "message": "La bonne nouvelle de Noël n'est pas un secret : un Sauveur est né pour tous. Comme les bergers, je peux la raconter.",
+    "reflection": "Qui, autour de moi, a besoin d'entendre une bonne nouvelle ? Qu'est-ce que je pourrais lui dire ?"
+  },
+  "life": {
+    "bibleRef": "Luc 2, versets 8 à 20",
+    "bibleQuery": "Luc 2:8-20",
+    "bibleWhere": "Luc est le troisième livre du Nouveau Testament. L'histoire des bergers est au chapitre 2, juste après la naissance de Jésus.",
+    "bibleQuestion": "Que chantaient les anges ? Et que faisait Marie de tout ce qu'elle entendait ?",
+    "challenge": "Aujourd'hui, je souhaite un joyeux Noël à trois personnes, et je leur dis pourquoi : Jésus est né pour nous !",
+    "followup": "Alors, à qui as-tu annoncé la bonne nouvelle ?",
+    "verse": "C'est qu'aujourd'hui, dans la ville de David, il vous est né un Sauveur, qui est le Christ, le Seigneur.",
+    "verseRef": "Luc 2.11",
+    "family": [
+      "Pour les petits : qui a chanté dans le ciel ?",
+      "Pour les grands : pourquoi Dieu a-t-il choisi des bergers pour entendre la nouvelle en premier ?",
+      "Pour tous : quelle bonne nouvelle avons-nous envie de partager aujourd'hui ?"
+    ],
+    "activity": "Chantez ensemble votre chant de Noël préféré. Puis appelez ou visitez une personne seule, pour lui souhaiter un joyeux Noël.",
+    "prayer": "Jésus, merci d'être né pour moi. Merci d'être venu pour les petits et pour les grands. Mets ta joie dans mon cœur, même les jours où j'ai envie de pleurer. Donne-moi du courage pour parler de toi. Je te donne ma voix : qu'elle dise du bien, et qu'elle chante pour toi. Amen."
+  }
+}

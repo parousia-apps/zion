@@ -1,0 +1,280 @@
+{
+  "title": "Room for Jesus",
+  "summary": "Mary and Joseph knock on the doors of Bethlehem. Who will make room for them? And you, do you have room for Jesus?",
+  "reference": "Luke 2, verses 1 to 7",
+  "daily": {
+    "learn": "Today, I learn to make room for Jesus.",
+    "gift": "room in my heart",
+    "tease": "Mary and Joseph are looking for a place to sleep in Bethlehem. Who will open the door to them?",
+    "card": "There was no room for Jesus in Bethlehem. Today, he is knocking at the door of your heart. When you open it to him, a new life begins."
+  },
+  "trait": {
+    "name": "Humility",
+    "description": "Being humble means not thinking we are more important than others, and becoming small out of love.",
+    "jesus": "Jesus is the Son of God. Yet he did not choose a palace: he came very small, in a manger, to be very close to us.",
+    "jesusRef": "Philippians 2:6-7"
+  },
+  "names": {
+    "aubergiste_a": "A villager",
+    "aubergiste_b": "A village woman",
+    "aubergiste_c": "The innkeeper",
+    "porte_bleue": "the blue door",
+    "porte_orange": "the orange door",
+    "porte_violette": "the purple door",
+    "porte_rouge": "the red door",
+    "porte_rose": "the pink door",
+    "porte_verte": "the green door"
+  },
+  "objectives": {
+    "bonjour": "Go and see Ezra, the Keeper, near the stable.",
+    "accueil": "Go and welcome Mary and Joseph, at the great city gate.",
+    "conduire": "Lead Mary and Joseph to the stable.",
+    "approche": "Come close to the stable to pray."
+  },
+  "dialogs": {
+    "intro": [
+      {
+        "who": "gardien",
+        "text": "It is Christmas Eve, little watcher. Two very tired travelers are arriving at the city gate.",
+        "audio": "/audio/en/noel-24/intro-0-882c6782.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "First, listen to where they come from.",
+        "audio": "/audio/en/noel-24/intro-1-3da70fed.mp3"
+      }
+    ],
+    "accueil": [
+      {
+        "who": "creche_joseph",
+        "text": "Good evening! We come from Nazareth. We have been walking for days, and Mary is very tired.",
+        "audio": "/audio/en/noel-24/accueil-0-1b415be8.mp3"
+      },
+      {
+        "who": "creche_marie",
+        "text": "The baby will be born soon. Do you know a house where we could sleep?",
+        "audio": "/audio/en/noel-24/accueil-1-22609dfa.mp3"
+      },
+      {
+        "who": "narrator",
+        "text": "Mary and Joseph follow you. Listen to the riddles, and knock on the right doors.",
+        "audio": "/audio/en/noel-24/accueil-2-a9ef93c8.mp3"
+      }
+    ],
+    "porte_bleue": [
+      {
+        "who": "aubergiste_a",
+        "text": "Sorry, my house is full! Travelers are even sleeping in the kitchen.",
+        "audio": "/audio/en/noel-24/porte_bleue-0-788b12fa.mp3"
+      },
+      {
+        "who": "creche_joseph",
+        "text": "Thank you anyway. Let's try another door.",
+        "audio": "/audio/en/noel-24/porte_bleue-1-036f671c.mp3"
+      }
+    ],
+    "porte_orange": [
+      {
+        "who": "aubergiste_b",
+        "text": "More people? It is late, and all my rooms are taken. There is no room left.",
+        "audio": "/audio/en/noel-24/porte_orange-0-afb32476.mp3"
+      },
+      {
+        "who": "creche_marie",
+        "text": "Let's not lose heart. God has not forgotten us.",
+        "audio": "/audio/en/noel-24/porte_orange-1-c00c12e7.mp3"
+      }
+    ],
+    "porte_violette": [
+      {
+        "who": "aubergiste_c",
+        "text": "My house is full too… But wait! I cannot leave you outside all night.",
+        "audio": "/audio/en/noel-24/porte_violette-0-730e2135.mp3"
+      },
+      {
+        "who": "aubergiste_c",
+        "text": "There is a stable, to the right of the fountain. It isn't big, but it is warm, and the straw is clean.",
+        "audio": "/audio/en/noel-24/porte_violette-1-51949aea.mp3"
+      }
+    ],
+    "arrivee": [
+      {
+        "who": "creche_joseph",
+        "text": "Clean straw, a roof, a lantern. Thank you, my friend. It is all we needed.",
+        "audio": "/audio/en/noel-24/arrivee-0-2732f67c.mp3"
+      }
+    ],
+    "naissance": [
+      {
+        "who": "narrator",
+        "text": "That night, in the little stable, Jesus was born.",
+        "fx": "glow",
+        "audio": "/audio/en/noel-24/naissance-0-fe9d282c.mp3"
+      },
+      {
+        "who": "narrator",
+        "text": "Mary wrapped him up warmly and laid him in a manger, the place where the animals eat.",
+        "audio": "/audio/en/noel-24/naissance-1-5e51c0c6.mp3"
+      },
+      {
+        "who": "creche_marie",
+        "text": "Look how small he is. He is the Savior of the world.",
+        "audio": "/audio/en/noel-24/naissance-2-758abf14.mp3"
+      }
+    ],
+    "raconte": [
+      {
+        "who": "gardien",
+        "text": "What a night! Can you tell me the whole story, in the right order?",
+        "audio": "/audio/en/noel-24/raconte-0-3c36e542.mp3"
+      }
+    ],
+    "demain": [
+      {
+        "who": "gardien",
+        "text": "Tonight, there is room for Jesus in Zion: it is your heart.",
+        "audio": "/audio/en/noel-24/demain-0-788f1945.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "And when Jesus comes into a heart, he makes everything new!",
+        "audio": "/audio/en/noel-24/demain-1-318f5760.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Tomorrow, shepherds will hear the most beautiful news in the world. Come back tomorrow: you will tell it everywhere!",
+        "audio": "/audio/en/noel-24/demain-2-dead751b.mp3"
+      }
+    ]
+  },
+  "scrolls": {
+    "voyage": {
+      "title": "The journey to Bethlehem",
+      "reference": "Luke 2, verses 1 to 7",
+      "panels": [
+        {
+          "icon": "ill:beth-ordre",
+          "text": "The emperor of Rome wanted to count all the people in his empire. Everyone had to go and register in the town of their family.",
+          "audio": "/audio/en/noel-24/scroll-voyage-0-50d008c7.mp3"
+        },
+        {
+          "icon": "ill:beth-route",
+          "text": "So Joseph set out with Mary, from Nazareth to Bethlehem, the town of King David. The road was long, and Mary was expecting her baby.",
+          "audio": "/audio/en/noel-24/scroll-voyage-1-30b7ca40.mp3"
+        },
+        {
+          "icon": "ill:beth-porte",
+          "text": "When they arrived, the town was full of people. There was not a single place left to sleep.",
+          "audio": "/audio/en/noel-24/scroll-voyage-2-6153cdf5.mp3"
+        }
+      ]
+    }
+  },
+  "riddles": {
+    "porte_bleue": {
+      "clue": "My door is the color of the sky and the sea. I live very close to the great city gate.",
+      "hint": "Look for the blue door, to the left of the great gate.",
+      "icon": "pic:porte"
+    },
+    "porte_orange": {
+      "clue": "My door has the same name as a round fruit, full of juice.",
+      "hint": "Look for the orange door, to the right of the great gate.",
+      "icon": "pic:porte"
+    },
+    "porte_violette": {
+      "clue": "Mix red and blue: that is the color of my door!",
+      "hint": "Look for the purple door, at the top right of the city.",
+      "icon": "pic:lanterne"
+    }
+  },
+  "orders": {
+    "naissance": {
+      "question": "Tell the story of that night",
+      "hint": "At the beginning, the emperor wants to count everyone. At the end, the baby is in the manger.",
+      "items": [
+        {
+          "icon": "ill:beth-ordre",
+          "text": "The emperor counts the people"
+        },
+        {
+          "icon": "ill:beth-route",
+          "text": "Mary and Joseph travel"
+        },
+        {
+          "icon": "ill:beth-porte",
+          "text": "There is no room left"
+        },
+        {
+          "icon": "ill:beth-etable",
+          "text": "They find a stable"
+        },
+        {
+          "icon": "ill:beth-naissance",
+          "text": "Jesus is born"
+        }
+      ]
+    }
+  },
+  "prayers": {
+    "place": {
+      "intro": "The night is calm. Jesus is here. Light the candle for him.",
+      "lines": [
+        "Jesus, that night, there was no room for you.",
+        "I want to make room for you.",
+        "Come into my home. Come into my heart.",
+        "Make a brand new life in me.",
+        "Stay with me, day and night.",
+        "You are welcome in my life, Jesus."
+      ],
+      "ask": "Where do you want to make room for Jesus?",
+      "gifts": [
+        {
+          "icon": "pic:famille",
+          "text": "In my family"
+        },
+        {
+          "icon": "pic:ecole",
+          "text": "At school"
+        },
+        {
+          "icon": "pic:amis",
+          "text": "With my friends"
+        },
+        {
+          "icon": "pic:lit",
+          "text": "In my room, when it is quiet"
+        }
+      ]
+    }
+  },
+  "idle": {
+    "passant": [
+      {
+        "who": "passant",
+        "text": "Mary and Joseph have come a very long way. They must be so tired.",
+        "audio": "/audio/en/idle/31859382.mp3"
+      }
+    ]
+  },
+  "ending": {
+    "message": "Jesus doesn't need a palace. He looks for hearts that open the door to him.",
+    "reflection": "What takes up all the room in my days? When could I make room for Jesus?"
+  },
+  "life": {
+    "bibleRef": "Luke 2, verses 1 to 7",
+    "bibleQuery": "Luke 2:1-7",
+    "bibleWhere": "Luke is the third book of the New Testament. Find chapter 2: it is the story of Christmas! The Bible doesn't say who lent the stable: here, we imagined it.",
+    "bibleQuestion": "Where did Mary lay Jesus? And why?",
+    "challenge": "Tonight, at dinner, I put an extra chair at the table, to remember that Jesus is with us. And I tell my family why.",
+    "followup": "So, did you put out a chair for Jesus? What did your family say?",
+    "verse": "Behold, I stand at the door and knock. If anyone hears my voice and opens the door, then I will come in to him, and will dine with him, and he with me.",
+    "verseRef": "Revelation 3:20",
+    "family": [
+      "For little ones: where did baby Jesus sleep?",
+      "For older ones: why did God choose a manger rather than a palace?",
+      "For everyone: who could we welcome at our table during these Christmas days?"
+    ],
+    "activity": "Turn off the lights and light a single candle. Read Luke 2, verses 1 to 7 together. Then everyone says: \"Jesus, you are welcome in our home.\"",
+    "prayer": "Jesus, that night, there was no room for you. I want to make room for you. Come into my home. Come into my heart. Stay with me, day and night. You are welcome in my life, Jesus. Amen."
+  }
+}

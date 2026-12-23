@@ -579,6 +579,123 @@
         "symbol": "seed",
         "label": "Matthieu 13.31"
       }
+    },
+    {
+      "id": "lieu_puits",
+      "model": "spot",
+      "pos": [
+        7,
+        -4
+      ],
+      "reach": 2.9
+    },
+    {
+      "id": "lieu_fontaine",
+      "model": "spot",
+      "pos": [
+        0,
+        4
+      ],
+      "reach": 3.3
+    },
+    {
+      "id": "lieu_charrette",
+      "model": "spot",
+      "pos": [
+        5,
+        21
+      ],
+      "reach": 2.6
+    },
+    {
+      "id": "lieu_tonneaux",
+      "model": "spot",
+      "pos": [
+        -10.4,
+        -3
+      ],
+      "reach": 2.2
+    },
+    {
+      "id": "lieu_scene",
+      "model": "spot",
+      "pos": [
+        11,
+        -15
+      ],
+      "reach": 2.4
+    },
+    {
+      "id": "lieu_enclos",
+      "model": "spot",
+      "pos": [
+        18,
+        4
+      ],
+      "reach": 4
+    },
+    {
+      "id": "lieu_arbre",
+      "model": "spot",
+      "pos": [
+        4.2,
+        7.6
+      ],
+      "reach": 2.3
+    },
+    {
+      "id": "lieu_vigne",
+      "model": "spot",
+      "pos": [
+        -12.5,
+        12
+      ],
+      "reach": 2.6
+    },
+    {
+      "id": "lieu_ble",
+      "model": "spot",
+      "pos": [
+        10.5,
+        14
+      ],
+      "reach": 2
+    },
+    {
+      "id": "lieu_tour",
+      "model": "spot",
+      "pos": [
+        0,
+        -4.6
+      ],
+      "reach": 2
+    },
+    {
+      "id": "lieu_soins",
+      "model": "spot",
+      "pos": [
+        -15.4,
+        -11
+      ],
+      "reach": 2
+    },
+    {
+      "id": "lieu_porte",
+      "model": "spot",
+      "pos": [
+        0,
+        23.6
+      ],
+      "reach": 2.4
+    },
+    {
+      "id": "lieu_palmier",
+      "model": "spot",
+      "pos": [
+        18.6,
+        -13.2
+      ],
+      "reach": 2.2
     }
   ],
   "zones": [

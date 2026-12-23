@@ -1,0 +1,96 @@
+{
+  "id": "noel-01",
+  "day": "01-01",
+  "order": 19,
+  "icon": "ill:jos-jourdain",
+  "traitIcon": "ill:trait-emmanuel",
+  "color": "#d9480f",
+  "chapters": [
+    {
+      "world": "zion",
+      "creche": 10,
+      "env": {
+        "sky": [
+          "#5aa9ff",
+          "#ffc27a"
+        ],
+        "ground": "#5f9e45",
+        "night": false
+      },
+      "steps": [
+        {
+          "id": "bonjour",
+          "type": "talk",
+          "target": "gardien",
+          "dialog": "intro"
+        },
+        {
+          "id": "histoire",
+          "type": "scroll",
+          "scroll": "histoire"
+        },
+        {
+          "id": "raconte",
+          "type": "order",
+          "game": "josue",
+          "startDialog": "raconte"
+        },
+        {
+          "id": "pierres",
+          "type": "search",
+          "finds": [
+            "lieu_tonneaux",
+            "lieu_ble",
+            "lieu_palmier",
+            "lieu_scene"
+          ],
+          "startDialog": "pierres",
+          "foundDialogs": {
+            "lieu_tonneaux": "pierre_oui",
+            "lieu_ble": "pierre_joie",
+            "lieu_palmier": "pierre_vie",
+            "lieu_scene": "pierre_merci"
+          }
+        },
+        {
+          "id": "retour",
+          "type": "talk",
+          "target": "gardien",
+          "show": [
+            "creche_pierres"
+          ],
+          "dialog": "retour"
+        },
+        {
+          "id": "parole",
+          "type": "order",
+          "game": "parole"
+        },
+        {
+          "id": "trait",
+          "type": "trait"
+        },
+        {
+          "id": "approche",
+          "type": "reach",
+          "zone": "creche"
+        },
+        {
+          "id": "priere",
+          "type": "pray",
+          "game": "nouvelle"
+        },
+        {
+          "id": "fete",
+          "type": "scene",
+          "dialog": "fete"
+        },
+        {
+          "id": "demain",
+          "type": "scene",
+          "dialog": "demain"
+        }
+      ]
+    }
+  ]
+}

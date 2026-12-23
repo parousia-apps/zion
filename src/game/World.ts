@@ -15,7 +15,7 @@ import { Atmosphere } from './atmosphere';
  * chapitre, on détruit le monde et on en construit un nouveau.
  */
 
-export type EntityMode = 'idle' | 'follow' | 'move' | 'gone';
+export type EntityMode = 'idle' | 'follow' | 'move' | 'gone' | 'carry';
 
 export interface EntityState {
   def: EntityDef;
@@ -37,6 +37,8 @@ interface Solid {
   x: number;
   z: number;
   r: number;
+  /** Entité à qui appartient l'obstacle : cachée, elle ne bloque pas le passage. */
+  owner?: string;
 }
 
 export interface WorldOptions {
@@ -54,6 +56,10 @@ const ANIMATION_RANGE = 32;
 const deg = (d = 0) => (d * Math.PI) / 180;
 /** Graine stable à partir d'une position : le même palmier au même endroit à chaque partie. */
 const seedOf = (p: Vec2) => Math.abs(Math.round(p[0] * 13.7 + p[1] * 7.3));
+/** Entités du lieu et du chapitre. Le chapitre peut déplacer quelqu'un du lieu (même id, autre position). */
+const entitiesOf = (def: WorldDef, chapter: ChapterDef): EntityDef[] => [
+  ...new Map([...def.entities, ...(chapter.entities ?? [])].map((e) => [e.id, e])).values(),
+];
 
 export class World {
   readonly root = new THREE.Group();
@@ -66,6 +72,8 @@ export class World {
   /** Brouillard léger couleur d'horizon : adoucit le bord du monde. */
   readonly fog: THREE.Fog;
   private readonly solids: Solid[] = [];
+  private present: Solid[] = [];
+  private readonly arrow = new THREE.Group();
   private readonly followers: EntityState[] = [];
   private readonly marker: THREE.Mesh;
   private readonly owned: THREE.BufferGeometry[] = [];
@@ -76,12 +84,13 @@ export class World {
   private readonly sunOffset = new THREE.Vector3(11, 10, 5);
   private readonly villagers: EntityState[] = [];
   private night = false;
+  private crecheLight: THREE.PointLight | null = null;
 
   /** Liste des modèles .glb à précharger avant de construire ce monde. */
   static assetsNeeded(def: WorldDef, chapter: ChapterDef): string[] {
     const names = new Set<string>(['grass', 'tallgrass', 'flowers', 'torch']);
     for (const p of def.props) assetsFor(p.model, { color: p.color }).forEach((n) => names.add(n));
-    for (const e of [...def.entities, ...(chapter.entities ?? [])]) assetsFor(e.model, { look: e.look }).forEach((n) => names.add(n));
+    for (const e of entitiesOf(def, chapter)) assetsFor(e.model, { look: e.look }).forEach((n) => names.add(n));
     assetsFor('person', { look: def.player.look }).forEach((n) => names.add(n));
     return [...names];
   }
@@ -126,9 +135,9 @@ export class World {
     if (env.night) {
       // Clair de lune : ciel bleu nuit, lumière froide, mais assez claire pour bien voir les personnages.
       this.hemi.color.set('#7f93e0');
-      this.hemi.intensity = 1.05;
-      this.sun.color.set('#b7c6ff');
-      this.sun.intensity = 1.1;
+      this.hemi.intensity = 2.5;
+      this.sun.color.set('#c3cfff');
+      this.sun.intensity = 2;
     }
     this.sun.position.copy(this.sunOffset);
     if (opts.shadows) {
@@ -150,6 +159,7 @@ export class World {
     else this.buildHills(env.radius + 10);
 
     for (const p of def.props) {
+      if (chapter.clear?.some(([x, z]) => x === p.pos[0] && z === p.pos[1])) continue;
       const built = buildModel(p.model, { color: p.color, size: p.size, scale: p.scale, seed: seedOf(p.pos), growth: opts.growth });
       this.place(built.obj, p.pos, p.rot, p.model === 'pen' ? 1 : p.scale);
       this.root.add(built.obj);
@@ -160,7 +170,7 @@ export class World {
       }
     }
 
-    for (const e of [...def.entities, ...(chapter.entities ?? [])]) this.addEntity(e);
+    for (const e of entitiesOf(def, chapter)) this.addEntity(e);
 
     for (const z of [...def.zones, ...(chapter.zones ?? [])]) {
       const ringGeo = new THREE.RingGeometry(z.radius - 0.25, z.radius, 40);
@@ -173,15 +183,23 @@ export class World {
       this.zones.set(z.id, { ...z, ring });
     }
 
+    if (chapter.creche && !opts.lowQuality) {
+      this.crecheLight = new THREE.PointLight('#ffb45a', 0, 13, 1.4);
+      this.crecheLight.position.set(10, 2.3, 7.6);
+      this.root.add(this.crecheLight);
+    }
+
+    this.refreshSolids();
     if (!env.dream) this.scatterVegetation();
     this.buildAtmosphere();
-    if (!def.souvenir && this.flats.length) this.spawnVillagers(opts.lowQuality ? 3 : 6);
+    if (!def.souvenir && this.flats.length) this.spawnVillagers(opts.lowQuality ? 3 : chapter.creche ? 4 : 6);
 
     // Marqueur d'objectif : un losange doré qui flotte au-dessus de la cible.
     this.marker = new THREE.Mesh(new THREE.OctahedronGeometry(0.32, 0), glow('#ffc21a'));
     this.owned.push(this.marker.geometry);
     this.marker.visible = false;
     this.root.add(this.marker);
+    this.buildArrow();
   }
 
   /* --------------------------- construction ---------------------- */
@@ -192,14 +210,14 @@ export class World {
     if (scale) obj.scale.multiplyScalar(scale);
   }
 
-  private addSolids(circles: Solids | undefined, p: Vec2, rot = 0, scale = 1) {
+  private addSolids(circles: Solids | undefined, p: Vec2, rot = 0, scale = 1, owner?: string) {
     if (!circles) return;
     const a = deg(rot);
     const cos = Math.cos(a);
     const sin = Math.sin(a);
     for (const [x, z, r] of circles) {
       // Rotation du cercle local dans le repère du monde.
-      this.solids.push({ x: p[0] + (x * cos + z * sin) * scale, z: p[1] + (-x * sin + z * cos) * scale, r: r * scale });
+      this.solids.push({ x: p[0] + (x * cos + z * sin) * scale, z: p[1] + (-x * sin + z * cos) * scale, r: r * scale, owner });
     }
   }
 
@@ -207,7 +225,7 @@ export class World {
     const built = buildModel(e.model, { look: e.look, color: e.color, seed: seedOf(e.pos), stele: e.stele });
     const obj = built.obj;
     this.place(obj, e.pos, e.rot, e.scale);
-    if (!this.opts.shadows) {
+    if (!this.opts.shadows && !['spot', 'garlands', 'angel', 'noelstar', 'doves'].includes(e.model)) {
       // Sans ombres réelles : une ombre « tampon » (disque sombre), presque gratuite.
       const shadow = new THREE.Mesh(blobGeometry(), blobMaterial());
       shadow.rotation.x = -Math.PI / 2;
@@ -215,10 +233,10 @@ export class World {
       shadow.scale.setScalar(['horse', 'zebra', 'stag', 'deer', 'donkey', 'elephant', 'giraffe'].includes(e.model) ? 1.4 : e.look?.lying ? 1.2 : 0.7);
       obj.add(shadow);
     }
-    obj.visible = !e.hidden;
+    obj.visible = !e.hidden && e.model !== 'spot';
     this.root.add(obj);
     if (!['person', 'sheep', 'goat', 'rabbit', 'dove', 'donkey', 'elephant', 'giraffe', 'horse', 'deer', 'stag', 'zebra'].includes(e.model)) {
-      this.addSolids(built.solids, e.pos, e.rot, e.scale);
+      this.addSolids(built.solids, e.pos, e.rot, e.scale, e.id);
     }
     this.entities.set(e.id, {
       def: e,
@@ -378,21 +396,61 @@ export class World {
       e.obj.visible = true;
       if (e.mode === 'gone') e.mode = 'idle';
     }
+    this.refreshSolids();
   }
 
   hide(ids: string[]) {
     for (const id of ids) {
       const e = this.entities.get(id);
       if (!e) continue;
+      this.release(e);
       e.obj.visible = false;
       e.mode = 'gone';
     }
+    this.refreshSolids();
+  }
+
+  private release(e: EntityState) {
+    const i = this.followers.indexOf(e);
+    if (i >= 0) this.followers.splice(i, 1);
+  }
+
+  showSpots(ids: string[]) {
+    for (const [id, e] of this.entities) if (e.def.model === 'spot') e.obj.visible = ids.includes(id);
+  }
+
+  get spots(): string[] {
+    return [...this.entities.values()].filter((e) => e.def.model === 'spot').map((e) => e.def.id);
+  }
+
+  carry(id: string) {
+    const e = this.entities.get(id);
+    if (e) e.mode = 'carry';
+  }
+
+  putBack(id: string) {
+    const e = this.entities.get(id);
+    if (!e) return;
+    e.mode = 'idle';
+    e.obj.position.copy(e.home);
+  }
+
+  giveTo(id: string, personId: string, from: THREE.Vector3) {
+    const e = this.entities.get(id);
+    const person = this.entities.get(personId);
+    if (!e || !person) return;
+    const p = person.obj.position;
+    const d = Math.hypot(from.x - p.x, from.z - p.z) || 1;
+    e.mode = 'idle';
+    e.obj.position.set(p.x + ((from.x - p.x) / d) * 0.75, 0, p.z + ((from.z - p.z) / d) * 0.75);
+    e.home.copy(e.obj.position);
   }
 
   move(moves: MoveDef[], instant = false) {
     for (const m of moves) {
       const e = this.entities.get(m.id);
       if (!e) continue;
+      this.release(e);
       const dest = new THREE.Vector3(m.to[0], 0, m.to[1]);
       if (instant || this.reduceMotion) {
         e.obj.position.copy(dest);
@@ -420,14 +478,18 @@ export class World {
     const e = this.entities.get(id);
     const z = this.zones.get(zoneId);
     if (!e || !z) return;
-    const i = this.followers.indexOf(e);
-    if (i >= 0) this.followers.splice(i, 1);
+    this.release(e);
     const a = Math.random() * Math.PI * 2;
     const d = z.absorb ? 0 : z.radius * 0.55 * Math.random();
     e.dest = new THREE.Vector3(z.pos[0] + Math.cos(a) * d, 0, z.pos[1] + Math.sin(a) * d);
     e.mode = 'move';
     e.speed = 2.6;
     e.hideOnArrive = !!z.absorb;
+  }
+
+  private refreshSolids() {
+    this.present = this.solids.filter((s) => !s.owner || this.entities.get(s.owner)?.mode !== 'gone');
+    if (this.crecheLight) this.crecheLight.intensity = this.entities.get('creche_etable')?.obj.visible ? 26 : 0;
   }
 
   /** Un personnage fait un petit geste (quand il commence à parler). */
@@ -444,6 +506,8 @@ export class World {
       if (s.show) this.show(s.show);
       if (s.hide) this.hide(s.hide);
       if (s.moves) this.move(s.moves, true);
+      s.follow?.forEach((id) => this.follow(id));
+      if (s.type === 'give') Object.entries(s.gifts).forEach(([item, person]) => this.giveTo(item, person, new THREE.Vector3()));
       if (s.type === 'gather') {
         const z = this.zones.get(s.zone);
         if (!z) continue;
@@ -461,6 +525,41 @@ export class World {
 
   highlightZone(id: string | null) {
     for (const [zid, z] of this.zones) z.ring.visible = zid === id;
+  }
+
+  private buildArrow() {
+    const shape = (g: number) => {
+      const s = new THREE.Shape();
+      s.moveTo(0, 1.15 + g * 1.6);
+      s.lineTo(0.85 + g * 1.7, 0.1 - g);
+      s.lineTo(0.34 + g, 0.1 - g);
+      s.lineTo(0.34 + g, -0.9 - g);
+      s.lineTo(-0.34 - g, -0.9 - g);
+      s.lineTo(-0.34 - g, 0.1 - g);
+      s.lineTo(-0.85 - g * 1.7, 0.1 - g);
+      s.closePath();
+      const geo = new THREE.ShapeGeometry(s);
+      geo.rotateX(-Math.PI / 2);
+      this.owned.push(geo);
+      return geo;
+    };
+    const edge = new THREE.Mesh(shape(0.12), glow('#14123a'));
+    const face = new THREE.Mesh(shape(0), glow('#ffc21a'));
+    face.position.y = 0.03;
+    this.arrow.add(edge, face);
+    this.arrow.visible = false;
+    this.root.add(this.arrow);
+  }
+
+  setArrow(from: THREE.Vector3, to: { x: number; z: number } | null, time: number) {
+    this.arrow.visible = !!to;
+    if (!to) return;
+    const dx = to.x - from.x;
+    const dz = to.z - from.z;
+    const d = Math.hypot(dx, dz) || 1;
+    const ahead = 2.1 + (this.reduceMotion ? 0 : Math.sin(time * 4) * 0.2);
+    this.arrow.position.set(from.x + (dx / d) * ahead, 0.14, from.z + (dz / d) * ahead);
+    this.arrow.rotation.y = Math.atan2(-dx, -dz);
   }
 
   setMarker(target: THREE.Vector3 | null, height = 2.4) {
@@ -485,7 +584,7 @@ export class World {
     if (len2 < 1e-6) return null;
     let best: Solid | null = null;
     let bestT = Infinity;
-    for (const s of this.solids) {
+    for (const s of this.present) {
       // Un obstacle posé sur la destination elle-même (la harpe sur son rocher) n'est pas à contourner.
       if (Math.hypot(s.x - to.x, s.z - to.z) < s.r + 0.5) continue;
       const r = s.r + PLAYER_RADIUS + 0.15;
@@ -502,9 +601,13 @@ export class World {
     return best;
   }
 
+  get obstacles(): readonly Solid[] {
+    return this.present;
+  }
+
   /** Repousse un cercle (le joueur) hors des obstacles et le garde dans la carte. */
   collide(p: THREE.Vector3) {
-    for (const s of this.solids) {
+    for (const s of this.present) {
       const dx = p.x - s.x;
       const dz = p.z - s.z;
       const min = s.r + PLAYER_RADIUS;
@@ -574,7 +677,10 @@ export class World {
         }
       } else if (e.mode === 'idle') {
         this.idle(e, dt, t, player.position);
+      } else if (e.mode === 'carry') {
+        e.obj.position.set(player.position.x, 1.75 + (calm ? 0 : Math.sin(t * 3) * 0.05), player.position.z);
       }
+      if (!calm && e.obj.visible) (e.obj.userData.tick as ((t: number) => void) | undefined)?.(t);
       // Les animations ne sont calculées que près du joueur (économie de batterie).
       if (e.anim && e.obj.visible && e.obj.position.distanceTo(player.position) < ANIMATION_RANGE) {
         e.anim.mixer.update(calm ? dt * 0.6 : dt);

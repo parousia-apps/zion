@@ -1,0 +1,328 @@
+{
+  "title": "L'étoile des mages",
+  "summary": "Des savants venus de très loin suivent une étoile. Suis-la avec eux, et découvre quels trésors ils offrent à Jésus.",
+  "reference": "Matthieu 2, versets 1 à 12",
+  "daily": {
+    "learn": "Aujourd'hui, j'apprends à offrir à Jésus ce que j'ai de meilleur.",
+    "gift": "mon trésor",
+    "tease": "Une étoile s'est levée dans le ciel. Où va-t-elle s'arrêter ?",
+    "card": "Les mages ont cherché Jésus, et ils sont repartis par un autre chemin. Toi aussi, avec lui, tu peux prendre un chemin nouveau."
+  },
+  "trait": {
+    "name": "Le Roi de tous",
+    "description": "Jésus n'est pas venu pour un seul pays. Il est le Roi de tous : de près et de loin, de toutes les langues et de toutes les couleurs.",
+    "jesus": "Jésus a envoyé ses amis vers toutes les nations, pour que chacun puisse le connaître et le suivre.",
+    "jesusRef": "Matthieu 28.19"
+  },
+  "names": {
+    "etoile_a": "l'étoile",
+    "etoile_b": "l'étoile",
+    "etoile_c": "l'étoile"
+  },
+  "objectives": {
+    "bonjour": "Va voir Ezra, le Gardien, près de la crèche.",
+    "arrivee": "Suis l'étoile jusqu'à la crèche.",
+    "approche": "Approche-toi de la crèche pour prier."
+  },
+  "dialogs": {
+    "intro": [
+      {
+        "who": "gardien",
+        "text": "Vite, petit veilleur ! Des voyageurs arrivent de très loin. On les appelle les mages : des savants qui regardent le ciel.",
+        "audio": "/audio/fr/noel-26/intro-0-acbd9aef.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Voici leur histoire.",
+        "audio": "/audio/fr/noel-26/intro-1-ab6b1c03.mp3"
+      }
+    ],
+    "etoile": [
+      {
+        "who": "gardien",
+        "text": "Ce soir, l'étoile se cache derrière les nuages. Tu ne la vois pas… mais tu peux la trouver !",
+        "audio": "/audio/fr/noel-26/etoile-0-86996b99.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Avance, et regarde les flammes en haut de l'écran. Si ça chauffe, tu t'approches. Si ça refroidit, change de direction.",
+        "audio": "/audio/fr/noel-26/etoile-1-f985f287.mp3"
+      }
+    ],
+    "etoile_a": [
+      {
+        "who": "narrator",
+        "text": "La voilà ! Mais elle repart déjà. Suis-la !",
+        "fx": "glow",
+        "audio": "/audio/fr/noel-26/etoile_a-0-7e2365e2.mp3"
+      }
+    ],
+    "etoile_b": [
+      {
+        "who": "creche_mage_or",
+        "text": "Nous aussi, nous l'avons perdue de vue. Continue, n'abandonne pas !",
+        "fx": "glow",
+        "audio": "/audio/fr/noel-26/etoile_b-0-73274b1a.mp3"
+      }
+    ],
+    "etoile_c": [
+      {
+        "who": "narrator",
+        "text": "L'étoile s'élève, et file tout droit vers la crèche !",
+        "fx": "glow",
+        "audio": "/audio/fr/noel-26/etoile_c-0-5c4cc858.mp3"
+      }
+    ],
+    "arrivee": [
+      {
+        "who": "creche_mage_or",
+        "text": "C'est ici ! Nous avons suivi cette étoile pendant des jours et des jours.",
+        "audio": "/audio/fr/noel-26/arrivee-0-35c092aa.mp3"
+      },
+      {
+        "who": "creche_mage_encens",
+        "text": "Nous venons d'un pays lointain, mais cet enfant est aussi notre Roi.",
+        "audio": "/audio/fr/noel-26/arrivee-1-fe174182.mp3"
+      },
+      {
+        "who": "creche_mage_myrrhe",
+        "text": "Regarde nos cadeaux. Chacun raconte un secret sur Jésus.",
+        "audio": "/audio/fr/noel-26/arrivee-2-3a02746a.mp3"
+      }
+    ],
+    "questions": [
+      {
+        "who": "gardien",
+        "text": "Tu connais maintenant le secret des trésors. Encore quelques questions !",
+        "audio": "/audio/fr/noel-26/questions-0-3a30d761.mp3"
+      }
+    ],
+    "demain": [
+      {
+        "who": "gardien",
+        "text": "Ton trésor est précieux pour Jésus, même s'il te paraît petit.",
+        "audio": "/audio/fr/noel-26/demain-0-0fc37835.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Tu sais, les mages sont rentrés chez eux par un autre chemin. Quand on rencontre Jésus, on prend un chemin nouveau.",
+        "audio": "/audio/fr/noel-26/demain-1-45014141.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Demain, Marie et Joseph vont présenter Jésus au temple. Siméon et Anne l'attendent depuis très longtemps. Reviens demain !",
+        "audio": "/audio/fr/noel-26/demain-2-0609c74a.mp3"
+      }
+    ]
+  },
+  "scrolls": {
+    "mages": {
+      "title": "Les mages et l'étoile",
+      "reference": "Matthieu 2, versets 1 à 12",
+      "panels": [
+        {
+          "icon": "ill:mage-etoile",
+          "text": "Loin, très loin, en Orient, des mages virent se lever une étoile nouvelle. « Un roi est né ! dirent-ils. Allons l'adorer. »",
+          "audio": "/audio/fr/noel-26/scroll-mages-0-be96fa40.mp3"
+        },
+        {
+          "icon": "ill:mage-herode",
+          "text": "À Jérusalem, ils demandèrent : « Où est le roi qui vient de naître ? » Le roi Hérode eut peur de perdre son trône.",
+          "audio": "/audio/fr/noel-26/scroll-mages-1-c25475d2.mp3"
+        },
+        {
+          "icon": "ill:mage-ruse",
+          "text": "Hérode fit semblant d'être gentil : « Quand vous l'aurez trouvé, dites-le-moi, pour que j'aille l'adorer aussi. » Mais c'était un mensonge.",
+          "audio": "/audio/fr/noel-26/scroll-mages-2-328674f6.mp3"
+        },
+        {
+          "icon": "ill:mage-route",
+          "text": "L'étoile avançait devant eux. Elle s'arrêta juste au-dessus de l'endroit où était l'enfant. Quelle joie !",
+          "audio": "/audio/fr/noel-26/scroll-mages-3-e72b8696.mp3"
+        },
+        {
+          "icon": "ill:mage-cadeaux",
+          "text": "Ils se mirent à genoux devant Jésus et lui offrirent leurs trésors : de l'or, de l'encens et de la myrrhe. Puis Dieu les avertit en rêve, et ils rentrèrent par un autre chemin.",
+          "audio": "/audio/fr/noel-26/scroll-mages-4-6b36766d.mp3"
+        }
+      ]
+    }
+  },
+  "riddles": {
+    "etoile_a": {
+      "clue": "Trouve l'étoile cachée : plus ça chauffe, plus elle est proche !",
+      "hint": "Monte vers le haut de la ville, puis va à droite, vers la scène.",
+      "icon": "pic:etoile"
+    },
+    "etoile_b": {
+      "clue": "L'étoile est repartie ! Suis encore la chaleur.",
+      "hint": "Elle est partie à gauche de la ville, plus bas que le marché.",
+      "icon": "pic:etoile"
+    },
+    "etoile_c": {
+      "clue": "Encore un effort ! L'étoile s'est cachée une dernière fois.",
+      "hint": "Descends vers la grande porte de la ville.",
+      "icon": "pic:etoile"
+    }
+  },
+  "quizzes": {
+    "mages": [
+      {
+        "question": "Pourquoi les mages ont-ils fait un si long voyage ?",
+        "choices": [
+          {
+            "icon": "pic:priere",
+            "text": "Pour adorer Jésus"
+          },
+          {
+            "icon": "pic:or",
+            "text": "Pour devenir riches"
+          },
+          {
+            "icon": "pic:chemin",
+            "text": "Pour se promener"
+          }
+        ],
+        "hint": "Ils l'ont dit dès qu'ils ont vu l'étoile.",
+        "praise": "Oui ! Ils ont marché des jours entiers, juste pour dire à Jésus : « Tu es notre Roi. »"
+      },
+      {
+        "question": "Hérode disait qu'il voulait adorer Jésus. Était-ce vrai ?",
+        "choices": [
+          {
+            "icon": "pic:masque",
+            "text": "Non, il mentait"
+          },
+          {
+            "icon": "pic:coeur",
+            "text": "Oui, de tout son cœur"
+          },
+          {
+            "icon": "pic:etoile",
+            "text": "Oui, il a suivi l'étoile"
+          }
+        ],
+        "hint": "Hérode avait peur de perdre son trône.",
+        "praise": "Oui, il mentait. On peut dire de belles paroles sans les penser. Dieu, lui, regarde le cœur."
+      },
+      {
+        "question": "Pour qui Jésus est-il venu ?",
+        "choices": [
+          {
+            "icon": "pic:monde",
+            "text": "Pour tous les peuples"
+          },
+          {
+            "icon": "pic:couronne",
+            "text": "Seulement pour les rois"
+          },
+          {
+            "icon": "pic:maison",
+            "text": "Seulement pour son village"
+          }
+        ],
+        "hint": "Les mages venaient d'un pays très lointain.",
+        "praise": "Oui, pour tous ! Pour toi, pour ta famille, et pour les gens de l'autre bout du monde."
+      }
+    ]
+  },
+  "pairs": {
+    "tresors": {
+      "question": "Découvre le secret de chaque trésor",
+      "items": [
+        {
+          "icon": "pic:or",
+          "name": "L'or",
+          "text": "L'or, c'est le cadeau des rois : Jésus est Roi."
+        },
+        {
+          "icon": "pic:encens",
+          "name": "L'encens",
+          "text": "L'encens monte vers le ciel comme une prière : Jésus est Dieu avec nous."
+        },
+        {
+          "icon": "pic:myrrhe",
+          "name": "La myrrhe",
+          "text": "La myrrhe est un parfum précieux. Elle fait penser que Jésus donnera sa vie pour nous."
+        },
+        {
+          "icon": "pic:etoile",
+          "name": "L'étoile",
+          "text": "L'étoile montre le chemin. Nous aussi, nous pouvons conduire les autres vers Jésus."
+        },
+        {
+          "icon": "pic:livre",
+          "name": "Le livre",
+          "text": "Longtemps avant, un prophète l'avait écrit : le Sauveur naîtrait à Bethléem."
+        },
+        {
+          "icon": "pic:joie",
+          "name": "La joie",
+          "text": "Quand ils ont revu l'étoile, les mages ont eu une très grande joie."
+        }
+      ]
+    }
+  },
+  "prayers": {
+    "tresor": {
+      "intro": "Les mages se sont mis à genoux. À toi, maintenant : allume la bougie.",
+      "lines": [
+        "Jésus, tu es mon Roi.",
+        "Les mages t'ont apporté leurs trésors.",
+        "Moi, je n'ai ni or ni encens.",
+        "Mais je t'apporte ce que j'ai de meilleur.",
+        "Prends-le, et fais-en quelque chose de beau.",
+        "Et conduis-moi, moi aussi, sur un chemin nouveau."
+      ],
+      "ask": "Quel trésor veux-tu offrir à Jésus ?",
+      "gifts": [
+        {
+          "icon": "pic:coeur",
+          "text": "Mon cœur"
+        },
+        {
+          "icon": "pic:temps",
+          "text": "Mon temps"
+        },
+        {
+          "icon": "pic:talent",
+          "text": "Mes talents"
+        },
+        {
+          "icon": "pic:jouet",
+          "text": "Mes jouets, pour les partager"
+        }
+      ]
+    }
+  },
+  "idle": {
+    "passant": [
+      {
+        "who": "passant",
+        "text": "As-tu vu cette grande étoile ? Je n'en ai jamais vu d'aussi brillante !",
+        "audio": "/audio/fr/idle/9ef9ad98.mp3"
+      }
+    ]
+  },
+  "ending": {
+    "message": "Les mages ont offert leurs trésors à Jésus. Le plus beau trésor que je peux lui offrir, c'est moi-même.",
+    "reflection": "Qu'est-ce que je sais bien faire ? Comment pourrais-je m'en servir pour Dieu et pour les autres ?"
+  },
+  "life": {
+    "bibleRef": "Matthieu 2, versets 1 à 12",
+    "bibleQuery": "Matthieu 2:1-12",
+    "bibleWhere": "Matthieu est le tout premier livre du Nouveau Testament. Cherche le chapitre 2. Regarde bien le verset 11 : les mages trouvent Jésus dans une maison ! Ils sont venus un peu plus tard que les bergers.",
+    "bibleQuestion": "Que ressentent les mages quand ils revoient l'étoile ? Et que font-ils devant l'enfant ?",
+    "challenge": "Aujourd'hui, je choisis un jouet, un livre ou un vêtement encore beau, et je l'offre à un enfant qui en a besoin.",
+    "followup": "Alors, qu'as-tu offert, et à qui ?",
+    "verse": "Quand ils aperçurent l'étoile, ils furent saisis d'une très grande joie.",
+    "verseRef": "Matthieu 2.10",
+    "family": [
+      "Pour les petits : quels cadeaux les mages ont-ils offerts ?",
+      "Pour les grands : pourquoi le roi Hérode avait-il peur d'un bébé ?",
+      "Pour tous : quel trésor notre famille pourrait-elle offrir à Jésus ?"
+    ],
+    "activity": "Fabriquez une étoile en papier. Sur chaque branche, écrivez le nom d'une personne que vous aimeriez conduire vers Jésus, et priez pour elle.",
+    "prayer": "Jésus, tu es mon Roi. Les mages t'ont apporté leurs trésors. Moi, je n'ai ni or ni encens. Mais je t'apporte ce que j'ai de meilleur. Prends-le, et fais-en quelque chose de beau. Amen."
+  }
+}

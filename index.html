@@ -148,7 +148,7 @@
         <p class="stories-intro" data-i18n="stories.intro"></p>
         <!-- Le Gardien demande des nouvelles du défi de la semaine -->
         <div id="followup" class="followup page" hidden role="region" aria-live="polite"></div>
-        <!-- Temps de Noël (du 21 décembre au 1er janvier) : la mission de saison et son défi -->
+        <!-- Temps de Noël : la mission du jour, du 23 décembre au 1er janvier (rempli par ui/Season.ts) -->
         <section id="season-card" class="season-card" hidden aria-labelledby="season-heading"></section>
         <p class="stories-progress" aria-live="polite"><span id="stories-count" class="counter">0</span> <span id="stories-progress-text"></span></p>
         <ul id="story-list" class="story-list"></ul>
@@ -160,7 +160,7 @@
       <section id="screen-game" class="screen screen-game" hidden aria-label="Zion">
         <div class="hud-top">
           <div class="objective page" id="objective" hidden>
-            <span class="objective-label" data-i18n="hud.objective"></span>
+            <span id="objective-label" class="objective-label" data-i18n="hud.objective"></span>
             <span id="souvenir-label" class="souvenir-label" hidden></span>
             <span id="objective-text"></span>
             <span id="counter" class="counter-pill" hidden></span>
@@ -171,10 +171,12 @@
             <button id="btn-songs-hud" class="btn btn-hud btn-icon" data-i18n-aria="songs.open"><span aria-hidden="true">♪</span></button>
             <button id="btn-pause" class="btn btn-hud btn-icon" data-i18n-aria="hud.menu"><span aria-hidden="true">☰</span></button>
           </div>
+          <div class="heat-row"><div id="heat" class="heat" hidden><span id="heat-label"></span><i></i><i></i><i></i><i></i></div></div>
           <!-- Sous-titres des sons : dans le flux du HUD, ils se placent toujours juste en dessous. -->
           <div id="captions" class="captions" aria-hidden="true"></div>
         </div>
         <div id="toast" class="toast" aria-hidden="true"></div>
+        <div id="reward" class="reward" aria-hidden="true"></div>
 
         <button id="btn-action" class="action-btn" hidden></button>
         <div id="joystick" class="joystick" aria-hidden="true"><div class="knob"></div></div>
@@ -197,6 +199,7 @@
         <h2 id="journal-heading" tabindex="-1" data-i18n="journal.heading"></h2>
         <p class="stories-intro" data-i18n="journal.intro"></p>
         <ul id="journal-list" class="journal-list"></ul>
+        <section id="journal-gifts" class="journal-gifts" hidden></section>
         <h3 class="traits-heading" data-i18n="journal.verses"></h3>
         <ul id="journal-verses" class="journal-verses"></ul>
       </section>
@@ -212,6 +215,7 @@
           <div class="end-trait" id="end-trait"></div>
           <h3 data-i18n="end.message"></h3>
           <p id="end-message"></p>
+          <div id="end-daily" class="end-daily" hidden></div>
           <h3 data-i18n="end.reference"></h3>
           <p id="end-reference" class="end-reference"></p>
           <div class="reflection">
@@ -242,6 +246,21 @@
           <button id="scroll-prev" class="btn btn-light"><span aria-hidden="true">◀</span> <span data-i18n="scroll.prev"></span></button>
           <button id="scroll-replay" class="btn btn-light btn-small"><span aria-hidden="true">🔊</span> <span data-i18n="dialog.replay"></span></button>
           <button id="scroll-next" class="btn btn-primary"><span id="scroll-next-label" data-i18n="scroll.next"></span> <span aria-hidden="true">▶</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ Épreuves des missions du jour (remplies par ui/Games.ts) ============ -->
+    <div id="game" class="overlay game-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="game-title">
+      <div id="game-paper" class="game-paper page">
+        <h2 id="game-title" tabindex="-1"></h2>
+        <p id="game-note" class="game-note"></p>
+        <div id="game-board" class="game-board"></div>
+        <p id="game-status" class="game-status" aria-live="polite"></p>
+        <div class="game-actions">
+          <button id="game-menu" class="btn btn-light btn-icon" data-i18n-aria="hud.menu"><span aria-hidden="true">☰</span></button>
+          <button id="game-listen" class="btn btn-light"><span aria-hidden="true">🔊</span> <span data-i18n="dialog.replay"></span></button>
+          <button id="game-next" class="btn btn-primary" hidden><span id="game-next-label"></span> <span aria-hidden="true">▶</span></button>
         </div>
       </div>
     </div>

@@ -26,8 +26,9 @@ export type ModelKind =
   | 'mustard' | 'vine' | 'wheat' | 'stele'
   // conte d'Amani : cases rondes, statue de Môté, étoile, voix du ciel, nuages du rêve
   | 'hut' | 'statue' | 'star' | 'orb' | 'cloudpuff'
-  // temps de Noël : l'étoile de Bethléem
-  | 'noelstar';
+  // temps de Noël : l'étoile de Bethléem, la crèche, les guirlandes, les objets des missions
+  | 'noelstar' | 'stable' | 'manger' | 'garlands' | 'angel' | 'doves' | 'candles' | 'basket' | 'jug' | 'lantern' | 'blanket' | 'memorial'
+  | 'spot';
 
 /** Effets visuels + sonores déclenchés par une réplique de dialogue (champ "fx"). */
 export type EffectName = 'rain' | 'rainbow' | 'dove' | 'harp' | 'celebrate' | 'glow' | 'heal' | 'sunset' | 'storm' | 'calm';
@@ -115,10 +116,13 @@ interface StepCommon {
   show?: string[];
   hide?: string[];
   moves?: MoveDef[];
+  follow?: string[];
+  /** L'objectif n'est pas montré : l'enfant cherche, et le guide ne l'emmène qu'à la deuxième demande. */
+  quiet?: boolean;
 }
 
 /**
- * Les 7 types d'étape. Pour en ajouter un, voir quest/QuestRunner.ts.
+ * Les types d'étape. Pour en ajouter un, voir quest/QuestRunner.ts.
  * - scene    : un dialogue se joue, puis on passe à la suite
  * - scroll   : le parchemin animé raconte une histoire biblique
  * - trait    : la carte du trait du Christ est révélée
@@ -126,6 +130,9 @@ interface StepCommon {
  * - interact : utiliser un objet (même logique que talk, verbe différent)
  * - gather   : amener une ou plusieurs entités dans une zone (elles suivent le joueur)
  * - reach    : se rendre dans une zone
+ * - search   : résoudre des énigmes en trouvant le bon endroit (ou la bonne personne)
+ * - give     : porter le bon objet à la bonne personne
+ * - quiz, order, pairs, melody, pray : épreuves en plein écran (voir ui/Games.ts)
  */
 export type StepDef =
   | (StepCommon & { type: 'scene'; dialog: string })
@@ -143,7 +150,30 @@ export type StepDef =
       dialog?: string;
       beacon?: SoundName;
     })
-  | (StepCommon & { type: 'reach'; zone: string; dialog?: string });
+  | (StepCommon & { type: 'reach'; zone: string; dialog?: string })
+  | (StepCommon & {
+      type: 'search';
+      /** À trouver, dans l'ordre des énigmes (textes dans "riddles"). */
+      finds: string[];
+      free?: boolean;
+      /** Trouvé dès qu'on s'approche, sans appuyer (ex. suivre l'étoile). */
+      auto?: boolean;
+      /** Endroits où l'on peut chercher ; par défaut, tous ceux du monde. */
+      spots?: string[];
+      foundDialogs?: Record<string, string>;
+      dialog?: string;
+    })
+  | (StepCommon & {
+      type: 'give';
+      gifts: Record<string, string>;
+      needDialogs: Record<string, string>;
+      givenDialogs: Record<string, string>;
+      wrongDialog: string;
+      dialog?: string;
+    })
+  | (StepCommon & { type: 'quiz' | 'order' | 'pairs' | 'melody' | 'pray'; game: string });
+
+export type GameStep = Extract<StepDef, { game: string }>;
 
 export interface Environment {
   /** Dégradé du ciel : [haut, horizon]. */
@@ -181,6 +211,10 @@ export interface ChapterDef {
   /** Entités propres à cette quête, ajoutées au monde. */
   entities?: EntityDef[];
   zones?: ZoneDef[];
+  /** Crèche de Noël, telle qu'elle est ce jour-là (1 à 10) : voir content/creche.json. */
+  creche?: number;
+  /** Éléments du décor retirés pendant ce chapitre (par leur position). */
+  clear?: Vec2[];
   steps: StepDef[];
 }
 
@@ -191,8 +225,8 @@ export interface QuestDef {
   icon: string;
   traitIcon: string;
   color: string;
-  /** Quête de saison, visible seulement entre ces dates (« MM-JJ », bornes comprises). */
-  season?: { from: string; to: string };
+  /** Mission du jour : le jour de Noël où elle s'ouvre (« MM-JJ »). Voir core/season.ts. */
+  day?: string;
   chapters: ChapterDef[];
 }
 
@@ -216,6 +250,38 @@ export interface ScrollPanel {
   audio?: string;
 }
 
+export interface Riddle {
+  clue: string;
+  hint: string;
+  icon?: string;
+}
+
+export interface QuizQuestion {
+  question: string;
+  /** La première réponse est la bonne ; l'ordre est mélangé à l'écran. */
+  choices: { icon: string; text: string }[];
+  hint: string;
+  praise: string;
+}
+
+export interface MelodyText {
+  question: string;
+  song: string;
+  /** Hauteur (MIDI) de chaque cloche, de la plus grave à la plus aiguë. */
+  notes: number[];
+  /** Suites à rejouer, en numéros de cloches (0 = la première). */
+  rounds: number[][];
+  finale: number[];
+}
+
+export interface PrayerText {
+  intro: string;
+  lines: string[];
+  ask: string;
+  gifts: { icon: string; text: string }[];
+  months?: string;
+}
+
 export interface QuestText {
   title: string;
   summary: string;
@@ -233,6 +299,13 @@ export interface QuestText {
   objectives: Record<string, string>;
   dialogs: Record<string, DialogLine[]>;
   scrolls?: Record<string, { title: string; reference: string; panels: ScrollPanel[] }>;
+  daily?: { learn: string; gift: string; tease: string; card?: string };
+  riddles?: Record<string, Riddle>;
+  quizzes?: Record<string, QuizQuestion[]>;
+  orders?: Record<string, { question: string; hint: string; items: { icon: string; text: string }[] }>;
+  pairs?: Record<string, { question: string; items: { icon: string; name: string; text: string }[] }>;
+  melodies?: Record<string, MelodyText>;
+  prayers?: Record<string, PrayerText>;
   /** Répliques quand on parle à quelqu'un qui n'est pas l'objectif. */
   idle?: Record<string, DialogLine[]>;
   ending: { message: string; reflection: string };

@@ -108,11 +108,17 @@ class Music {
   }
 
   private songPlaying = false;
+  private hushed = false;
 
   /** Un chant du lecteur joue : la musique d'ambiance se tait, puis revient après. */
   setSongPlaying(on: boolean): void {
     this.songPlaying = on;
     this.applyGain(1);
+  }
+
+  hush(on: boolean): void {
+    this.hushed = on;
+    this.applyGain(0.6);
   }
 
   /** Baisse la musique pendant qu'une voix parle. */
@@ -125,7 +131,7 @@ class Music {
   private applyGain(seconds: number): void {
     const ctx = audio.context;
     if (!this.bus || !ctx) return;
-    const target = this.enabled && !this.songPlaying ? this.volume * (this.ducked ? 0.35 : 1) : 0;
+    const target = this.enabled && !this.songPlaying && !this.hushed ? this.volume * (this.ducked ? 0.35 : 1) : 0;
     this.bus.gain.cancelScheduledValues(ctx.currentTime);
     this.bus.gain.setTargetAtTime(target, ctx.currentTime, seconds / 3);
   }

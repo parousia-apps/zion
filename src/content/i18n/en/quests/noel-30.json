@@ -1,0 +1,319 @@
+{
+  "title": "Hands that serve",
+  "summary": "The King of kings kneels down to wash his friends' feet. And you, who will you help in Zion tonight?",
+  "reference": "John 13, verses 1 to 17",
+  "daily": {
+    "learn": "Today, I learn to love with my hands.",
+    "gift": "my help",
+    "tease": "Jesus is about to do something nobody expected from a king. Get your hands ready: you will be needed!",
+    "card": "A new heart shows in what we do. Today, love someone the way Jesus loves you."
+  },
+  "trait": {
+    "name": "Service",
+    "description": "Serving is loving with our hands: seeing what someone needs, and helping without expecting anything in return.",
+    "jesus": "Jesus washed his friends' feet, then he told them: \"I have given you an example, so that you will do as I have done.\"",
+    "jesusRef": "John 13:15"
+  },
+  "names": {
+    "tobie": "Grandpa Tobias",
+    "voyageur": "The traveler",
+    "couverture": "the blanket",
+    "pain": "the basket of bread",
+    "cruche": "the jug of water",
+    "lanterne": "the lantern"
+  },
+  "objectives": {
+    "bonjour": "Go and see Ezra, the Keeper, near the stable.",
+    "donner": "Four people need help. Listen to them, and bring each one what they need.",
+    "retour": "Go back to Ezra, near the stable.",
+    "approche": "Come close to the stable to pray."
+  },
+  "dialogs": {
+    "intro": [
+      {
+        "who": "gardien",
+        "text": "Show me your hands, little watcher! Tonight, they are going to do good.",
+        "audio": "/audio/en/noel-30/intro-0-b4c8f88d.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "When Jesus gives us a new heart, it shows: we want to love others.",
+        "audio": "/audio/en/noel-30/intro-1-2605dbf7.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "But first, look at what Jesus did with his.",
+        "audio": "/audio/en/noel-30/intro-2-6bb3a688.mp3"
+      }
+    ],
+    "besoins": [
+      {
+        "who": "gardien",
+        "text": "Four people need help: Tobias, near the stage, Rebecca, at the market, Tabitha, at the house of care, and a traveler, at the great gate.",
+        "audio": "/audio/en/noel-30/besoins-0-b8756279.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "I have put four gifts here, near the stable. Listen carefully to each person, and bring them what they need!",
+        "audio": "/audio/en/noel-30/besoins-1-ad102b5e.mp3"
+      }
+    ],
+    "besoin_tobie": [
+      {
+        "who": "tobie",
+        "text": "Oh my! The wind is cool tonight. I can't feel my shoulders anymore.",
+        "audio": "/audio/en/noel-30/besoin_tobie-0-78316a7c.mp3"
+      }
+    ],
+    "besoin_rebecca": [
+      {
+        "who": "marchande",
+        "text": "I gave everything away today, down to the last piece. And now my own tummy is singing!",
+        "audio": "/audio/en/noel-30/besoin_rebecca-0-ba69bdac.mp3"
+      }
+    ],
+    "besoin_tabitha": [
+      {
+        "who": "soigneuse",
+        "text": "The sick are very thirsty, and I can't leave them alone to go to the well.",
+        "audio": "/audio/en/noel-30/besoin_tabitha-0-5276b75c.mp3"
+      }
+    ],
+    "besoin_voyageur": [
+      {
+        "who": "voyageur",
+        "text": "My family is waiting for me beyond the hill. But the night is so dark that I can't see the path.",
+        "audio": "/audio/en/noel-30/besoin_voyageur-0-4815dd2a.mp3"
+      }
+    ],
+    "merci_tobie": [
+      {
+        "who": "tobie",
+        "text": "Oh, a nice warm blanket! You saw that I was cold. May God bless you, my child.",
+        "audio": "/audio/en/noel-30/merci_tobie-0-b4d19598.mp3"
+      }
+    ],
+    "merci_rebecca": [
+      {
+        "who": "marchande",
+        "text": "Bread! All day long, I give it to others. Tonight, you are the one bringing it to me. Thank you!",
+        "audio": "/audio/en/noel-30/merci_rebecca-0-f4e66d0a.mp3"
+      }
+    ],
+    "merci_tabitha": [
+      {
+        "who": "soigneuse",
+        "text": "Fresh water! Jesus said that even a simple cup of water, given out of love, matters to him.",
+        "audio": "/audio/en/noel-30/merci_tabitha-0-8b67edc4.mp3"
+      }
+    ],
+    "merci_voyageur": [
+      {
+        "who": "voyageur",
+        "text": "A lantern! Thanks to you, I will be home before midnight. I will pray for you as I walk.",
+        "audio": "/audio/en/noel-30/merci_voyageur-0-18f2a633.mp3"
+      }
+    ],
+    "pas_ca": [
+      {
+        "who": "narrator",
+        "text": "That's kind! But it isn't what this person needs. Listen to them again.",
+        "audio": "/audio/en/noel-30/pas_ca-0-f7e1a99d.mp3"
+      }
+    ],
+    "retour": [
+      {
+        "who": "gardien",
+        "text": "Did you see their smiles? Your hands spoke of Jesus, better than long speeches.",
+        "audio": "/audio/en/noel-30/retour-0-c1272fa1.mp3"
+      },
+      {
+        "who": "narrator",
+        "text": "Some people have put a basket full of fruit in front of the stable, for those who are hungry.",
+        "audio": "/audio/en/noel-30/retour-1-0e7bb54a.mp3"
+      }
+    ],
+    "demain": [
+      {
+        "who": "gardien",
+        "text": "Rest your hands, little watcher. They have loved a lot today.",
+        "audio": "/audio/en/noel-30/demain-0-a17fa6d5.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Tomorrow is the last day of the year. Come back tomorrow: we will say thank you, and the bells will ring!",
+        "audio": "/audio/en/noel-30/demain-1-57cedff9.mp3"
+      }
+    ]
+  },
+  "scrolls": {
+    "histoire": {
+      "title": "The King on his knees",
+      "reference": "John 13, verses 1 to 17",
+      "panels": [
+        {
+          "icon": "ill:pieds-table",
+          "text": "It was Jesus' last meal with his friends, before he gave his life. He loved them, and he wanted to show them how far his love went.",
+          "audio": "/audio/en/noel-30/scroll-histoire-0-783a5e68.mp3"
+        },
+        {
+          "icon": "ill:pieds-bassine",
+          "text": "So he got up, tied a towel around his waist, poured water into a basin, and began to wash his friends' feet.",
+          "audio": "/audio/en/noel-30/scroll-histoire-1-432583d2.mp3"
+        },
+        {
+          "icon": "ill:pieds-pierre",
+          "text": "Peter was shocked: \"You, Lord, wash my feet? Never!\" It was the work of servants, not of a king.",
+          "audio": "/audio/en/noel-30/scroll-histoire-2-53dee59b.mp3"
+        },
+        {
+          "icon": "ill:pieds-reponse",
+          "text": "Jesus answered him: \"If I don't wash you, you can't be with me.\" So Peter let him do it.",
+          "audio": "/audio/en/noel-30/scroll-histoire-3-a7dacc50.mp3"
+        },
+        {
+          "icon": "ill:pieds-exemple",
+          "text": "Then Jesus told them: \"I am your Teacher, and I have washed your feet. Do the same for one another.\"",
+          "audio": "/audio/en/noel-30/scroll-histoire-4-4a00cb02.mp3"
+        }
+      ]
+    }
+  },
+  "riddles": {},
+  "quizzes": {
+    "servir": [
+      {
+        "question": "What does Jesus do during the meal?",
+        "choices": [
+          {
+            "icon": "pic:eau",
+            "text": "He washes his friends' feet"
+          },
+          {
+            "icon": "pic:couronne",
+            "text": "He asks to be served"
+          },
+          {
+            "icon": "pic:lit",
+            "text": "He goes to bed"
+          }
+        ],
+        "hint": "He took a towel and a basin.",
+        "praise": "Yes! The greatest became a servant."
+      },
+      {
+        "question": "Why didn't Peter want it?",
+        "choices": [
+          {
+            "icon": "pic:palais",
+            "text": "It was a servant's work, not a king's"
+          },
+          {
+            "icon": "pic:eau",
+            "text": "The water was too cold"
+          },
+          {
+            "icon": "pic:pain",
+            "text": "He hadn't finished eating"
+          }
+        ],
+        "hint": "Peter thought Jesus was too important for that.",
+        "praise": "Exactly. But for Jesus, no service is too small."
+      },
+      {
+        "question": "At home, the table hasn't been cleared. How can you do like Jesus?",
+        "choices": [
+          {
+            "icon": "pic:mains",
+            "text": "I get up to help"
+          },
+          {
+            "icon": "pic:silence",
+            "text": "I wait for someone else to do it"
+          },
+          {
+            "icon": "pic:colere",
+            "text": "I complain"
+          }
+        ],
+        "hint": "Remember what Jesus did during the meal.",
+        "praise": "Yes! And you don't even need to be asked."
+      }
+    ]
+  },
+  "prayers": {
+    "mains": {
+      "intro": "Look at your hands. God can do beautiful things with them. Light the candle.",
+      "lines": [
+        "Jesus, you washed your friends' feet.",
+        "You, the King, knelt down.",
+        "Give me a new heart that loves to serve, even when nobody sees me.",
+        "Show me someone to help today.",
+        "Here are my hands, Jesus. They are yours."
+      ],
+      "ask": "What will your hands do for others?",
+      "gifts": [
+        {
+          "icon": "pic:maison",
+          "text": "Tidy up without being asked"
+        },
+        {
+          "icon": "pic:pain",
+          "text": "Help prepare the meal"
+        },
+        {
+          "icon": "pic:coeur",
+          "text": "Comfort someone"
+        },
+        {
+          "icon": "pic:offrir",
+          "text": "Share what I have"
+        }
+      ]
+    }
+  },
+  "idle": {
+    "passant": [
+      {
+        "who": "passant",
+        "text": "Earlier, someone helped me carry my basket. It warmed my heart!",
+        "audio": "/audio/en/idle/9522b361.mp3"
+      }
+    ],
+    "tobie": [
+      {
+        "who": "tobie",
+        "text": "Look at that sky, my child. God is the one who lit all these stars.",
+        "audio": "/audio/en/idle/0a212878.mp3"
+      }
+    ],
+    "voyageur": [
+      {
+        "who": "voyageur",
+        "text": "I have come a long way, and I am finally going home.",
+        "audio": "/audio/en/idle/9bbec3be.mp3"
+      }
+    ]
+  },
+  "ending": {
+    "message": "Serving doesn't make us small. It means doing like Jesus, the King who knelt down.",
+    "reflection": "Who around me needs a helping hand? What could I do without waiting to be asked?"
+  },
+  "life": {
+    "bibleRef": "John 13, verses 1 to 17",
+    "bibleQuery": "John 13:1-17",
+    "bibleWhere": "John is the fourth book of the New Testament, after Matthew, Mark and Luke. Find chapter 13.",
+    "bibleQuestion": "What does Peter answer Jesus? And what does Jesus say about those who serve, in verse 17?",
+    "challenge": "Today, I do a kind deed in secret: I tidy, clean or prepare something, without saying it was me.",
+    "followup": "So, what kind deed did you do in secret?",
+    "verse": "My little children, let's not love in word only, neither with the tongue only, but in deed and truth.",
+    "verseRef": "1 John 3:18",
+    "family": [
+      "For little ones: what did Jesus wash?",
+      "For older ones: why did Jesus choose a servant's work?",
+      "For everyone: what could we do together to help a neighbor?"
+    ],
+    "activity": "Wash one another's feet or hands, gently, with a basin of warm water. And tell each person: \"I love you, and I want to serve you.\"",
+    "prayer": "Jesus, you washed your friends' feet. You, the King, knelt down. Give me a heart that loves to serve, even when nobody sees me. Show me someone to help today. Here are my hands, Jesus. They are yours. Amen."
+  }
+}

@@ -1,0 +1,291 @@
+{
+  "title": "Mary's yes",
+  "summary": "An angel brings Mary amazing news. What will she answer? Learn to say yes to God, too.",
+  "reference": "Luke 1, verses 26 to 38",
+  "daily": {
+    "learn": "Today, I learn to say yes to God.",
+    "gift": "my yes",
+    "tease": "An angel brings great news to a young woman. What will she answer?"
+  },
+  "trait": {
+    "name": "Obedience",
+    "description": "Obeying God means trusting him and saying yes, even when we don't understand everything.",
+    "jesus": "Jesus also said yes to his Father, even when it was very hard: \"Let your will be done, not mine.\"",
+    "jesusRef": "Luke 22:42"
+  },
+  "names": {},
+  "objectives": {
+    "bonjour": "Go and see Ezra, the Keeper.",
+    "retour": "Bring everything back to Ezra, the Keeper.",
+    "approche": "Come close to the stable to pray."
+  },
+  "dialogs": {
+    "intro": [
+      {
+        "who": "gardien",
+        "text": "There you are, little watcher! For ten days, until January the first, a mission is waiting for you every day.",
+        "audio": "/audio/en/noel-23/intro-0-4b94e333.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Every day, the living nativity scene of Zion will fill up. And every day, you will give something to Jesus.",
+        "audio": "/audio/en/noel-23/intro-1-bbabece0.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Do you know why Jesus came? So that you could be born anew. During these ten days, you will discover what that means.",
+        "audio": "/audio/en/noel-23/intro-2-687c5bdf.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "It all began with a yes. Listen carefully: afterwards, I will ask you some questions!",
+        "audio": "/audio/en/noel-23/intro-3-2fec462f.mp3"
+      }
+    ],
+    "questions": [
+      {
+        "who": "gardien",
+        "text": "Did you listen carefully? Let's see. If you make a mistake, it doesn't matter: you can try again.",
+        "audio": "/audio/en/noel-23/questions-0-ad786887.mp3"
+      }
+    ],
+    "chantier": [
+      {
+        "who": "gardien",
+        "text": "Now, let's build the stable! I have hidden three things in the city: wood, straw and a lantern.",
+        "audio": "/audio/en/noel-23/chantier-0-81230b28.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "I won't tell you where they are… but I will give you riddles. Search where it sparkles!",
+        "audio": "/audio/en/noel-23/chantier-1-5091756b.mp3"
+      }
+    ],
+    "bois": [
+      {
+        "who": "narrator",
+        "text": "Good, strong wood! Joseph the carpenter would have liked these planks.",
+        "audio": "/audio/en/noel-23/bois-0-c01aee9f.mp3"
+      }
+    ],
+    "paille": [
+      {
+        "who": "narrator",
+        "text": "Nice, soft straw. The King of kings had no golden bed: he slept on straw.",
+        "audio": "/audio/en/noel-23/paille-0-9d54fbda.mp3"
+      }
+    ],
+    "lanterne": [
+      {
+        "who": "narrator",
+        "text": "A lantern! Jesus came like a light in the night.",
+        "audio": "/audio/en/noel-23/lanterne-0-849442e4.mp3"
+      }
+    ],
+    "retour": [
+      {
+        "who": "gardien",
+        "text": "Wood, straw, a lantern: you found everything! Let's get to work.",
+        "audio": "/audio/en/noel-23/retour-0-0311b967.mp3"
+      }
+    ],
+    "construire": [
+      {
+        "who": "narrator",
+        "text": "Ezra sets up the posts, you spread the straw, and the lantern lights up. The stable of Zion is standing!",
+        "fx": "glow",
+        "audio": "/audio/en/noel-23/construire-0-ac6d90c6.mp3"
+      },
+      {
+        "who": "creche_marie",
+        "text": "I didn't understand everything. I was even a little afraid. But I said yes to God, and he never left me alone.",
+        "audio": "/audio/en/noel-23/construire-1-b1df0ce5.mp3"
+      }
+    ],
+    "demain": [
+      {
+        "who": "gardien",
+        "text": "Your yes is a beautiful gift, little watcher. Jesus treasures it.",
+        "audio": "/audio/en/noel-23/demain-0-5fa8f2c4.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Tomorrow, Mary and Joseph arrive in Bethlehem, and nobody has room for them. Come back tomorrow: they will need you!",
+        "audio": "/audio/en/noel-23/demain-1-6b2c1d1e.mp3"
+      }
+    ]
+  },
+  "scrolls": {
+    "histoire": {
+      "title": "Mary and the angel",
+      "reference": "Luke 1, verses 26 to 38",
+      "panels": [
+        {
+          "icon": "ill:marie-maison",
+          "text": "In Nazareth, a small village, lived a young woman called Mary. She was soon to marry Joseph, the carpenter.",
+          "audio": "/audio/en/noel-23/scroll-histoire-0-76bee1d1.mp3"
+        },
+        {
+          "icon": "ill:marie-ange",
+          "text": "One day, the angel Gabriel came to her: \"Greetings, you whom God has chosen! The Lord is with you.\" Mary was very troubled.",
+          "audio": "/audio/en/noel-23/scroll-histoire-1-dccf2eef.mp3"
+        },
+        {
+          "icon": "ill:marie-annonce",
+          "text": "\"Don't be afraid,\" said the angel. \"You will have a son, and you will call him Jesus. He will be called the Son of God, and his kingdom will never end.\"",
+          "audio": "/audio/en/noel-23/scroll-histoire-2-1268abe7.mp3"
+        },
+        {
+          "icon": "ill:marie-question",
+          "text": "\"How can this be?\" asked Mary. The angel answered: \"God's Spirit will come upon you. Nothing is impossible for God.\"",
+          "audio": "/audio/en/noel-23/scroll-histoire-3-6ce7ca2e.mp3"
+        },
+        {
+          "icon": "ill:marie-oui",
+          "text": "Mary didn't understand everything. But she trusted God, and she answered: \"I am the Lord's servant. Let it be just as you have said.\"",
+          "audio": "/audio/en/noel-23/scroll-histoire-4-fc9a2fa5.mp3"
+        }
+      ]
+    }
+  },
+  "riddles": {
+    "lieu_charrette": {
+      "clue": "I have two wheels, but I don't roll by myself. I am resting close to the great gate.",
+      "hint": "It is a cart. It is at the very bottom, near the city gate.",
+      "icon": "pic:bois"
+    },
+    "lieu_enclos": {
+      "clue": "In my home, everyone says \"baa\" all day long. Grandma Ruth put a fence around me.",
+      "hint": "It is the sheep pen, on the right side of the city.",
+      "icon": "pic:paille"
+    },
+    "lieu_puits": {
+      "clue": "I am round and deep, and I keep the water nice and cool. People come to see me with a jug.",
+      "hint": "It is the well, above the fountain, on the right.",
+      "icon": "pic:lanterne"
+    }
+  },
+  "quizzes": {
+    "oui": [
+      {
+        "question": "What does the angel tell Mary?",
+        "choices": [
+          {
+            "icon": "pic:creche",
+            "text": "She will have a son, Jesus"
+          },
+          {
+            "icon": "pic:couronne",
+            "text": "She will become a queen"
+          },
+          {
+            "icon": "pic:chemin",
+            "text": "She will go on a journey"
+          }
+        ],
+        "hint": "The angel spoke of a child.",
+        "praise": "Yes! She will have a son, and that son is Jesus, the Savior."
+      },
+      {
+        "question": "Mary doesn't understand everything. What does she do?",
+        "choices": [
+          {
+            "icon": "pic:coeur",
+            "text": "She trusts God"
+          },
+          {
+            "icon": "pic:fuite",
+            "text": "She runs away"
+          },
+          {
+            "icon": "pic:colere",
+            "text": "She gets angry"
+          }
+        ],
+        "hint": "Remember her answer: \"I am the Lord's servant.\"",
+        "praise": "Exactly. We don't need to understand everything to trust God."
+      },
+      {
+        "question": "Mom asks for your help while you are playing. How can you say yes, like Mary?",
+        "choices": [
+          {
+            "icon": "pic:mains",
+            "text": "\"Here I am, I'm coming!\""
+          },
+          {
+            "icon": "pic:silence",
+            "text": "I pretend not to hear"
+          },
+          {
+            "icon": "pic:temps",
+            "text": "\"Later…\", and I forget"
+          }
+        ],
+        "hint": "Mary answered right away, with all her heart.",
+        "praise": "Yes! Saying yes to God often begins with a little yes at home."
+      }
+    ]
+  },
+  "prayers": {
+    "oui": {
+      "intro": "Before you go, let's take a moment with Jesus. Light the candle.",
+      "lines": [
+        "Jesus, here I am before you.",
+        "Mary said yes to God. I want to say yes to you too.",
+        "When I am afraid, help me to trust you.",
+        "When it is hard, help me to say yes anyway.",
+        "Teach me what it means to be born anew.",
+        "Here I am, Lord. I am listening."
+      ],
+      "ask": "Which yes do you want to give Jesus today?",
+      "gifts": [
+        {
+          "icon": "pic:famille",
+          "text": "Yes, I listen to my parents"
+        },
+        {
+          "icon": "pic:bouche",
+          "text": "Yes, I tell the truth"
+        },
+        {
+          "icon": "pic:mains",
+          "text": "Yes, I help someone"
+        },
+        {
+          "icon": "pic:priere",
+          "text": "Yes, I pray every day"
+        }
+      ]
+    }
+  },
+  "idle": {
+    "passant": [
+      {
+        "who": "passant",
+        "text": "What a beautiful night! All these lanterns look like stars.",
+        "audio": "/audio/en/idle/c5b56522.mp3"
+      }
+    ]
+  },
+  "ending": {
+    "message": "God doesn't ask me to understand everything. He asks me to trust him. Like Mary, I can tell him: \"Here I am.\"",
+    "reflection": "Is God asking something of me right now? What helps me to say yes to him?"
+  },
+  "life": {
+    "bibleRef": "Luke 1, verses 26 to 38",
+    "bibleQuery": "Luke 1:26-38",
+    "bibleWhere": "Luke is the third book of the New Testament, after Matthew and Mark. Find chapter 1, then verse 26.",
+    "bibleQuestion": "What is the name of the angel who speaks to Mary? And what are Mary's last words?",
+    "challenge": "Today, the first time someone asks me for help, I answer: \"Yes, here I am!\", without waiting.",
+    "followup": "So, who did you say \"Yes, here I am\" to?",
+    "verse": "For everything spoken by God is possible.",
+    "verseRef": "Luke 1:37",
+    "family": [
+      "For little ones: who came to talk to Mary?",
+      "For older ones: why was it hard for Mary to say yes?",
+      "For everyone: when did we say yes to God, even though it was hard?"
+    ],
+    "activity": "Everyone traces around their hand on a sheet of paper, and writes inside it a yes they give to God. Glue all the hands in a circle: there is your crown of yeses!",
+    "prayer": "Jesus, here I am before you. Mary said yes to God. I want to say yes to you too. When I am afraid, help me to trust you. When it is hard, help me to say yes anyway. Here I am, Lord. I am listening. Amen."
+  }
+}

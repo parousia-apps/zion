@@ -14,69 +14,170 @@
     "stele_eau": "Pierre de l'eau vive",
     "stele_berger": "Pierre du bon berger",
     "stele_cep": "Pierre de la vigne",
-    "stele_graine": "Pierre de la graine"
+    "stele_graine": "Pierre de la graine",
+    "creche": "la crèche",
+    "creche_marie": "Marie",
+    "creche_joseph": "Joseph",
+    "creche_bebe": "l'enfant Jésus",
+    "creche_ane": "l'âne",
+    "creche_ange": "l'ange",
+    "creche_berger_a": "Un berger",
+    "creche_berger_b": "Un jeune berger",
+    "creche_etoile": "l'étoile de Noël",
+    "creche_mage_or": "Le mage à l'or",
+    "creche_mage_encens": "Le mage à l'encens",
+    "creche_mage_myrrhe": "Le mage à la myrrhe",
+    "creche_colombes": "les colombes",
+    "creche_lanterne": "la grande lanterne",
+    "lieu_puits": "le puits",
+    "lieu_fontaine": "la fontaine",
+    "lieu_charrette": "la charrette",
+    "lieu_tonneaux": "les tonneaux",
+    "lieu_scene": "la scène de la fête",
+    "lieu_enclos": "l'enclos de Mamie Ruth",
+    "lieu_arbre": "le grand arbre",
+    "lieu_vigne": "la vigne",
+    "lieu_ble": "le champ de blé",
+    "lieu_tour": "la tour du Gardien",
+    "lieu_soins": "la maison de soins",
+    "lieu_porte": "la grande porte",
+    "lieu_palmier": "le palmier"
   },
   "idle": {
     "gardien": [
       {
         "who": "gardien",
-        "text": "Un veilleur garde les yeux ouverts… et le cœur aussi. Va, je compte sur toi !"
+        "text": "Un veilleur garde les yeux ouverts… et le cœur aussi. Va, je compte sur toi !",
+        "audio": "/audio/fr/idle/05b74ae4.mp3"
       }
     ],
     "soigneuse": [
       {
         "who": "soigneuse",
-        "text": "Ici, on soigne tout le monde, sans exception. C'est ce que Jésus faisait."
+        "text": "Ici, on soigne tout le monde, sans exception. C'est ce que Jésus faisait.",
+        "audio": "/audio/fr/idle/c55c7962.mp3"
       }
     ],
     "marchande": [
       {
         "who": "marchande",
-        "text": "Des dattes, des figues, du pain chaud ! Prends une figue, c'est offert, petit veilleur."
+        "text": "Des dattes, des figues, du pain chaud ! Prends une figue, c'est offert, petit veilleur.",
+        "audio": "/audio/fr/idle/6891a351.mp3"
       }
     ],
     "passant": [
       {
         "who": "passant",
-        "text": "Belle journée à Zion ! Tu as vu la lanterne du Gardien ? Elle ne s'éteint jamais."
+        "text": "Belle journée à Zion ! Tu as vu la lanterne du Gardien ? Elle ne s'éteint jamais.",
+        "audio": "/audio/fr/idle/5e15d57b.mp3"
       }
     ],
     "stele_lumiere": [
       {
         "who": "narrator",
-        "text": "Gravé dans la pierre : Jésus a dit : « Je suis la lumière du monde. Celui qui me suit ne marchera jamais dans le noir. » (Jean 8.12)"
+        "text": "Gravé dans la pierre : Jésus a dit : « Je suis la lumière du monde. Celui qui me suit ne marchera jamais dans le noir. » (Jean 8.12)",
+        "audio": "/audio/fr/idle/17bd10f9.mp3"
       },
       {
         "who": "narrator",
-        "text": "La flamme de la tour ne s'éteint jamais, pour rappeler à tous les veilleurs que la lumière de Jésus brille pour eux."
+        "text": "La flamme de la tour ne s'éteint jamais, pour rappeler à tous les veilleurs que la lumière de Jésus brille pour eux.",
+        "audio": "/audio/fr/idle/6ffaec13.mp3"
       }
     ],
     "stele_eau": [
       {
         "who": "narrator",
-        "text": "Gravé dans la pierre : Jésus a dit : « Celui qui boit l'eau que je donne n'aura plus jamais soif. Elle deviendra en lui une source qui donne la vie. » (Jean 4.14)"
+        "text": "Gravé dans la pierre : Jésus a dit : « Celui qui boit l'eau que je donne n'aura plus jamais soif. Elle deviendra en lui une source qui donne la vie. » (Jean 4.14)",
+        "audio": "/audio/fr/idle/51f0949e.mp3"
       }
     ],
     "stele_berger": [
       {
         "who": "narrator",
-        "text": "Gravé dans la pierre : Jésus a dit : « Je suis le bon berger. Je connais mes brebis, mes brebis me connaissent, et je donne ma vie pour elles. » (Jean 10.11-14)"
+        "text": "Gravé dans la pierre : Jésus a dit : « Je suis le bon berger. Je connais mes brebis, mes brebis me connaissent, et je donne ma vie pour elles. » (Jean 10.11-14)",
+        "audio": "/audio/fr/idle/9517010a.mp3"
       }
     ],
     "stele_cep": [
       {
         "who": "narrator",
-        "text": "Gravé dans la pierre : Jésus a dit : « Je suis la vigne, vous êtes les branches. Restez unis à moi, et vous porterez beaucoup de bons fruits. » (Jean 15.5)"
+        "text": "Gravé dans la pierre : Jésus a dit : « Je suis la vigne, vous êtes les branches. Restez unis à moi, et vous porterez beaucoup de bons fruits. » (Jean 15.5)",
+        "audio": "/audio/fr/idle/ac72b991.mp3"
       }
     ],
     "stele_graine": [
       {
         "who": "narrator",
-        "text": "Gravé dans la pierre : Jésus a dit : « Le Royaume de Dieu ressemble à une toute petite graine. On la sème, et elle devient un grand arbre où les oiseaux viennent faire leur nid. » (Matthieu 13.31-32)"
+        "text": "Gravé dans la pierre : Jésus a dit : « Le Royaume de Dieu ressemble à une toute petite graine. On la sème, et elle devient un grand arbre où les oiseaux viennent faire leur nid. » (Matthieu 13.31-32)",
+        "audio": "/audio/fr/idle/01124217.mp3"
       },
       {
         "who": "narrator",
-        "text": "Regarde l'arbre à côté de toi : il grandit chaque fois que tu vis une mission. Le Royaume de Dieu grandit aussi dans ton cœur."
+        "text": "Regarde l'arbre à côté de toi : il grandit chaque fois que tu vis une mission. Le Royaume de Dieu grandit aussi dans ton cœur.",
+        "audio": "/audio/fr/idle/122532a9.mp3"
+      }
+    ],
+    "creche_marie": [
+      {
+        "who": "creche_marie",
+        "text": "Je garde toutes ces choses, et j'y repense dans mon cœur.",
+        "audio": "/audio/fr/idle/5b33be64.mp3"
+      }
+    ],
+    "creche_joseph": [
+      {
+        "who": "creche_joseph",
+        "text": "Dieu m'a dit de ne pas avoir peur. Alors j'ai fait ce qu'il demandait.",
+        "audio": "/audio/fr/idle/fdae450e.mp3"
+      }
+    ],
+    "creche_bebe": [
+      {
+        "who": "narrator",
+        "text": "Un tout petit enfant, couché dans la paille. C'est le Fils de Dieu, venu tout près de nous.",
+        "audio": "/audio/fr/idle/5d6a8228.mp3"
+      }
+    ],
+    "creche_ane": [
+      {
+        "who": "narrator",
+        "text": "L'âne ferme les yeux et pose sa tête contre toi. Lui aussi a fait un long voyage.",
+        "audio": "/audio/fr/idle/a612e603.mp3"
+      }
+    ],
+    "creche_berger_a": [
+      {
+        "who": "creche_berger_a",
+        "text": "Cette nuit-là, le ciel entier s'est mis à chanter. Et c'est à nous que l'ange a parlé !",
+        "audio": "/audio/fr/idle/24838f42.mp3"
+      }
+    ],
+    "creche_berger_b": [
+      {
+        "who": "creche_berger_b",
+        "text": "Nous avons couru jusqu'à la crèche. Moi, je suis arrivé le premier !",
+        "audio": "/audio/fr/idle/9d968446.mp3"
+      }
+    ],
+    "creche_mage_or": [
+      {
+        "who": "creche_mage_or",
+        "text": "Nous avons suivi l'étoile pendant des jours et des jours.",
+        "audio": "/audio/fr/idle/5da8d46c.mp3"
+      }
+    ],
+    "creche_mage_encens": [
+      {
+        "who": "creche_mage_encens",
+        "text": "Nous venons de très loin. Jésus est le Roi de tous les peuples.",
+        "audio": "/audio/fr/idle/599a5e5d.mp3"
+      }
+    ],
+    "creche_mage_myrrhe": [
+      {
+        "who": "creche_mage_myrrhe",
+        "text": "Quand on a rencontré Jésus, on ne repart pas par le même chemin.",
+        "audio": "/audio/fr/idle/fa17351d.mp3"
       }
     ]
   },
@@ -85,6 +186,8 @@
     "stele_eau": "Lire la pierre",
     "stele_berger": "Lire la pierre",
     "stele_cep": "Lire la pierre",
-    "stele_graine": "Lire la pierre"
+    "stele_graine": "Lire la pierre",
+    "creche_bebe": "Regarder l'enfant",
+    "creche_ane": "Caresser l'âne"
   }
 }

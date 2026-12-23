@@ -1,4 +1,4 @@
-import type { MoveDef, QuestDef, StepDef } from '../types';
+import type { GameStep, MoveDef, QuestDef, StepDef } from '../types';
 
 /**
  * Le QuestRunner est la « machine à états » d'une quête.
@@ -25,6 +25,11 @@ export type RunnerAction =
   | { kind: 'follow'; id: string }
   | { kind: 'deliver'; id: string; zone: string }
   | { kind: 'progress'; done: number; total: number }
+  | { kind: 'found'; id: string }
+  | { kind: 'miss'; id: string }
+  | { kind: 'putback'; id: string }
+  | { kind: 'given'; id: string; to: string }
+  | { kind: 'game'; step: GameStep }
   | { kind: 'complete' };
 
 interface FlatStep {
@@ -35,6 +40,7 @@ interface FlatStep {
 /** Préfixes des clés « en attente » pour les écrans qui ne sont pas des dialogues. */
 export const scrollKey = (key: string) => `scroll:${key}`;
 export const TRAIT_KEY = 'trait:';
+export const gameKey = (key: string) => `game:${key}`;
 
 export class QuestRunner {
   /** Toutes les étapes de tous les chapitres, à plat. */
@@ -42,6 +48,7 @@ export class QuestRunner {
   index: number;
   following: string[] = [];
   delivered = new Set<string>();
+  found: string[] = [];
   finished = false;
   /** Clé de l'écran (dialogue, parchemin, carte) dont la fermeture terminera l'étape. */
   private awaiting: string | null = null;
@@ -83,7 +90,49 @@ export class QuestRunner {
     if ((s.type === 'talk' || s.type === 'interact') && s.target === id) {
       return this.finishWith(s.dialog);
     }
+    if (s.type === 'search') return this.find(id);
+    if (s.type === 'give') return this.give(id);
     return [];
+  }
+
+  wanted(): string[] {
+    const s = this.step;
+    if (s.type !== 'search') return [];
+    const left = s.finds.filter((f) => !this.found.includes(f));
+    return s.free ? left : left.slice(0, 1);
+  }
+
+  private find(id: string): RunnerAction[] {
+    const s = this.step;
+    if (s.type !== 'search' || this.found.includes(id)) return [];
+    if (!this.wanted().includes(id)) return [{ kind: 'miss', id }];
+    this.found.push(id);
+    const out: RunnerAction[] = [{ kind: 'found', id }, this.progressAction()];
+    const dialog = s.foundDialogs?.[id];
+    if (dialog) out.push({ kind: 'dialog', key: dialog });
+    if (this.found.length === s.finds.length) out.push(...this.finishWith(s.dialog));
+    return out;
+  }
+
+  private give(id: string): RunnerAction[] {
+    const s = this.step;
+    if (s.type !== 'give') return [];
+    const carried = this.following[0];
+    if (id in s.gifts) {
+      if (this.delivered.has(id) || carried === id) return [];
+      const out: RunnerAction[] = carried ? [{ kind: 'putback', id: carried }] : [];
+      this.following = [id];
+      return [...out, { kind: 'follow', id }];
+    }
+    const item = Object.keys(s.gifts).find((k) => s.gifts[k] === id);
+    if (!item || this.delivered.has(item)) return [];
+    if (!carried) return [{ kind: 'dialog', key: s.needDialogs[id] }];
+    if (carried !== item) return [{ kind: 'dialog', key: s.wrongDialog }, { kind: 'dialog', key: s.needDialogs[id] }];
+    this.following = [];
+    this.delivered.add(item);
+    const out: RunnerAction[] = [{ kind: 'given', id: item, to: id }, this.progressAction(), { kind: 'dialog', key: s.givenDialogs[id] }];
+    if (this.delivered.size === Object.keys(s.gifts).length) out.push(...this.finishWith(s.dialog));
+    return out;
   }
 
   /** Le joueur touche une entité (pour les étapes "gather"). */
@@ -127,6 +176,11 @@ export class QuestRunner {
     const s = this.step;
     if (s.type === 'talk' || s.type === 'interact') return [s.target];
     if (s.type === 'gather') return s.targets.filter((t) => !this.following.includes(t) && !this.delivered.has(t));
+    if (s.type === 'search') return this.wanted();
+    if (s.type === 'give') {
+      const carried = this.following[0];
+      return carried ? [s.gifts[carried]] : Object.keys(s.gifts).filter((k) => !this.delivered.has(k));
+    }
     return [];
   }
 
@@ -137,12 +191,14 @@ export class QuestRunner {
     const out: RunnerAction[] = [];
     this.following = [];
     this.delivered.clear();
+    this.found = [];
     if (prevChapter !== this.chapter) out.push({ kind: 'chapter', index: this.chapter });
     out.push({ kind: 'step', index: this.index, step: s });
     if (s.show?.length) out.push({ kind: 'show', ids: s.show });
     if (s.hide?.length) out.push({ kind: 'hide', ids: s.hide });
     if (s.moves?.length) out.push({ kind: 'move', moves: s.moves });
-    if (s.type === 'gather') out.push(this.progressAction());
+    if (s.follow) out.push(...s.follow.map((id) => ({ kind: 'follow' as const, id })));
+    if (s.type === 'gather' || s.type === 'search' || s.type === 'give') out.push(this.progressAction());
     if (s.startDialog) out.push({ kind: 'dialog', key: s.startDialog });
 
     if (s.type === 'scene') out.push(...this.finishWith(s.dialog));
@@ -153,6 +209,10 @@ export class QuestRunner {
     if (s.type === 'trait') {
       this.awaiting = TRAIT_KEY;
       out.push({ kind: 'trait' });
+    }
+    if ('game' in s) {
+      this.awaiting = gameKey(s.id);
+      out.push({ kind: 'game', step: s });
     }
     return out;
   }
@@ -179,7 +239,8 @@ export class QuestRunner {
 
   private progressAction(): RunnerAction {
     const s = this.step;
-    const total = s.type === 'gather' ? s.targets.length : 0;
+    if (s.type === 'search') return { kind: 'progress', done: this.found.length, total: s.finds.length };
+    const total = s.type === 'gather' ? s.targets.length : s.type === 'give' ? Object.keys(s.gifts).length : 0;
     return { kind: 'progress', done: this.delivered.size, total };
   }
 }

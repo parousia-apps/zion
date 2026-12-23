@@ -55,14 +55,18 @@ export class ScrollView {
     return new Promise((r) => (this.resolve = r));
   }
 
+  close() {
+    speech.cancel();
+    this.root.hidden = true;
+    const r = this.resolve;
+    this.resolve = null;
+    r?.();
+  }
+
   private go(i: number) {
     if (i < 0) return;
     if (i >= this.panels.length) {
-      speech.cancel();
-      this.root.hidden = true;
-      const r = this.resolve;
-      this.resolve = null;
-      r?.();
+      this.close();
       return;
     }
     this.index = i;
@@ -88,7 +92,10 @@ export class ScrollView {
 
   private speak() {
     const p = this.panels[this.index];
-    if (p) speech.speak(p.text, { audio: p.audio });
+    if (!p) return;
+    const index = this.index;
+    this.next.classList.remove('ready');
+    speech.speak(p.text, { audio: p.audio, onEnd: () => { if (this.open && this.index === index) this.next.classList.add('ready'); } });
   }
 }
 
@@ -115,11 +122,15 @@ export class TraitCard {
     this.root.hidden = false;
     $('trait-name').focus({ preventScroll: true });
     audio.play('bell');
-    speech.speak([t('trait.heading'), text.trait.name, text.trait.description, t('trait.jesus'), text.trait.jesus]);
+    const btn = $('trait-continue');
+    btn.classList.remove('ready');
+    speech.speak([t('trait.heading'), text.trait.name, text.trait.description, t('trait.jesus'), text.trait.jesus], {
+      onEnd: () => btn.classList.add('ready'),
+    });
     return new Promise((r) => (this.resolve = r));
   }
 
-  private close() {
+  close() {
     speech.cancel();
     this.root.hidden = true;
     const r = this.resolve;

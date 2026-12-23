@@ -1,0 +1,291 @@
+{
+  "title": "Le oui de Marie",
+  "summary": "Un ange apporte à Marie une nouvelle étonnante. Que va-t-elle répondre ? Apprends à dire oui à Dieu, toi aussi.",
+  "reference": "Luc 1, versets 26 à 38",
+  "daily": {
+    "learn": "Aujourd'hui, j'apprends à dire oui à Dieu.",
+    "gift": "mon oui",
+    "tease": "Un ange apporte une grande nouvelle à une jeune fille. Que va-t-elle répondre ?"
+  },
+  "trait": {
+    "name": "L'obéissance",
+    "description": "Obéir à Dieu, c'est lui faire confiance et lui dire oui, même quand on ne comprend pas tout.",
+    "jesus": "Jésus aussi a dit oui à son Père, même quand c'était très difficile : « Que ta volonté soit faite, et pas la mienne. »",
+    "jesusRef": "Luc 22.42"
+  },
+  "names": {},
+  "objectives": {
+    "bonjour": "Va voir Ezra, le Gardien.",
+    "retour": "Rapporte tout à Ezra, le Gardien.",
+    "approche": "Approche-toi de la crèche pour prier."
+  },
+  "dialogs": {
+    "intro": [
+      {
+        "who": "gardien",
+        "text": "Te voilà, petit veilleur ! Pendant dix jours, jusqu'au premier janvier, une mission t'attend chaque jour.",
+        "audio": "/audio/fr/noel-23/intro-0-db728741.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Chaque jour, la crèche vivante de Zion va se remplir. Et chaque jour, tu donneras quelque chose à Jésus.",
+        "audio": "/audio/fr/noel-23/intro-1-3b20421a.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Sais-tu pourquoi Jésus est venu ? Pour que tu puisses naître de nouveau. Pendant ces dix jours, tu vas découvrir ce que ça veut dire.",
+        "audio": "/audio/fr/noel-23/intro-2-fa3e71e2.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Tout a commencé par un oui. Écoute bien : après, je te poserai des questions !",
+        "audio": "/audio/fr/noel-23/intro-3-fef25e99.mp3"
+      }
+    ],
+    "questions": [
+      {
+        "who": "gardien",
+        "text": "As-tu bien écouté ? Voyons cela. Si tu te trompes, ce n'est pas grave : tu pourras réessayer.",
+        "audio": "/audio/fr/noel-23/questions-0-848adf43.mp3"
+      }
+    ],
+    "chantier": [
+      {
+        "who": "gardien",
+        "text": "Maintenant, construisons la crèche ! J'ai caché trois choses dans la ville : du bois, de la paille et une lanterne.",
+        "audio": "/audio/fr/noel-23/chantier-0-d705f2a5.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Je ne te dis pas où elles sont… mais je te donne des énigmes. Cherche là où ça brille !",
+        "audio": "/audio/fr/noel-23/chantier-1-965e0fa8.mp3"
+      }
+    ],
+    "bois": [
+      {
+        "who": "narrator",
+        "text": "Du bois bien solide ! Joseph, le charpentier, aurait aimé ces planches.",
+        "audio": "/audio/fr/noel-23/bois-0-c16fc805.mp3"
+      }
+    ],
+    "paille": [
+      {
+        "who": "narrator",
+        "text": "De la paille bien douce. Le Roi des rois n'a pas eu de lit doré : il a dormi dans la paille.",
+        "audio": "/audio/fr/noel-23/paille-0-5b99e8f2.mp3"
+      }
+    ],
+    "lanterne": [
+      {
+        "who": "narrator",
+        "text": "Une lanterne ! Jésus est venu comme une lumière dans la nuit.",
+        "audio": "/audio/fr/noel-23/lanterne-0-d04f56ba.mp3"
+      }
+    ],
+    "retour": [
+      {
+        "who": "gardien",
+        "text": "Du bois, de la paille, une lanterne : tu as tout trouvé ! Au travail.",
+        "audio": "/audio/fr/noel-23/retour-0-4e06308a.mp3"
+      }
+    ],
+    "construire": [
+      {
+        "who": "narrator",
+        "text": "Ezra plante les poteaux, tu étales la paille, et la lanterne s'allume. La crèche de Zion est debout !",
+        "fx": "glow",
+        "audio": "/audio/fr/noel-23/construire-0-bf59df46.mp3"
+      },
+      {
+        "who": "creche_marie",
+        "text": "Je ne comprenais pas tout. J'avais même un peu peur. Mais j'ai dit oui à Dieu, et il ne m'a jamais laissée seule.",
+        "audio": "/audio/fr/noel-23/construire-1-4a04ee5b.mp3"
+      }
+    ],
+    "demain": [
+      {
+        "who": "gardien",
+        "text": "Ton oui est un beau cadeau, petit veilleur. Jésus le garde précieusement.",
+        "audio": "/audio/fr/noel-23/demain-0-6e866423.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Demain, Marie et Joseph arrivent à Bethléem, et personne n'a de place pour eux. Reviens demain : ils auront besoin de toi !",
+        "audio": "/audio/fr/noel-23/demain-1-fc3fcfc9.mp3"
+      }
+    ]
+  },
+  "scrolls": {
+    "histoire": {
+      "title": "Marie et l'ange",
+      "reference": "Luc 1, versets 26 à 38",
+      "panels": [
+        {
+          "icon": "ill:marie-maison",
+          "text": "À Nazareth, un petit village, vivait une jeune fille qui s'appelait Marie. Elle allait bientôt se marier avec Joseph, le charpentier.",
+          "audio": "/audio/fr/noel-23/scroll-histoire-0-a97e8ace.mp3"
+        },
+        {
+          "icon": "ill:marie-ange",
+          "text": "Un jour, l'ange Gabriel entra chez elle : « Je te salue, toi que Dieu a choisie ! Le Seigneur est avec toi. » Marie fut toute troublée.",
+          "audio": "/audio/fr/noel-23/scroll-histoire-1-f18a7977.mp3"
+        },
+        {
+          "icon": "ill:marie-annonce",
+          "text": "« N'aie pas peur, dit l'ange. Tu vas avoir un fils, et tu l'appelleras Jésus. On l'appellera le Fils de Dieu, et son règne n'aura pas de fin. »",
+          "audio": "/audio/fr/noel-23/scroll-histoire-2-c6a6c4a4.mp3"
+        },
+        {
+          "icon": "ill:marie-question",
+          "text": "« Comment est-ce possible ? » demanda Marie. L'ange répondit : « L'Esprit de Dieu viendra sur toi. Rien n'est impossible à Dieu. »",
+          "audio": "/audio/fr/noel-23/scroll-histoire-3-e91cdc3c.mp3"
+        },
+        {
+          "icon": "ill:marie-oui",
+          "text": "Marie ne comprenait pas tout. Mais elle fit confiance à Dieu, et elle répondit : « Je suis la servante du Seigneur. Que tout se passe comme tu l'as dit. »",
+          "audio": "/audio/fr/noel-23/scroll-histoire-4-3a90fbea.mp3"
+        }
+      ]
+    }
+  },
+  "riddles": {
+    "lieu_charrette": {
+      "clue": "J'ai deux roues, mais je ne roule pas toute seule. Je me repose tout près de la grande porte.",
+      "hint": "C'est une charrette. Elle est tout en bas, près de la porte de la ville.",
+      "icon": "pic:bois"
+    },
+    "lieu_enclos": {
+      "clue": "Chez moi, on dit « bêê » toute la journée. Mamie Ruth m'a entouré d'une barrière.",
+      "hint": "C'est l'enclos des moutons, à droite de la ville.",
+      "icon": "pic:paille"
+    },
+    "lieu_puits": {
+      "clue": "Je suis rond et profond, et je garde l'eau bien fraîche. On vient me voir avec une cruche.",
+      "hint": "C'est le puits, en haut à droite de la fontaine.",
+      "icon": "pic:lanterne"
+    }
+  },
+  "quizzes": {
+    "oui": [
+      {
+        "question": "Qu'est-ce que l'ange annonce à Marie ?",
+        "choices": [
+          {
+            "icon": "pic:creche",
+            "text": "Elle aura un fils, Jésus"
+          },
+          {
+            "icon": "pic:couronne",
+            "text": "Elle deviendra reine"
+          },
+          {
+            "icon": "pic:chemin",
+            "text": "Elle partira en voyage"
+          }
+        ],
+        "hint": "L'ange a parlé d'un enfant.",
+        "praise": "Oui ! Elle aura un fils, et ce fils, c'est Jésus, le Sauveur."
+      },
+      {
+        "question": "Marie ne comprend pas tout. Que fait-elle ?",
+        "choices": [
+          {
+            "icon": "pic:coeur",
+            "text": "Elle fait confiance à Dieu"
+          },
+          {
+            "icon": "pic:fuite",
+            "text": "Elle s'enfuit"
+          },
+          {
+            "icon": "pic:colere",
+            "text": "Elle se met en colère"
+          }
+        ],
+        "hint": "Rappelle-toi sa réponse : « Je suis la servante du Seigneur. »",
+        "praise": "Exactement. On n'a pas besoin de tout comprendre pour faire confiance à Dieu."
+      },
+      {
+        "question": "Maman te demande de l'aide pendant que tu joues. Comment dire oui, comme Marie ?",
+        "choices": [
+          {
+            "icon": "pic:mains",
+            "text": "« Me voici, j'arrive ! »"
+          },
+          {
+            "icon": "pic:silence",
+            "text": "Je fais semblant de ne pas entendre"
+          },
+          {
+            "icon": "pic:temps",
+            "text": "« Plus tard… », et j'oublie"
+          }
+        ],
+        "hint": "Marie a répondu tout de suite, de tout son cœur.",
+        "praise": "Oui ! Dire oui à Dieu, ça commence souvent par un petit oui à la maison."
+      }
+    ]
+  },
+  "prayers": {
+    "oui": {
+      "intro": "Avant de partir, prenons un moment avec Jésus. Allume la bougie.",
+      "lines": [
+        "Jésus, me voici devant toi.",
+        "Marie a dit oui à Dieu. Moi aussi, je veux te dire oui.",
+        "Quand j'ai peur, aide-moi à te faire confiance.",
+        "Quand c'est difficile, aide-moi à dire oui quand même.",
+        "Apprends-moi ce que veut dire naître de nouveau.",
+        "Me voici, Seigneur. Je t'écoute."
+      ],
+      "ask": "Quel oui veux-tu donner à Jésus aujourd'hui ?",
+      "gifts": [
+        {
+          "icon": "pic:famille",
+          "text": "Oui, j'écoute mes parents"
+        },
+        {
+          "icon": "pic:bouche",
+          "text": "Oui, je dis la vérité"
+        },
+        {
+          "icon": "pic:mains",
+          "text": "Oui, j'aide quelqu'un"
+        },
+        {
+          "icon": "pic:priere",
+          "text": "Oui, je prie chaque jour"
+        }
+      ]
+    }
+  },
+  "idle": {
+    "passant": [
+      {
+        "who": "passant",
+        "text": "Quelle belle nuit ! Toutes ces lanternes, on dirait des étoiles.",
+        "audio": "/audio/fr/idle/b8d00e2b.mp3"
+      }
+    ]
+  },
+  "ending": {
+    "message": "Dieu ne me demande pas de tout comprendre. Il me demande de lui faire confiance. Comme Marie, je peux lui dire : « Me voici. »",
+    "reflection": "Est-ce que Dieu me demande quelque chose en ce moment ? Qu'est-ce qui m'aide à lui dire oui ?"
+  },
+  "life": {
+    "bibleRef": "Luc 1, versets 26 à 38",
+    "bibleQuery": "Luc 1:26-38",
+    "bibleWhere": "Luc est le troisième livre du Nouveau Testament, après Matthieu et Marc. Cherche le chapitre 1, puis le verset 26.",
+    "bibleQuestion": "Comment s'appelle l'ange qui parle à Marie ? Et quelle est la dernière phrase de Marie ?",
+    "challenge": "Aujourd'hui, la première fois qu'on me demande un service, je réponds : « Oui, me voici ! », sans attendre.",
+    "followup": "Alors, à qui as-tu dit : « Oui, me voici » ?",
+    "verse": "Car rien n'est impossible à Dieu.",
+    "verseRef": "Luc 1.37",
+    "family": [
+      "Pour les petits : qui est venu parler à Marie ?",
+      "Pour les grands : pourquoi était-ce difficile, pour Marie, de dire oui ?",
+      "Pour tous : quand avons-nous dit oui à Dieu, même si c'était difficile ?"
+    ],
+    "activity": "Chacun trace le contour de sa main sur une feuille, et écrit dedans un oui qu'il donne à Dieu. Collez toutes les mains en rond : voilà une couronne de oui !",
+    "prayer": "Jésus, me voici devant toi. Marie a dit oui à Dieu. Moi aussi, je veux te dire oui. Quand j'ai peur, aide-moi à te faire confiance. Quand c'est difficile, aide-moi à dire oui quand même. Me voici, Seigneur. Je t'écoute. Amen."
+  }
+}

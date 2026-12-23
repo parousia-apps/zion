@@ -1,0 +1,233 @@
+{
+  "id": "noel-24",
+  "day": "12-24",
+  "order": 11,
+  "icon": "ill:beth-etable",
+  "traitIcon": "ill:trait-humilite",
+  "color": "#c8102e",
+  "chapters": [
+    {
+      "world": "zion",
+      "creche": 2,
+      "env": {
+        "sky": [
+          "#0a0f3c",
+          "#26348c"
+        ],
+        "ground": "#3f6e3a",
+        "night": true
+      },
+      "entities": [
+        {
+          "id": "creche_marie",
+          "model": "person",
+          "pos": [
+            -1.3,
+            21.6
+          ],
+          "rot": 180,
+          "wander": 0,
+          "look": {
+            "base": "woman",
+            "tunic": "#2b6fe0",
+            "accent": "#ffffff",
+            "scarf": "#ffffff",
+            "skin": "#a8693a",
+            "hair": "#2b1a10",
+            "height": 0.94
+          }
+        },
+        {
+          "id": "creche_joseph",
+          "model": "person",
+          "pos": [
+            0.7,
+            21.2
+          ],
+          "rot": 180,
+          "wander": 0,
+          "look": {
+            "base": "man",
+            "tunic": "#a0522d",
+            "accent": "#f2c14e",
+            "beard": "#3e2410",
+            "hair": "#3e2410",
+            "skin": "#8d5524",
+            "staff": true
+          }
+        },
+        {
+          "id": "creche_ane",
+          "model": "donkey",
+          "pos": [
+            -2.9,
+            22.2
+          ],
+          "rot": 170
+        },
+        {
+          "id": "porte_bleue",
+          "model": "spot",
+          "pos": [
+            -7.1,
+            17.1
+          ],
+          "reach": 2.2
+        },
+        {
+          "id": "porte_orange",
+          "model": "spot",
+          "pos": [
+            8.9,
+            16.6
+          ],
+          "reach": 2.2
+        },
+        {
+          "id": "porte_violette",
+          "model": "spot",
+          "pos": [
+            18.9,
+            -7
+          ],
+          "reach": 2.2
+        },
+        {
+          "id": "porte_rouge",
+          "model": "spot",
+          "pos": [
+            5.3,
+            -18.5
+          ],
+          "reach": 2.2
+        },
+        {
+          "id": "porte_rose",
+          "model": "spot",
+          "pos": [
+            -18.9,
+            -1
+          ],
+          "reach": 2.2
+        },
+        {
+          "id": "porte_verte",
+          "model": "spot",
+          "pos": [
+            -16.9,
+            11
+          ],
+          "reach": 2.2
+        }
+      ],
+      "steps": [
+        {
+          "id": "bonjour",
+          "type": "talk",
+          "target": "gardien",
+          "dialog": "intro"
+        },
+        {
+          "id": "voyage",
+          "type": "scroll",
+          "scroll": "voyage"
+        },
+        {
+          "id": "accueil",
+          "type": "talk",
+          "target": "creche_joseph",
+          "dialog": "accueil"
+        },
+        {
+          "id": "portes",
+          "type": "search",
+          "finds": [
+            "porte_bleue",
+            "porte_orange",
+            "porte_violette"
+          ],
+          "spots": [
+            "porte_bleue",
+            "porte_orange",
+            "porte_violette",
+            "porte_rouge",
+            "porte_rose",
+            "porte_verte"
+          ],
+          "follow": [
+            "creche_marie",
+            "creche_joseph",
+            "creche_ane"
+          ],
+          "foundDialogs": {
+            "porte_bleue": "porte_bleue",
+            "porte_orange": "porte_orange",
+            "porte_violette": "porte_violette"
+          }
+        },
+        {
+          "id": "conduire",
+          "type": "reach",
+          "zone": "creche",
+          "dialog": "arrivee"
+        },
+        {
+          "id": "naissance",
+          "type": "scene",
+          "show": [
+            "creche_bebe"
+          ],
+          "moves": [
+            {
+              "id": "creche_marie",
+              "to": [
+                8.9,
+                6.9
+              ]
+            },
+            {
+              "id": "creche_joseph",
+              "to": [
+                11.2,
+                6.9
+              ]
+            },
+            {
+              "id": "creche_ane",
+              "to": [
+                8.4,
+                4.9
+              ]
+            }
+          ],
+          "dialog": "naissance"
+        },
+        {
+          "id": "raconte",
+          "type": "order",
+          "game": "naissance",
+          "startDialog": "raconte"
+        },
+        {
+          "id": "trait",
+          "type": "trait"
+        },
+        {
+          "id": "approche",
+          "type": "reach",
+          "zone": "creche"
+        },
+        {
+          "id": "priere",
+          "type": "pray",
+          "game": "place"
+        },
+        {
+          "id": "demain",
+          "type": "scene",
+          "dialog": "demain"
+        }
+      ]
+    }
+  ]
+}

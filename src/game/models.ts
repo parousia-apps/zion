@@ -5,6 +5,7 @@ import * as B from './buildings';
 import { baseFor, createCharacter, type Character } from './characters';
 import { buildProcedural, glow, mat, wheelchair } from './procedural';
 import { halo } from './atmosphere';
+import * as N from './noel';
 
 export { glow, mat };
 
@@ -105,6 +106,7 @@ export function assetsFor(kind: ModelKind, o: BuildOptions = {}): string[] {
   if (kind === 'pen') return ['fence'];
   if (kind === 'harp') return ['rocks'];
   if (kind === 'statue') return ['man'];
+  if (kind === 'angel') return ['woman'];
   return ASSETS[kind] ?? [];
 }
 
@@ -187,6 +189,21 @@ export function buildModel(kind: ModelKind, o: BuildOptions = {}): Built {
     case 'cloudpuff': return solidsFrom(B.cloudPuff(seed));
     case 'star': return { obj: amaniStar() };
     case 'noelstar': return { obj: noelStar() };
+    case 'stable': return solidsFrom(N.stable());
+    case 'manger': return solidsFrom(N.manger());
+    case 'garlands': return solidsFrom(N.garlands());
+    case 'doves': return { obj: N.doves() };
+    case 'candles': return { obj: N.candles() };
+    case 'basket': return { obj: N.basket() };
+    case 'jug': return { obj: N.jug() };
+    case 'lantern': return { obj: N.handLantern() };
+    case 'blanket': return { obj: N.blanket(o.color) };
+    case 'memorial': return solidsFrom(N.memorial());
+    case 'spot': return { obj: N.spot() };
+    case 'angel': {
+      const { obj, character: c } = N.angel();
+      return { obj, anim: c ? { mixer: c.mixer, idle: c.actions.idle, current: 'idle', character: c } : undefined };
+    }
     case 'orb': return { obj: skyOrb() };
     case 'statue': {
       // La statue de Môté : un personnage figé, tout en pierre, trois fois plus grand.
@@ -290,7 +307,7 @@ function amaniStar(): THREE.Group {
 }
 
 let noelTex: THREE.CanvasTexture | null = null;
-/** L'étoile de Noël : huit branches, la branche du bas allongée, au-dessus de la fontaine. */
+/** L'étoile de Noël : huit branches, la branche du bas allongée. */
 function noelStar(): THREE.Group {
   if (!noelTex) {
     const c = document.createElement('canvas');
@@ -319,11 +336,11 @@ function noelStar(): THREE.Group {
   }
   const g = new THREE.Group();
   const star = new THREE.Sprite(new THREE.SpriteMaterial({ map: noelTex, transparent: true, depthWrite: false, fog: false }));
-  star.scale.setScalar(4.4);
-  star.position.y = 3.6;
+  star.scale.setScalar(3);
+  star.position.y = 3.7;
   star.name = 'star';
-  const light = halo('#ffe28a', 10, 0.75);
-  light.position.y = 3.4;
+  const light = halo('#ffe28a', 7, 0.75);
+  light.position.y = 3.7;
   g.add(light, star);
   return g;
 }
@@ -379,6 +396,7 @@ export function markerHeight(kind: ModelKind, look?: PersonLook): number {
     case 'harp': return 2;
     case 'star': return 5.4;
     case 'orb': return 6.6;
+    case 'spot': return 3.4;
     default: return 1.8;
   }
 }

@@ -1,5 +1,6 @@
 import { t, typo } from '../core/i18n';
 import { $, announce } from './dom';
+import { renderIcon } from './illustrations';
 
 /**
  * Affichage tête haute pendant le jeu : objectif, compteur, bouton d'action,
@@ -7,6 +8,7 @@ import { $, announce } from './dom';
  */
 export class Hud {
   private readonly objective = $('objective');
+  private readonly objectiveLabel = $('objective-label');
   private readonly objectiveText = $('objective-text');
   private readonly counter = $('counter');
   private readonly action = $<HTMLButtonElement>('btn-action');
@@ -16,11 +18,12 @@ export class Hud {
   private actionLabel = '';
   captionsOn = true;
 
-  setObjective(text: string | null): void {
+  setObjective(text: string | null, label = t('hud.objective')): void {
     if (!text) {
       this.objective.hidden = true;
       return;
     }
+    this.objectiveLabel.textContent = label;
     this.objective.hidden = false;
     this.objectiveText.textContent = typo(text);
     this.objective.classList.remove('changed');
@@ -75,6 +78,10 @@ export class Hud {
     announce(text);
   }
 
+  hideToast(): void {
+    this.toastEl.classList.remove('show');
+  }
+
   setSouvenir(label: string | null): void {
     $('souvenir-frame').hidden = !label;
     const el = $('souvenir-label');
@@ -86,6 +93,31 @@ export class Hud {
     const btn = $('btn-guide');
     btn.setAttribute('aria-pressed', String(on));
     $('guide-label').textContent = on ? t('hud.stopGuide') : t('hud.guide');
+  }
+
+  nudgeGuide(): void {
+    const btn = $('btn-guide');
+    btn.classList.remove('nudge');
+    void btn.offsetWidth;
+    btn.classList.add('nudge');
+    window.setTimeout(() => btn.classList.remove('nudge'), 6000);
+  }
+
+  setHeat(level: number | null): void {
+    const box = $('heat');
+    box.hidden = level === null;
+    if (level === null || box.dataset.level === String(level)) return;
+    box.dataset.level = String(level);
+    $('heat-label').textContent = t(`search.heat${level}`);
+  }
+
+  reward(icon: string): void {
+    const box = $('reward');
+    box.innerHTML = renderIcon(icon);
+    box.classList.remove('show');
+    void box.offsetWidth;
+    box.classList.add('show');
+    window.setTimeout(() => box.classList.remove('show'), 2200);
   }
 
   /** Barre de chargement des modèles 3D (cachée quand tout est prêt). */
@@ -104,5 +136,7 @@ export class Hud {
     this.captions.innerHTML = '';
     this.setSouvenir(null);
     this.setGuiding(false);
+    this.setHeat(null);
+    $('reward').classList.remove('show');
   }
 }

@@ -1,8 +1,20 @@
 {
   "_aide": "Réglages des voix Kokoro. Une « voix » = un mélange de voix Kokoro (poids), une vitesse et une hauteur (pitch < 1 = plus grave, > 1 = plus aigu). Après un changement : npm run voices.",
   "prononciation": {
-    "fr": { "ERO": "Éro" },
-    "en": { "ERO": "Eh-ro" }
+    "fr": {
+      "ERO": "Éro", "1er janvier": "premier janvier",
+      "Ezra": "Èzra", "Esther": "Estère", "Joab": "Joabe", "Nazareth": "Nazarète", "Ruth": "Rute", "Tabitha": "Tabita",
+      "Jéricho": "Jérico", "Maya": "Maïa", "Rebecca": "Rébecca",
+      "d'aujourd'hui": "d'aujourdui", "qu'aujourd'hui": "qu'aujourdui", "dos": "dô", "rythme": "ritme",
+      "Allons-y": "Allon-zi", "vient-il": "vien-til", "joues": "joue", "jouent": "joue", "roues": "roue",
+      "dépenses plus": "dépenses pluss", "en plus à table": "en pluss à table", "plus d'aide": "pluss d'aide"
+    },
+    "en": {
+      "ERO": "Eh-ro", "January 1": "January first", "Bethlehem lives": "Bethlehem livz",
+      "December 23": "December twenty-third", "December 24": "December twenty-fourth", "December 25": "December twenty-fifth",
+      "December 26": "December twenty-sixth", "December 27": "December twenty-seventh", "December 28": "December twenty-eighth",
+      "December 29": "December twenty-ninth", "December 30": "December thirtieth", "December 31": "December thirty-first"
+    }
   },
   "voix": {
     "fr": {
@@ -61,6 +73,27 @@
     "moqueur1": "garcon",
     "joel": "garcon",
     "maya": "fille",
-    "kofi": "garcon"
+    "kofi": "garcon",
+    "marchande": "femme",
+    "passant": "homme",
+    "creche_marie": "femme",
+    "creche_joseph": "homme",
+    "creche_berger_a": "homme",
+    "creche_berger_b": "garcon",
+    "creche_mage_or": "vieil_homme",
+    "creche_mage_encens": "homme",
+    "creche_mage_myrrhe": "homme",
+    "aubergiste_a": "homme",
+    "aubergiste_b": "femme",
+    "aubergiste_c": "homme",
+    "esther": "vieille_femme",
+    "lydie": "vieille_femme",
+    "tobie": "vieil_homme",
+    "hanna": "femme",
+    "simon": "homme",
+    "voyageur": "homme",
+    "eliab": "homme",
+    "presse1": "homme",
+    "presse2": "homme"
   }
 }

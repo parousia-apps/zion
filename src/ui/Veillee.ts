@@ -16,7 +16,7 @@ import { $, announce, esc } from './dom';
  */
 
 /** Couleurs des joueurs (le bâton de parole prend la couleur de celui qui parle). */
-const COLORS = ['#e53935', '#1e88e5', '#43a047', '#f2b705', '#8e24aa', '#fb8c00', '#00acc1', '#d81b60'];
+const COLORS = ['#d32f2f', '#1668c1', '#2e7d32', '#946200', '#8e24aa', '#b84a00', '#00747f', '#d81b60'];
 
 type Step = 'count' | 'question' | 'activity' | 'prayer' | 'challenge' | 'end';
 
@@ -45,7 +45,7 @@ export class Veillee {
     this.speaker = 0;
     this.amens.clear();
     this.opener = document.activeElement as HTMLElement | null;
-    $('veillee-title').textContent = `${t('veillee.heading')} · ${questText(questId).title}`;
+    $('veillee-title').textContent = typo(`${t('veillee.heading')} : ${questText(questId).title}`);
     this.root.hidden = false;
     this.render();
   }

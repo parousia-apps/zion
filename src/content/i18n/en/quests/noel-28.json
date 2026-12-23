@@ -1,0 +1,400 @@
+{
+  "title": "Born anew",
+  "summary": "At Christmas, we remember the birth of Jesus. One night, he told Nicodemus about another birth: the one he wants to give you today.",
+  "reference": "John 3, verses 1 to 16",
+  "daily": {
+    "learn": "Today, I learn that Jesus gives me a new life.",
+    "gift": "my life",
+    "tease": "A very learned man comes to see Jesus in the middle of the night. What is his question?",
+    "card": "Being born anew means believing in Jesus and giving him your life. He forgives, and he gives a brand new heart. Do you want to say yes to him?"
+  },
+  "trait": {
+    "name": "New life",
+    "description": "With Jesus, we can be born anew: he forgives everything and gives us a new heart, for a brand new life.",
+    "jesus": "Jesus came so that we could be born anew. He told Nicodemus: \"God so loved the world that he gave his only Son.\"",
+    "jesusRef": "John 3:16"
+  },
+  "names": {
+    "joel": "Joel",
+    "maya": "Maya",
+    "kofi": "Kofi"
+  },
+  "verbs": {
+    "creche_lanterne": "Light the lantern"
+  },
+  "objectives": {
+    "intro": "Go and see Ezra, the Keeper, near the stable.",
+    "lanterns": "Find Joel, Maya and Kofi, and bring them to the stable.",
+    "light": "Light the great lantern, near the stable.",
+    "debrief": "Go back to Ezra, near the stable.",
+    "approche": "Come close to the stable to pray."
+  },
+  "dialogs": {
+    "intro": [
+      {
+        "who": "gardien",
+        "text": "Good evening, little watcher! Look how Zion shines tonight: it's Christmas time.",
+        "audio": "/audio/en/noel-28/intro-0-d4bba65e.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "At Christmas, we remember the birth of Jesus. He came as a tiny baby, in a manger, because God loves us.",
+        "audio": "/audio/en/noel-28/intro-1-3f4f4ebb.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Since the start of our ten days, I have been telling you about being born anew. Tonight, you will understand.",
+        "audio": "/audio/en/noel-28/intro-2-e3294b2c.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "And Jesus spoke about another birth, a new birth. Listen to what he told a man who came to see him in the middle of the night.",
+        "audio": "/audio/en/noel-28/intro-3-fd37cf0c.mp3"
+      }
+    ],
+    "plan": [
+      {
+        "who": "gardien",
+        "text": "Soon, a new year will begin. Tonight, the watchers want to give it to Jesus.",
+        "audio": "/audio/en/noel-28/plan-0-ad43d444.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Joel, Maya and Kofi are walking around the city with their lanterns. Go and find them, and bring them to the stable.",
+        "audio": "/audio/en/noel-28/plan-1-0fc62186.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Listen carefully, I will only say it once: Joel is tasting the grapes on the vine. Maya went to see the well. Kofi is reading his Bible under a palm tree.",
+        "audio": "/audio/en/noel-28/plan-2-7fe22086.mp3"
+      }
+    ],
+    "joel": [
+      {
+        "who": "joel",
+        "text": "You came to get me to pray? Great!",
+        "audio": "/audio/en/noel-28/joel-0-3d3c8795.mp3"
+      },
+      {
+        "who": "joel",
+        "text": "You know, this year I often got angry. I want to give my anger to Jesus, and learn to forgive.",
+        "audio": "/audio/en/noel-28/joel-1-36f6b3bf.mp3"
+      }
+    ],
+    "maya": [
+      {
+        "who": "maya",
+        "text": "Oh, there you are! I was a bit scared alone in the dark.",
+        "audio": "/audio/en/noel-28/maya-0-ce603722.mp3"
+      },
+      {
+        "who": "maya",
+        "text": "I want to give my fears to Jesus. With him, I don't need to be afraid of the night, or of the new year!",
+        "audio": "/audio/en/noel-28/maya-1-30e36753.mp3"
+      }
+    ],
+    "kofi": [
+      {
+        "who": "kofi",
+        "text": "I was waiting for you! I even brought my Bible.",
+        "audio": "/audio/en/noel-28/kofi-0-8dbc1326.mp3"
+      },
+      {
+        "who": "kofi",
+        "text": "I want to give my days to Jesus: talk to him every morning, and read my Bible with him.",
+        "audio": "/audio/en/noel-28/kofi-1-c4c6ddb5.mp3"
+      }
+    ],
+    "together": [
+      {
+        "who": "narrator",
+        "text": "The three children are together in front of the stable, lanterns in hand.",
+        "audio": "/audio/en/noel-28/together-0-aa9a53a5.mp3"
+      },
+      {
+        "who": "kofi",
+        "text": "Come on, let's light the great lantern together!",
+        "audio": "/audio/en/noel-28/together-1-d7a17d51.mp3"
+      }
+    ],
+    "light": [
+      {
+        "who": "narrator",
+        "text": "You light the great lantern. Its light fills the whole stable.",
+        "fx": "glow",
+        "audio": "/audio/en/noel-28/light-0-a5d8585a.mp3"
+      },
+      {
+        "who": "maya",
+        "text": "Shall we pray together?",
+        "audio": "/audio/en/noel-28/light-1-dbb25ec4.mp3"
+      },
+      {
+        "who": "joel",
+        "text": "Jesus, thank you for coming for us. I give you the end of my year, the good things and the hard things.",
+        "audio": "/audio/en/noel-28/light-2-9b83e2f9.mp3"
+      },
+      {
+        "who": "kofi",
+        "text": "And I give you my new year, every day, from the first to the last. Amen!",
+        "audio": "/audio/en/noel-28/light-3-a4c5a4de.mp3"
+      }
+    ],
+    "verset": [
+      {
+        "who": "kofi",
+        "text": "Look at what Jesus told Nicodemus that night. It's my favorite verse! Will you help me put it back in order?",
+        "audio": "/audio/en/noel-28/verset-0-e7cf0294.mp3"
+      }
+    ],
+    "debrief": [
+      {
+        "who": "gardien",
+        "text": "What a beautiful light! Did you understand what Jesus told Nicodemus?",
+        "audio": "/audio/en/noel-28/debrief-0-e4e54998.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Being born anew doesn't mean becoming a baby again. It means telling Jesus: \"I believe in you, I give you my life.\" Then he forgives us, and his Spirit gives us a brand new heart.",
+        "audio": "/audio/en/noel-28/debrief-1-c06689a8.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "You can tell him too, in your own words, tonight or whenever you like. And you can talk about it with your parents, or with someone from your church.",
+        "audio": "/audio/en/noel-28/debrief-2-3fd11f23.mp3"
+      }
+    ],
+    "demain": [
+      {
+        "who": "gardien",
+        "text": "God has seen your heart, little watcher. Every day with him is a fresh start.",
+        "audio": "/audio/en/noel-28/demain-0-8c775313.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "If you gave your life to Jesus tonight, tell someone you love who prays with you. It is a great joy!",
+        "audio": "/audio/en/noel-28/demain-1-b8433cbf.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Tomorrow, Jesus teaches us to pray. Come back tomorrow: three pieces of his prayer have been lost in the city!",
+        "audio": "/audio/en/noel-28/demain-2-a5e806ca.mp3"
+      }
+    ]
+  },
+  "scrolls": {
+    "story": {
+      "title": "Nicodemus and the new birth",
+      "reference": "John 3, verses 1 to 16",
+      "panels": [
+        {
+          "icon": "ill:nico-nuit",
+          "text": "In Jerusalem lived Nicodemus, a highly respected leader who knew God's law by heart. One night, without anyone knowing, he went to see Jesus.",
+          "audio": "/audio/en/noel-28/scroll-story-0-d4a1f474.mp3"
+        },
+        {
+          "icon": "ill:nico-rencontre",
+          "text": "\"Teacher,\" he said, \"we know that God has sent you.\" Jesus answered: \"Unless someone is born anew, he cannot see the Kingdom of God.\"",
+          "audio": "/audio/en/noel-28/scroll-story-1-15c5de6f.mp3"
+        },
+        {
+          "icon": "ill:nico-question",
+          "text": "Nicodemus didn't understand: \"How can a man who is already old be born? He can't become a baby again!\"",
+          "audio": "/audio/en/noel-28/scroll-story-2-c2172abb.mp3"
+        },
+        {
+          "icon": "ill:nico-vent",
+          "text": "Jesus explained: \"You must be born of God's Spirit. It's like the wind: you can't see it, but you hear it, and you see what it does.\"",
+          "audio": "/audio/en/noel-28/scroll-story-3-e45ab07d.mp3"
+        },
+        {
+          "icon": "ill:nico-amour",
+          "text": "Then Jesus said: \"God so loved the world that he gave his only Son, so that everyone who believes in him will not die, but have eternal life.\"",
+          "audio": "/audio/en/noel-28/scroll-story-4-4b70ddb1.mp3"
+        },
+        {
+          "icon": "ill:nico-parfum",
+          "text": "The story of Nicodemus doesn't end there. Later, he defended Jesus before the other leaders. And when Jesus died, he came to care for his body, with precious perfumes. With Jesus, we can always begin a new life.",
+          "audio": "/audio/en/noel-28/scroll-story-5-67ef85b1.mp3"
+        }
+      ]
+    }
+  },
+  "riddles": {
+    "lanterns": {
+      "clue": "Joel, Maya and Kofi are in the city.",
+      "hint": "Joel is at the vine, at the bottom left. Maya is near the well. Kofi is under a palm tree, at the top right."
+    }
+  },
+  "quizzes": {
+    "nicodeme": [
+      {
+        "question": "When does Nicodemus come to see Jesus?",
+        "choices": [
+          {
+            "icon": "pic:nuit",
+            "text": "In the middle of the night"
+          },
+          {
+            "icon": "pic:soleil",
+            "text": "In the morning"
+          },
+          {
+            "icon": "pic:pain",
+            "text": "At mealtime"
+          }
+        ],
+        "hint": "He didn't want everyone to know.",
+        "praise": "Yes, in secret! And Jesus welcomed him. We can come to him at any hour."
+      },
+      {
+        "question": "What does \"born anew\" mean?",
+        "choices": [
+          {
+            "icon": "pic:coeur",
+            "text": "Receiving a new heart from God"
+          },
+          {
+            "icon": "pic:creche",
+            "text": "Becoming a baby again"
+          },
+          {
+            "icon": "pic:gateau",
+            "text": "Celebrating a birthday"
+          }
+        ],
+        "hint": "It is God's Spirit who does it, in our hearts.",
+        "praise": "Yes! We don't become little again: it is our heart that becomes brand new."
+      },
+      {
+        "question": "What does Jesus compare God's Spirit to?",
+        "choices": [
+          {
+            "icon": "pic:vent",
+            "text": "The wind"
+          },
+          {
+            "icon": "pic:pierre",
+            "text": "A stone"
+          },
+          {
+            "icon": "pic:etoile",
+            "text": "A star"
+          }
+        ],
+        "hint": "We can't see it, but we hear it.",
+        "praise": "Exactly. We don't see God's Spirit, but we see what he changes in us."
+      }
+    ]
+  },
+  "orders": {
+    "verset": {
+      "question": "Put Kofi's verse back in order",
+      "hint": "It begins with God's love, and it ends with eternal life.",
+      "items": [
+        {
+          "icon": "pic:monde",
+          "text": "For God so loved the world,"
+        },
+        {
+          "icon": "pic:creche",
+          "text": "that he gave his one and only Son,"
+        },
+        {
+          "icon": "pic:coeur",
+          "text": "that whoever believes in him"
+        },
+        {
+          "icon": "pic:mains",
+          "text": "should not perish,"
+        },
+        {
+          "icon": "pic:soleil",
+          "text": "but have eternal life."
+        }
+      ]
+    }
+  },
+  "prayers": {
+    "vie": {
+      "intro": "Jesus is listening to you, as he listened to Nicodemus. Light the candle.",
+      "lines": [
+        "Jesus, thank you for coming for me.",
+        "I believe in you, and I give you my life.",
+        "I give you the end of this year, the good things and the hard things.",
+        "And I give you my new year, every day.",
+        "Give me a brand new heart."
+      ],
+      "ask": "What do you want to give Jesus tonight?",
+      "gifts": [
+        {
+          "icon": "pic:coeur",
+          "text": "My whole life"
+        },
+        {
+          "icon": "pic:pardon",
+          "text": "My wrongs, so that he forgives them"
+        },
+        {
+          "icon": "pic:chemin",
+          "text": "My choices"
+        },
+        {
+          "icon": "pic:soleil",
+          "text": "My days"
+        }
+      ]
+    }
+  },
+  "idle": {
+    "passant": [
+      {
+        "who": "passant",
+        "text": "It is late, but tonight nobody feels like sleeping.",
+        "audio": "/audio/en/idle/246e8bf4.mp3"
+      }
+    ],
+    "joel": [
+      {
+        "who": "joel",
+        "text": "I'm following you! Are we going to the stable?",
+        "audio": "/audio/en/idle/172854ad.mp3"
+      }
+    ],
+    "maya": [
+      {
+        "who": "maya",
+        "text": "With my lantern, I can see the way.",
+        "audio": "/audio/en/idle/df2055f5.mp3"
+      }
+    ],
+    "kofi": [
+      {
+        "who": "kofi",
+        "text": "Look at all the lights in the city!",
+        "audio": "/audio/en/idle/33559722.mp3"
+      }
+    ]
+  },
+  "ending": {
+    "message": "When I give my life to Jesus, he gives me a new heart, and every day becomes a new beginning with him.",
+    "reflection": "What would I like to leave behind as this year ends? And what would I like to live with Jesus in the new year?"
+  },
+  "life": {
+    "bibleRef": "John 3, verses 1 to 16",
+    "bibleQuery": "John 3:1-16",
+    "bibleWhere": "John is the fourth book of the New Testament, after Matthew, Mark and Luke. Find chapter 3. The rest of Nicodemus' story is in chapter 7, verse 50, and in chapter 19, verse 39.",
+    "bibleQuestion": "When did Nicodemus come to see Jesus? And what did Jesus tell him about God's love?",
+    "challenge": "Until January 1st, every morning when I wake up, I tell Jesus: \"I give you this day.\"",
+    "followup": "So, did you give your days to Jesus?",
+    "verse": "Therefore if anyone is in Christ, he is a new creation. The old things have passed away. Behold, all things have become new.",
+    "verseRef": "2 Corinthians 5:17",
+    "family": [
+      "For little ones: at what time of day did Nicodemus go to see Jesus?",
+      "For older ones: what does \"born anew\" mean? Why did Nicodemus find it hard to understand?",
+      "For everyone: what would we like to give Jesus for the new year, each of us and as a family?"
+    ],
+    "activity": "Everyone writes or draws on a piece of paper what they want to give Jesus for the new year. Put all the papers in a box, pray together, and open the box again next Christmas.",
+    "prayer": "Jesus, thank you for coming for me. I believe in you, and I give you my life. I give you the end of this year, the good things and the hard things. And I give you my new year, every day. Give me a brand new heart. Amen."
+  }
+}

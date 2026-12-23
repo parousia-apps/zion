@@ -6,7 +6,7 @@
     "name": "La compassion",
     "description": "Avoir de la compassion, c'est voir la peine de quelqu'un, la sentir dans son cœur, et s'arrêter pour l'aider.",
     "jesus": "Quand Jésus voyait des personnes malades, seules ou tristes, il était ému de compassion. Il s'arrêtait, les touchait, les guérissait. Personne n'était trop petit ou trop différent pour lui.",
-    "jesusRef": "Matthieu 9.36 · Marc 1.40-41"
+    "jesusRef": "Matthieu 9.36 et Marc 1.40-41"
   },
   "names": {
     "naomi_sol": "Naomi",
@@ -29,7 +29,7 @@
       {
         "who": "gardien",
         "text": "Bienvenue à Zion, la cité des veilleurs ! Je suis Ezra, le Gardien de la tour.",
-        "audio": "/audio/fr/compassion/welcome-0-c892d1b8.mp3"
+        "audio": "/audio/fr/compassion/welcome-0-a3f004b4.mp3"
       },
       {
         "who": "gardien",
@@ -82,7 +82,7 @@
       {
         "who": "narrator",
         "text": "Tu as marché doucement, au rythme de Naomi. La voici devant la maison de soins.",
-        "audio": "/audio/fr/compassion/arrive-0-71d90423.mp3"
+        "audio": "/audio/fr/compassion/arrive-0-05190fc3.mp3"
       }
     ],
     "care": [
@@ -133,7 +133,7 @@
         {
           "icon": "ill:samaritain-route",
           "text": "Un homme voyage sur la route qui descend de Jérusalem à Jéricho. Des brigands l'attaquent, prennent ses affaires et le laissent blessé au bord du chemin.",
-          "audio": "/audio/fr/compassion/scroll-story-1-63926c4d.mp3"
+          "audio": "/audio/fr/compassion/scroll-story-1-fce9d565.mp3"
         },
         {
           "icon": "ill:samaritain-passent",
@@ -153,7 +153,7 @@
         {
           "icon": "ill:samaritain-auberge",
           "text": "Le lendemain, il donne deux pièces d'argent à l'aubergiste : « Prends soin de lui. Si tu dépenses plus, je te rembourserai à mon retour. »",
-          "audio": "/audio/fr/compassion/scroll-story-5-a56cb379.mp3"
+          "audio": "/audio/fr/compassion/scroll-story-5-d1a495fe.mp3"
         },
         {
           "icon": "ill:samaritain-aimer",
@@ -167,13 +167,15 @@
     "presse1": [
       {
         "who": "presse1",
-        "text": "Désolé, je suis très en retard ! Quelqu'un d'autre va bien s'en occuper."
+        "text": "Désolé, je suis très en retard ! Quelqu'un d'autre va bien s'en occuper.",
+        "audio": "/audio/fr/idle/564c2047.mp3"
       }
     ],
     "presse2": [
       {
         "who": "presse2",
-        "text": "Je n'ai pas le temps, j'ai mes affaires à faire !"
+        "text": "Je n'ai pas le temps, j'ai mes affaires à faire !",
+        "audio": "/audio/fr/idle/cca7ceef.mp3"
       }
     ]
   },

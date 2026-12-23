@@ -27,6 +27,9 @@ export interface Settings {
   /** Sous-titres des bruitages : [Pluie], [Bêlement]... */
   captions: boolean;
   lowQuality: boolean;
+  level: 'petit' | 'grand';
+  /** La carte « Ma mission du jour » est repliée. */
+  seasonReduced: boolean;
   /** L'écran de premier lancement a été vu. */
   setupDone: boolean;
 }
@@ -50,6 +53,8 @@ export function defaultSettings(): Settings {
     beacon: true,
     captions: true,
     lowQuality: false,
+    level: 'grand',
+    seasonReduced: false,
     setupDone: false,
   };
 }

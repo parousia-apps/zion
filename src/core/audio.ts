@@ -67,6 +67,27 @@ class AudioEngine {
     this.tone([523, 659, 784, 1047, 1319], 1.2, 'triangle', 0, 0.3, 0.09);
   }
 
+  note(midi: number, volume = 1): void {
+    const ctx = this.ready();
+    if (!ctx) return;
+    const f = 440 * Math.pow(2, (midi - 69) / 12);
+    for (const [ratio, gain, length] of [[1, 0.42, 1.7], [2, 0.16, 1.1], [2.76, 0.07, 0.6], [5.4, 0.03, 0.3]]) {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.frequency.value = f * ratio;
+      g.gain.setValueAtTime(0, ctx.currentTime);
+      g.gain.linearRampToValueAtTime(gain * volume, ctx.currentTime + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + length);
+      osc.connect(g).connect(this.master!);
+      osc.start();
+      osc.stop(ctx.currentTime + length + 0.05);
+    }
+  }
+
+  heat(level: number, pan = 0): void {
+    this.tone([[392, 523, 698, 988][level]], 0.18, 'triangle', pan, 0.16 + level * 0.06);
+  }
+
   /** Arpège de harpe (algorithme Karplus-Strong : une corde pincée simulée). */
   harp(): void {
     const ctx = this.ready();

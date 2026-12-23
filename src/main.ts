@@ -5,7 +5,7 @@ import '@fontsource/fraunces/900-italic.css';
 import './styles/main.css';
 import { inject } from '@vercel/analytics';
 
-import { STORY_QUESTS, getQuest, seasonQuest } from './content';
+import { STORY_QUESTS, getQuest } from './content';
 import { LANGUAGES, currentLanguage, questText, setLanguage, t, typo } from './core/i18n';
 import { persist, resetProgress, save } from './core/save';
 import { applySettingsToDocument, type Settings } from './core/settings';
@@ -17,10 +17,12 @@ import { Game } from './game/Game';
 import { DialogBox } from './ui/DialogBox';
 import { Hud } from './ui/Hud';
 import { ScrollView, TraitCard } from './ui/Overlays';
+import { GameBoard } from './ui/Games';
 import { $, announce, countUp, esc, showScreen, translateDom } from './ui/dom';
 import { renderIcon } from './ui/illustrations';
 import { MusicPlayer } from './ui/MusicPlayer';
 import { renderFollowup, renderJournal, renderLife } from './ui/Life';
+import { renderDailyEnd, renderGifts, renderSeason } from './ui/Season';
 import { Veillee } from './ui/Veillee';
 
 /**
@@ -39,6 +41,7 @@ const ui = {
   dialog: new DialogBox(),
   scroll: new ScrollView(),
   trait: new TraitCard(),
+  games: new GameBoard(),
 };
 
 /* ------------------------------------------------------------ réglages */
@@ -207,13 +210,13 @@ function balanceStories(): void {
   // Deux colonnes et un nombre impair : une carte resterait seule en bas.
   list.classList.toggle('feature-first', cols === 2 && n % 2 === 1);
 }
-if ('ResizeObserver' in window) new ResizeObserver(() => balanceStories()).observe($('story-list'));
+if ('ResizeObserver' in window) new ResizeObserver(() => requestAnimationFrame(balanceStories)).observe($('story-list'));
 
 function renderStories(): void {
   const list = $('story-list');
   const done = STORY_QUESTS.filter((q) => save.quests[q.id]?.done).length;
   list.innerHTML = '';
-  renderSeason();
+  renderSeason(startQuest);
   STORY_QUESTS.forEach((q, i) => {
     const text = questText(q.id);
     const progress = save.quests[q.id];
@@ -229,7 +232,7 @@ function renderStories(): void {
         <div class="story-body">
           <h3 id="q-${q.id}">${esc(text.title)}</h3>
           <p class="story-trait"><span class="mini-ill">${renderIcon(q.traitIcon)}</span> ${esc(text.trait.name)}</p>
-          <p class="story-meta">📖 ${esc(text.reference)} · ${esc(storyKind)}</p>
+          <p class="story-meta"><span>📖 ${esc(text.reference)}</span> <span>${esc(storyKind)}</span></p>
           <p class="story-summary">${esc(text.summary)}</p>
           ${progress?.done ? `<span class="story-status">✓ ${esc(t('stories.done'))}</span>` : ''}
           <button class="btn btn-primary" data-quest="${q.id}" aria-describedby="q-${q.id}">${esc(label)}</button>
@@ -264,65 +267,9 @@ function renderStories(): void {
   $('stories-progress-text').textContent = t('stories.progress', { total: STORY_QUESTS.length });
 }
 
-const SEASON_REDUCED = 'zion.seasonReduced';
-
-/** Carte de la mission de saison (Noël) : l'histoire, son défi et son verset. */
-function renderSeason(): void {
-  const box = $('season-card');
-  const q = seasonQuest();
-  box.hidden = !q;
-  if (!q) return;
-  const text = questText(q.id);
-  const progress = save.quests[q.id];
-  const label = progress?.done ? t('noel.replay') : progress && progress.step > 0 ? t('noel.continue') : t('noel.play');
-  box.innerHTML = `
-    <div class="season-art">${renderIcon('ill:noel-creche').replace('<svg ', '<svg preserveAspectRatio="xMidYMid slice" ')}</div>
-    <div class="season-body">
-      <div class="season-head">
-        <span class="season-mini">${renderIcon('ill:trait-noel')}</span>
-        <div class="season-titles">
-          <p class="season-dates">${esc(t('noel.dates'))}</p>
-          <h3 id="season-heading" class="season-heading">${esc(t('noel.heading'))}</h3>
-        </div>
-      </div>
-      <div class="season-more" id="season-more">
-      <p class="season-text">${esc(typo(t('noel.text')))}</p>
-      <div class="season-challenge">
-        <p class="season-label"><span aria-hidden="true">🌱</span> ${esc(t('noel.challenge'))}</p>
-        <p>${esc(typo(text.life?.challenge ?? ''))}</p>
-      </div>
-      <blockquote class="season-verse">
-        <p><q>${esc(typo(text.life?.verse ?? ''))}</q></p>
-        <footer>${esc(text.life?.verseRef ?? '')}</footer>
-      </blockquote>
-      </div>
-      <div class="season-actions">
-        <button class="btn btn-primary" id="season-play">${esc(label)}</button>
-        <button class="btn btn-light btn-small season-listen" id="season-listen"><span aria-hidden="true">🔊</span> ${esc(t('noel.listen'))}</button>
-        <button class="btn btn-light btn-small season-toggle" id="season-toggle" aria-controls="season-more"></button>
-      </div>
-    </div>`;
-  const toggle = $('season-toggle');
-  const setReduced = (reduced: boolean) => {
-    box.classList.toggle('reduced', reduced);
-    toggle.setAttribute('aria-expanded', String(!reduced));
-    toggle.innerHTML = `<span aria-hidden="true">${reduced ? '▼' : '▲'}</span> ${esc(t(reduced ? 'noel.open' : 'noel.reduce'))}`;
-  };
-  setReduced(localStorage.getItem(SEASON_REDUCED) === '1');
-  toggle.addEventListener('click', () => {
-    const reduced = !box.classList.contains('reduced');
-    localStorage.setItem(SEASON_REDUCED, reduced ? '1' : '0');
-    setReduced(reduced);
-    announce(t(reduced ? 'noel.reduced' : 'noel.opened'));
-  });
-  $('season-play').addEventListener('click', () => startQuest(q.id));
-  $('season-listen').addEventListener('click', () =>
-    speech.speak([t('noel.heading'), t('noel.text'), t('noel.challenge'), text.life?.challenge ?? '', text.life?.verse ?? '', text.life?.verseRef ?? '']),
-  );
-}
-
 function goJournal(): void {
   renderJournal();
+  renderGifts();
   showScreen('screen-journal');
 }
 
@@ -348,14 +295,14 @@ function ensureEngine(): Engine | null {
   }
 }
 
-function startQuest(id: string, fromStart = false): void {
+function startQuest(id: string, fromStart = false, at?: number): void {
   const quest = getQuest(id);
   const eng = ensureEngine();
   if (!quest || !eng) return;
   audio.unlock();
   game?.dispose();
   const progress = save.quests[id];
-  const step = fromStart || !progress || progress.done ? 0 : progress.step;
+  const step = at ?? (fromStart || !progress || progress.done ? 0 : progress.step);
   currentQuest = id;
   showScreen('screen-game', $('screen-game'));
   game = new Game(eng, ui, quest, step, settings, {
@@ -389,13 +336,14 @@ function showEnd(id: string): void {
   $('end-mission').textContent = typo(`${t('end.missionDone')} : ${text.title}`);
   $('end-trait').innerHTML = `<span class="mini-ill">${renderIcon(quest.traitIcon)}</span> ${esc(text.trait.name)}`;
   $('end-message').textContent = typo(text.ending.message);
-  $('end-reference').textContent = `📖 ${text.reference} · ${text.trait.jesusRef}`;
+  $('end-reference').innerHTML = `📖 ${esc(text.reference)}<br>${esc(text.trait.jesusRef)}`;
   $('end-reflection').textContent = typo(text.ending.reflection);
   renderLife(id, settings.reduceMotion);
+  const daily = renderDailyEnd(id, startQuest);
   showScreen('screen-end');
   music.play('joy');
   audio.celebrate();
-  speech.speak([t('end.bravo'), t('end.missionDone'), text.trait.name, text.ending.message]);
+  speech.speak([t('end.bravo'), t('end.missionDone'), text.trait.name, text.ending.message, ...daily]);
 }
 
 /* ------------------------------------------------------------ démarrage */
@@ -422,6 +370,10 @@ async function boot(): Promise<void> {
   speech.onActivity = (speaking) => {
     music.duck(speaking);
     songs.duck(speaking);
+  };
+  ui.games.onQuiet = (quiet) => {
+    music.hush(quiet);
+    songs.hush(quiet);
   };
   // Les navigateurs interdisent le son avant un premier geste : on démarre au premier clic ou touche.
   const firstGesture = () => {
@@ -458,6 +410,7 @@ async function boot(): Promise<void> {
   $('btn-where').addEventListener('click', () => game?.describeWhere());
   $('btn-guide').addEventListener('click', () => game?.toggleGuide());
   $('btn-pause').addEventListener('click', togglePause);
+  $('game-menu').addEventListener('click', togglePause);
 
   const pause = $<HTMLDialogElement>('dlg-pause');
   pause.addEventListener('close', () => game?.setPaused(false));
@@ -481,6 +434,10 @@ async function boot(): Promise<void> {
   if ('speechSynthesis' in window) speechSynthesis.addEventListener?.('voiceschanged', () => fillSettingsForm());
 
   goTitle();
+  if (import.meta.env.DEV && new URLSearchParams(location.search).has('valider')) {
+    const { openReview } = await import('./ui/Review');
+    openReview({ games: ui.games, start: (id, at) => startQuest(id, false, at), stop: goStories, language: changeLanguage });
+  }
 }
 
 // Statistiques de visite Vercel (anonymes, sans cookie). Version « vanilla » pour Vite :

@@ -42,6 +42,8 @@ export class MusicPlayer {
   private index = 0;
   private volume = 0.8;
   private ducked = false;
+  private hushed = false;
+  private resumeLater = false;
   private readonly root = $('music-player');
   private readonly title = $('mp-title');
   private readonly status = $('mp-status');
@@ -99,6 +101,10 @@ export class MusicPlayer {
   /** « Musique de fond » des Réglages : les chants du dossier sounds/ jouent en fond. */
   setBackground(on: boolean): void {
     if (!TRACKS.length) return;
+    if (this.hushed) {
+      this.resumeLater = on;
+      return;
+    }
     if (on && this.audio.paused) {
       this.volume = 0.45;
       this.applyVolume();
@@ -112,6 +118,19 @@ export class MusicPlayer {
   duck(on: boolean): void {
     this.ducked = on;
     this.applyVolume();
+  }
+
+  /** Pause plutôt que volume à zéro : sur iPhone, une page ne peut pas changer le volume. */
+  hush(on: boolean): void {
+    if (on === this.hushed) return;
+    this.hushed = on;
+    if (on) {
+      this.resumeLater = !this.audio.paused;
+      this.audio.pause();
+    } else if (this.resumeLater) {
+      this.resumeLater = false;
+      void this.audio.play().catch(() => this.onPlayState(false));
+    }
   }
 
   /** Retraduit les libellés après un changement de langue. */

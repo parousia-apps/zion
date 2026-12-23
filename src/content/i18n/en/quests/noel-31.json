@@ -1,0 +1,345 @@
+{
+  "title": "Thank you for this year",
+  "summary": "Ten men are healed, only one comes back to say thank you. Before midnight, say thank you too, and ring the bells of Zion.",
+  "reference": "Luke 17, verses 11 to 19",
+  "daily": {
+    "learn": "Today, I learn to say thank you and to give my year to Jesus.",
+    "gift": "the year that is ending",
+    "tease": "It's the last day of the year. Ten men are healed, only one comes back to say thank you. What about you?",
+    "card": "The year is ending. Give Jesus what was beautiful and what was hard. With him, you can leave the old behind and choose the new life."
+  },
+  "trait": {
+    "name": "Gratitude",
+    "description": "Being grateful means seeing everything we have received, and saying thank you to God and to others.",
+    "jesus": "Before sharing the loaves with the crowd, Jesus first thanked his Father.",
+    "jesusRef": "John 6:11"
+  },
+  "names": {},
+  "objectives": {
+    "bonjour": "Go and see Ezra, the Keeper, near the stable.",
+    "retour": "Go back to Ezra, near the stable.",
+    "approche": "Come close to the stable to pray."
+  },
+  "dialogs": {
+    "intro": [
+      {
+        "who": "gardien",
+        "text": "It's the last day of the year, little watcher. At midnight, a brand new year begins!",
+        "audio": "/audio/en/noel-31/intro-0-b912518e.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Before we open it, let's take time to say thank you. Listen to the story of a man who turned back.",
+        "audio": "/audio/en/noel-31/intro-1-78aea14f.mp3"
+      }
+    ],
+    "mercis": [
+      {
+        "who": "gardien",
+        "text": "This year, many people took care of others in Zion. Let's go and thank them!",
+        "audio": "/audio/en/noel-31/mercis-0-20d36322.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "I won't tell you their names… It's up to you to guess!",
+        "audio": "/audio/en/noel-31/mercis-1-40034a05.mp3"
+      }
+    ],
+    "merci_tabitha": [
+      {
+        "who": "player",
+        "text": "Thank you, Tabitha, for taking care of those who suffer.",
+        "audio": "/audio/en/noel-31/merci_tabitha-0-863a1ecd.mp3"
+      },
+      {
+        "who": "soigneuse",
+        "text": "Oh… People rarely thank me, you know. You have just given me strength for the whole year!",
+        "audio": "/audio/en/noel-31/merci_tabitha-1-1e84370e.mp3"
+      }
+    ],
+    "merci_rebecca": [
+      {
+        "who": "player",
+        "text": "Thank you, Rebecca, for all the bread you share.",
+        "audio": "/audio/en/noel-31/merci_rebecca-0-b8c065f5.mp3"
+      },
+      {
+        "who": "marchande",
+        "text": "God is the one who makes the wheat grow. I just pass the basket around!",
+        "audio": "/audio/en/noel-31/merci_rebecca-1-dabb87f3.mp3"
+      }
+    ],
+    "merci_yohan": [
+      {
+        "who": "player",
+        "text": "Thank you, Yohan, for always having a hello for everyone.",
+        "audio": "/audio/en/noel-31/merci_yohan-0-0d93137d.mp3"
+      },
+      {
+        "who": "passant",
+        "text": "A hello costs nothing. But your thank you is worth gold!",
+        "audio": "/audio/en/noel-31/merci_yohan-1-6178a7f1.mp3"
+      }
+    ],
+    "retour": [
+      {
+        "who": "gardien",
+        "text": "Thank you is a small word, but it changes hearts. Look: the people have covered the stable with flowers.",
+        "audio": "/audio/en/noel-31/retour-0-1f92f025.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "At midnight, the bells of Zion will ring for the new year. Come and practice them with me!",
+        "audio": "/audio/en/noel-31/retour-1-a700ca63.mp3"
+      }
+    ],
+    "demain": [
+      {
+        "who": "gardien",
+        "text": "Your year is in the hands of Jesus: what was beautiful, and what was hard.",
+        "audio": "/audio/en/noel-31/demain-0-3d7bbb6a.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "With Jesus, we can leave the old things behind. He forgives, and he makes all things new.",
+        "audio": "/audio/en/noel-31/demain-1-3106353f.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Tomorrow, the sun rises on a brand new year. Come back tomorrow, to begin it with him!",
+        "audio": "/audio/en/noel-31/demain-2-94549e44.mp3"
+      }
+    ]
+  },
+  "scrolls": {
+    "histoire": {
+      "title": "The one who said thank you",
+      "reference": "Luke 17, verses 11 to 19",
+      "panels": [
+        {
+          "icon": "ill:lepre-route",
+          "text": "Jesus was walking towards Jerusalem. At the entrance of a village, ten men called to him from far away. They had leprosy, a skin disease, and nobody dared to come near them.",
+          "audio": "/audio/en/noel-31/scroll-histoire-0-ca4fd3e2.mp3"
+        },
+        {
+          "icon": "ill:lepre-appel",
+          "text": "\"Jesus, Master, have mercy on us!\" Jesus saw them and said: \"Go and show yourselves to the priests.\"",
+          "audio": "/audio/en/noel-31/scroll-histoire-1-91f44a11.mp3"
+        },
+        {
+          "icon": "ill:lepre-guerison",
+          "text": "They trusted him and set off. And as they walked, their skin became beautiful again. They were healed!",
+          "audio": "/audio/en/noel-31/scroll-histoire-2-962c4954.mp3"
+        },
+        {
+          "icon": "ill:lepre-retour",
+          "text": "One of them turned back. He was thanking God at the top of his voice, and he threw himself at Jesus' feet.",
+          "audio": "/audio/en/noel-31/scroll-histoire-3-3ddb8cb2.mp3"
+        },
+        {
+          "icon": "ill:lepre-merci",
+          "text": "Jesus asked: \"Ten were healed. Where are the other nine?\" Then he said to the man: \"Get up and go. Your faith has saved you.\"",
+          "audio": "/audio/en/noel-31/scroll-histoire-4-aa3224a8.mp3"
+        }
+      ]
+    }
+  },
+  "riddles": {
+    "soigneuse": {
+      "clue": "When someone is sick or hurt, I am the one they come to see. Who am I?",
+      "hint": "It is Tabitha, in front of the house of care, at the top left of the city.",
+      "icon": "pic:merci"
+    },
+    "marchande": {
+      "clue": "I have dates, figs and warm bread. And I often give some away! Who am I?",
+      "hint": "It is Rebecca, at the market, to the left of the fountain.",
+      "icon": "pic:merci"
+    },
+    "passant": {
+      "clue": "I have no shop and no house of care. I just walk, and I say hello to everyone. Who am I?",
+      "hint": "It is Yohan. He is strolling on the path, very close to the fountain.",
+      "icon": "pic:merci"
+    }
+  },
+  "quizzes": {
+    "merci": [
+      {
+        "question": "How many men came back to say thank you?",
+        "choices": [
+          {
+            "icon": "pic:seul",
+            "text": "Only one"
+          },
+          {
+            "icon": "pic:groupe",
+            "text": "All ten"
+          },
+          {
+            "icon": "pic:amis",
+            "text": "Two friends"
+          }
+        ],
+        "hint": "Jesus asked: \"Where are the other nine?\"",
+        "praise": "Yes, only one out of ten. You, be the one who comes back!"
+      },
+      {
+        "question": "When were they healed?",
+        "choices": [
+          {
+            "icon": "pic:chemin",
+            "text": "While walking, on the road"
+          },
+          {
+            "icon": "pic:lit",
+            "text": "While sleeping"
+          },
+          {
+            "icon": "pic:panier",
+            "text": "While eating a fruit"
+          }
+        ],
+        "hint": "Jesus told them to go, and they left before they were healed.",
+        "praise": "Yes! They trusted Jesus even before they saw the result."
+      },
+      {
+        "question": "Your grandmother made you a lovely meal. How can you do like the man who was healed?",
+        "choices": [
+          {
+            "icon": "pic:coeur",
+            "text": "I thank her and give her a hug"
+          },
+          {
+            "icon": "pic:jouet",
+            "text": "I run off to play"
+          },
+          {
+            "icon": "pic:silence",
+            "text": "I say nothing"
+          }
+        ],
+        "hint": "He turned back to say thank you.",
+        "praise": "Yes! A thank you makes the one who says it happy, and the one who receives it."
+      }
+    ]
+  },
+  "melodies": {
+    "cloches": {
+      "question": "Practice the midnight bells",
+      "song": "Joy to the World",
+      "notes": [
+        60,
+        62,
+        64,
+        65,
+        67,
+        69,
+        71,
+        72
+      ],
+      "rounds": [
+        [
+          7,
+          6,
+          5,
+          4
+        ],
+        [
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        [
+          4,
+          5,
+          5,
+          6,
+          6,
+          7
+        ]
+      ],
+      "finale": [
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0,
+        4,
+        5,
+        5,
+        6,
+        6,
+        7
+      ]
+    }
+  },
+  "prayers": {
+    "annee": {
+      "intro": "The year is ending. Light the candle, and entrust it to Jesus.",
+      "lines": [
+        "Thank you, Jesus, for this year.",
+        "Thank you for the days of joy.",
+        "Thank you for staying with me on the hard days.",
+        "Forgive me for the wrong I have done, and teach me to forgive.",
+        "With you, I leave the old things behind, and I choose the new life.",
+        "I give you my whole year. It is yours."
+      ],
+      "ask": "What do you want to leave with Jesus before the new year?",
+      "gifts": [
+        {
+          "icon": "pic:colere",
+          "text": "My anger"
+        },
+        {
+          "icon": "pic:nuit",
+          "text": "My fears"
+        },
+        {
+          "icon": "pic:pardon",
+          "text": "My arguments"
+        },
+        {
+          "icon": "pic:triste",
+          "text": "My sadness"
+        }
+      ]
+    }
+  },
+  "idle": {
+    "passant": [
+      {
+        "who": "passant",
+        "text": "Just a few more hours, and the year will be over. What do you want to say thank you for?",
+        "audio": "/audio/en/idle/3efbd0a7.mp3"
+      }
+    ]
+  },
+  "ending": {
+    "message": "Saying thank you means opening my eyes to everything God has given me. With a grateful heart, I can end the year in peace.",
+    "reflection": "What are the three most beautiful gifts God gave me this year? And what do I want to leave in his hands?"
+  },
+  "life": {
+    "bibleRef": "Luke 17, verses 11 to 19",
+    "bibleQuery": "Luke 17:11-19",
+    "bibleWhere": "Luke is the third book of the New Testament. Find chapter 17, then verse 11.",
+    "bibleQuestion": "Where did the man who came back come from? And what does Jesus tell him at the end?",
+    "challenge": "Before midnight, I write or draw a letter to Jesus: three thank yous, and what I want to give him for the new year. I keep it in my Bible.",
+    "followup": "So, did you write your letter to Jesus? What did you thank him for?",
+    "verse": "Praise Yahweh, my soul, and don't forget all his benefits.",
+    "verseRef": "Psalm 103:2",
+    "family": [
+      "For little ones: how many men came back to say thank you?",
+      "For older ones: why do you think the other nine didn't come back?",
+      "For everyone: what is our most beautiful memory of the year with God?"
+    ],
+    "activity": "Tonight, put a big bowl in the middle of the table. Everyone puts in little papers with their thank yous for the year. Read them all out loud before midnight, then pray together.",
+    "prayer": "Thank you, Jesus, for this year. Thank you for the days of joy. Thank you for staying with me on the hard days. Forgive me for the wrong I have done, and teach me to forgive. I give you my whole year. It is yours. Amen."
+  }
+}

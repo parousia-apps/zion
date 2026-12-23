@@ -158,19 +158,22 @@
     "lea": [
       {
         "who": "lea",
-        "text": "Good luck! Look carefully behind the houses, near the walls."
+        "text": "Good luck! Look carefully behind the houses, near the walls.",
+        "audio": "/audio/en/idle/0aaf9390.mp3"
       }
     ],
     "samy": [
       {
         "who": "samy",
-        "text": "We're waiting for Timothy to start again."
+        "text": "We're waiting for Timothy to start again.",
+        "audio": "/audio/en/idle/58d1b544.mp3"
       }
     ],
     "ana": [
       {
         "who": "ana",
-        "text": "Do you think he'll want to come back?"
+        "text": "Do you think he'll want to come back?",
+        "audio": "/audio/en/idle/b07f8a86.mp3"
       }
     ]
   },

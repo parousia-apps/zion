@@ -124,7 +124,7 @@ src/
    dialogue manquant, et toute traduction incomplète.
 5. Lance `npm run dev` : la quête apparaît automatiquement dans la liste.
 
-### Les 7 types d'étape
+### Les types d'étape
 
 | Type | Ce que fait le joueur | Champs |
 |---|---|---|
@@ -135,6 +135,13 @@ src/
 | `interact` | Utilise un objet (ex. la harpe) | `target`, `dialog` |
 | `gather` | Amène des personnages/animaux dans une zone | `targets`, `zone`, `pickupDialog(s)`, `dialog` |
 | `reach` | Va à un endroit | `zone`, `dialog` |
+| `search` | Trouve des personnes ou des objets grâce à des énigmes | `finds`, textes dans `riddles` |
+| `give` | Porte chaque cadeau à la personne qui en a besoin | `gifts`, `needDialogs`, `givenDialogs`, `wrongDialog` |
+| `quiz` | Répond à des questions | `game`, textes dans `quizzes` |
+| `order` | Remet des images ou des mots dans l'ordre | `game`, textes dans `orders` |
+| `pairs` | Retrouve les paires de cartes | `game`, textes dans `pairs` |
+| `melody` | Rejoue un chant avec des cloches | `game`, textes dans `melodies` |
+| `pray` | Prie et choisit ce qu'il donne à Jésus | `game`, textes dans `prayers` |
 
 Chaque étape peut aussi faire apparaître (`show`), disparaître (`hide`) ou déplacer
 (`moves`) des personnages, et lancer un dialogue dès le début (`startDialog`).
@@ -142,6 +149,19 @@ Chaque étape peut aussi faire apparaître (`show`), disparaître (`hide`) ou d�
 Dans un dialogue, chaque réplique peut déclencher un effet (`"fx": "rain"`,
 `rainbow`, `dove`, `harp`, `celebrate`, `glow`, `heal`, `sunset`) ou un son
 (`"snd": "bleat"`, `cry`, `thunder`, `drum`, `bell`, `chime`).
+
+### Les missions du jour (du 23 décembre au 1er janvier)
+
+Une quête qui a un champ `"day": "12-25"` ne va pas dans la liste des histoires : elle
+devient une lanterne de la carte « Ma mission du jour ». Elle s'ouvre à sa date et reste
+jouable jusqu'au 1er janvier. La carte apparaît trois jours avant la première mission et
+revient toute seule chaque année. Dans les textes, `daily` dit ce qu'on apprend, ce qu'on
+donne à Jésus, et l'annonce du lendemain.
+
+Pendant le développement seulement :
+
+- `http://localhost:5173/?jour=12-25` : le jeu se croit le 25 décembre ;
+- `http://localhost:5173/?valider` : la liste de toutes les épreuves, à essayer une par une.
 
 ### Une scène 3D jouable plutôt qu'un parchemin
 
@@ -181,6 +201,11 @@ Chaque réplique accepte un fichier audio enregistré :
 Dépose les fichiers dans `public/audio/fon/`. S'il y a un fichier, il est joué à la place
 de la synthèse vocale. C'est aussi la meilleure solution pour des voix chaleureuses en
 français : des membres de ta communauté peuvent enregistrer les répliques.
+
+Les voix françaises et anglaises sont fabriquées sur l'ordinateur avec Kokoro (gratuit et
+libre) : `bash scripts/voices/setup.sh` une seule fois, puis `npm run voices -- fr` ou
+`npm run voices -- en` après chaque changement de texte. Seules les phrases modifiées sont
+refaites. Une phrase sans voix enregistrée est lue par la voix de l'appareil.
 
 ---
 

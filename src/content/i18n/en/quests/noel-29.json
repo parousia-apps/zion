@@ -1,0 +1,313 @@
+{
+  "title": "Teach us to pray",
+  "summary": "Jesus' friends ask him: \"Teach us to pray.\" Find the lost pieces of the prayer he gave them.",
+  "reference": "Luke 11, verses 1 to 13",
+  "daily": {
+    "learn": "Today, I learn the prayer that Jesus gave us.",
+    "gift": "my prayers",
+    "tease": "Jesus taught his friends a prayer. Three pieces of it are lost in Zion: can you find them?",
+    "card": "When we are born anew, God becomes our Father. You can talk to him anywhere, at any time. He is listening to you."
+  },
+  "trait": {
+    "name": "Prayer",
+    "description": "Praying is talking with God as with a Father who loves us. We can tell him everything, anywhere and anytime.",
+    "jesus": "Jesus often went to a quiet place, all alone, to talk to his Father.",
+    "jesusRef": "Luke 5:16"
+  },
+  "names": {},
+  "objectives": {
+    "bonjour": "Go and see Ezra, the Keeper, near the stable.",
+    "retour": "Bring the pieces of the prayer back to Ezra.",
+    "approche": "Come close to the stable to pray."
+  },
+  "dialogs": {
+    "intro": [
+      {
+        "who": "gardien",
+        "text": "Tell me, little watcher: do you know what Jesus used to do, very early in the morning, when everyone was still asleep?",
+        "audio": "/audio/en/noel-29/intro-0-c6ce9e62.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "He prayed. His friends saw him, and they wanted to learn.",
+        "audio": "/audio/en/noel-29/intro-1-35e9cb32.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "A newborn baby learns to talk little by little. When we are born anew, we learn to talk to God, our Father. Listen.",
+        "audio": "/audio/en/noel-29/intro-2-050f8a63.mp3"
+      }
+    ],
+    "morceaux": [
+      {
+        "who": "gardien",
+        "text": "Jesus gave them a prayer. Even today, people say it all over the world, in every language.",
+        "audio": "/audio/en/noel-29/morceaux-0-50c8e46d.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "I had a beautiful copy of it, but the evening wind blew three pieces away! Solve my riddles to find them.",
+        "audio": "/audio/en/noel-29/morceaux-1-11b26dea.mp3"
+      }
+    ],
+    "fontaine": [
+      {
+        "who": "narrator",
+        "text": "The first piece, all wet! It says: \"Our Father in heaven.\"",
+        "audio": "/audio/en/noel-29/fontaine-0-07460afe.mp3"
+      }
+    ],
+    "vigne": [
+      {
+        "who": "narrator",
+        "text": "The second piece, caught on a branch: \"Give us today our daily bread.\"",
+        "audio": "/audio/en/noel-29/vigne-0-9a952dd9.mp3"
+      }
+    ],
+    "tour": [
+      {
+        "who": "narrator",
+        "text": "The third piece, at the foot of the tower: \"Forgive us our sins.\"",
+        "audio": "/audio/en/noel-29/tour-0-c1653728.mp3"
+      }
+    ],
+    "retour": [
+      {
+        "who": "gardien",
+        "text": "Well done, you found everything! And look: the people have lit candles in front of the stable, one for each prayer.",
+        "audio": "/audio/en/noel-29/retour-0-8860b810.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Now all we have to do is put Jesus' prayer back in order.",
+        "audio": "/audio/en/noel-29/retour-1-6b575087.mp3"
+      }
+    ],
+    "demain": [
+      {
+        "who": "gardien",
+        "text": "When you don't know what to say to God, you can say this prayer. And you can also talk to him in your own words.",
+        "audio": "/audio/en/noel-29/demain-0-cc2687cb.mp3"
+      },
+      {
+        "who": "gardien",
+        "text": "Tomorrow, Jesus will do something nobody expected from a king. Come back tomorrow, and get your hands ready!",
+        "audio": "/audio/en/noel-29/demain-1-fd193023.mp3"
+      }
+    ]
+  },
+  "scrolls": {
+    "histoire": {
+      "title": "The prayer of Jesus",
+      "reference": "Luke 11, verses 1 to 13",
+      "panels": [
+        {
+          "icon": "ill:prier-matin",
+          "text": "Jesus would often get up very early, while it was still dark. He would go to a quiet place, to talk to his Father.",
+          "audio": "/audio/en/noel-29/scroll-histoire-0-c3f2b7e9.mp3"
+        },
+        {
+          "icon": "ill:prier-demande",
+          "text": "One day, one of his friends asked him: \"Lord, teach us to pray.\"",
+          "audio": "/audio/en/noel-29/scroll-histoire-1-e188dc5f.mp3"
+        },
+        {
+          "icon": "ill:prier-chambre",
+          "text": "Jesus told them: \"There is no need for long speeches, or for showing off. Go into your room, close the door, and talk to your Father. He sees you, even in secret.\"",
+          "audio": "/audio/en/noel-29/scroll-histoire-2-29df86c6.mp3"
+        },
+        {
+          "icon": "ill:prier-pere",
+          "text": "\"Your Father knows what you need, even before you ask. Say to him: Our Father in heaven, hallowed be your name, your kingdom come, your will be done, on earth as it is in heaven.",
+          "audio": "/audio/en/noel-29/scroll-histoire-3-57622d7c.mp3"
+        },
+        {
+          "icon": "ill:trait-priere",
+          "text": "Give us today our daily bread. Forgive us our sins, as we forgive those who sin against us. Lead us not into temptation, but deliver us from evil. For the kingdom, the power and the glory are yours, now and forever. Amen.\"",
+          "audio": "/audio/en/noel-29/scroll-histoire-4-3b4b006b.mp3"
+        },
+        {
+          "icon": "ill:prier-porte",
+          "text": "And Jesus added: \"Ask, and it will be given to you. Seek, and you will find. Knock, and the door will be opened to you.\"",
+          "audio": "/audio/en/noel-29/scroll-histoire-5-9c998ff2.mp3"
+        }
+      ]
+    }
+  },
+  "riddles": {
+    "lieu_fontaine": {
+      "clue": "I sing day and night, and yet I have no mouth. You will find me in the middle of the great square.",
+      "hint": "It is the fountain, in the middle of the city.",
+      "icon": "pic:parchemin"
+    },
+    "lieu_vigne": {
+      "clue": "I have branches, but I am not a tree. My fruit makes sweet juice.",
+      "hint": "It is the vine, at the bottom left of the city.",
+      "icon": "pic:parchemin"
+    },
+    "lieu_tour": {
+      "clue": "Nobody is taller than me in the city. My flame never goes out.",
+      "hint": "It is the Keeper's tower, right at the top, behind the fountain.",
+      "icon": "pic:parchemin"
+    }
+  },
+  "quizzes": {
+    "prier": [
+      {
+        "question": "When did Jesus go off to pray alone?",
+        "choices": [
+          {
+            "icon": "pic:nuit",
+            "text": "Very early, before sunrise"
+          },
+          {
+            "icon": "pic:pain",
+            "text": "In the middle of a meal"
+          },
+          {
+            "icon": "pic:jouet",
+            "text": "When he had nothing else to do"
+          }
+        ],
+        "hint": "It was still dark.",
+        "praise": "Yes! Starting the day with God is a beautiful habit."
+      },
+      {
+        "question": "Why don't we need long speeches to pray?",
+        "choices": [
+          {
+            "icon": "pic:coeur",
+            "text": "God already knows what I need"
+          },
+          {
+            "icon": "pic:temps",
+            "text": "God has no time"
+          },
+          {
+            "icon": "pic:lit",
+            "text": "God is asleep"
+          }
+        ],
+        "hint": "A good father knows his children well.",
+        "praise": "Yes. He knows you by heart, and he loves to listen to you."
+      },
+      {
+        "question": "Where can we pray?",
+        "choices": [
+          {
+            "icon": "pic:monde",
+            "text": "Everywhere, even in secret"
+          },
+          {
+            "icon": "pic:palais",
+            "text": "Only at church"
+          },
+          {
+            "icon": "pic:soleil",
+            "text": "Only when the weather is nice"
+          }
+        ],
+        "hint": "Jesus prayed outdoors, at night, and in his friends' homes.",
+        "praise": "Yes! In your bed, at school, on the road: God hears you everywhere."
+      }
+    ]
+  },
+  "orders": {
+    "pere": {
+      "question": "Put Jesus' prayer back in order",
+      "hint": "First we speak to God, about his name and his kingdom. Then we ask him for bread, forgiveness and protection.",
+      "items": [
+        {
+          "icon": "pic:ciel",
+          "text": "Our Father in heaven,"
+        },
+        {
+          "icon": "pic:couronne",
+          "text": "hallowed be your name,"
+        },
+        {
+          "icon": "pic:monde",
+          "text": "your kingdom come, your will be done, on earth as it is in heaven."
+        },
+        {
+          "icon": "pic:pain",
+          "text": "Give us today our daily bread."
+        },
+        {
+          "icon": "pic:pardon",
+          "text": "Forgive us our sins, as we forgive those who sin against us."
+        },
+        {
+          "icon": "pic:mains",
+          "text": "Lead us not into temptation, but deliver us from evil."
+        },
+        {
+          "icon": "pic:soleil",
+          "text": "For the kingdom, the power and the glory are yours, now and forever. Amen."
+        }
+      ]
+    }
+  },
+  "prayers": {
+    "pere": {
+      "intro": "Children all over the world say this prayer. Light the candle, and say it with them.",
+      "lines": [
+        "Our Father in heaven, hallowed be your name,",
+        "your kingdom come, your will be done, on earth as it is in heaven.",
+        "Give us today our daily bread.",
+        "Forgive us our sins, as we forgive those who sin against us.",
+        "Lead us not into temptation, but deliver us from evil.",
+        "For the kingdom, the power and the glory are yours, now and forever. Amen."
+      ],
+      "ask": "Who do you want to pray for today?",
+      "gifts": [
+        {
+          "icon": "pic:famille",
+          "text": "For my family"
+        },
+        {
+          "icon": "pic:amis",
+          "text": "For my friends"
+        },
+        {
+          "icon": "pic:triste",
+          "text": "For someone who is sick"
+        },
+        {
+          "icon": "pic:pardon",
+          "text": "For someone I had a fight with"
+        }
+      ]
+    }
+  },
+  "idle": {
+    "passant": [
+      {
+        "who": "passant",
+        "text": "Listen how quiet the city is. It is a good time to pray.",
+        "audio": "/audio/en/idle/d5a03ff4.mp3"
+      }
+    ]
+  },
+  "ending": {
+    "message": "God is a Father who loves to listen to his children. I can talk to him anywhere, out loud or in my heart.",
+    "reflection": "When do I talk to God? What have I never told him yet?"
+  },
+  "life": {
+    "bibleRef": "Luke 11, verses 1 to 13",
+    "bibleQuery": "Luke 11:1-13",
+    "bibleWhere": "Luke is the third book of the New Testament. Find chapter 11. You will also find the full prayer in Matthew, in chapter 6.",
+    "bibleQuestion": "What does one of Jesus' friends ask, in verse 1? And what does Jesus promise, in verses 9 and 10?",
+    "challenge": "Tonight, before I go to sleep, I say the Lord's Prayer slowly, thinking about each sentence.",
+    "followup": "So, did you say the Lord's Prayer? Which sentence did you like best?",
+    "verse": "I tell you, keep asking, and it will be given you. Keep seeking, and you will find. Keep knocking, and it will be opened to you.",
+    "verseRef": "Luke 11:9",
+    "family": [
+      "For little ones: where did Jesus go to pray?",
+      "For older ones: what does \"as we forgive those who sin against us\" mean?",
+      "For everyone: who could our family pray for every evening, until January the first?"
+    ],
+    "activity": "Set up a little prayer corner at home: a candle, a Bible and a box. Everyone puts in the name of someone to pray for.",
+    "prayer": "Our Father in heaven, hallowed be your name, your kingdom come, your will be done, on earth as it is in heaven. Give us today our daily bread. Forgive us our sins, as we forgive those who sin against us. Lead us not into temptation, but deliver us from evil. For the kingdom, the power and the glory are yours, now and forever. Amen."
+  }
+}

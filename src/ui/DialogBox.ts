@@ -85,6 +85,7 @@ export class DialogBox {
     who.className = 'sr-only';
     who.textContent = line.who === 'narrator' ? '' : `${o.names[line.who] ?? line.who} : `;
     this.text.replaceChildren(who, typo(line.text));
+    this.text.scrollTop = 0;
     const last = this.index === this.lines.length - 1;
     this.nextLabel.textContent = last ? t('dialog.close') : t('dialog.next');
     // Rejoue l'animation d'apparition à chaque réplique.
@@ -92,6 +93,7 @@ export class DialogBox {
     void this.root.offsetWidth;
     this.root.style.animation = '';
     o.onLine?.(line);
+    this.next.classList.remove('ready');
     this.speak();
   }
 
@@ -105,6 +107,7 @@ export class DialogBox {
     speech.speak(text, {
       audio: line.audio,
       onEnd: () => {
+        if (this.open && this.index === index) this.next.classList.add('ready');
         if (this.opts?.autoAdvance && this.open && this.index === index) window.setTimeout(() => this.advance(), 700);
       },
     });

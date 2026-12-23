@@ -1,12 +1,12 @@
 {
   "title": "Amani and Nala",
   "summary": "A tale from the town of ERO: in a storm, little Nala discovers that it's fear that stops us from hearing \"the smiling voice\". Then, in Zion, help Mila find peace.",
-  "reference": "Mark 4:35-41 · 1 Kings 19",
+  "reference": "Mark 4:35-41 and 1 Kings 19",
   "trait": {
     "name": "Peace",
     "description": "Having the peace of Jesus means not letting fear rule your heart, and listening to his gentle voice even when everything around is rumbling.",
     "jesus": "During a storm, the disciples were very afraid. Jesus stood up and said to the wind: \"Peace! Be still!\" Then he asked them: \"Why are you afraid?\" He also tells us: \"Peace I leave with you. My peace I give to you.\"",
-    "jesusRef": "Mark 4:35-41 · John 14:27"
+    "jesusRef": "Mark 4:35-41 and John 14:27"
   },
   "names": {
     "enfant1": "Kofi",
@@ -52,7 +52,7 @@
       {
         "who": "gardien",
         "text": "Today I'll tell you a tale from very far away, from the town of ERO. It's about fear… and peace.",
-        "audio": "/audio/en/amani/intro-2-66ff3349.mp3"
+        "audio": "/audio/en/amani/intro-2-b0893a58.mp3"
       },
       {
         "who": "gardien",
@@ -64,7 +64,7 @@
       {
         "who": "narrator",
         "text": "One day of pouring rain, so much water flowed that the streets were flooded. The people of ERO all took shelter in their homes.",
-        "audio": "/audio/en/amani/rain-0-df9a1195.mp3"
+        "audio": "/audio/en/amani/rain-0-96347f59.mp3"
       },
       {
         "who": "narrator",
@@ -242,7 +242,7 @@
         "who": "narrator",
         "text": "Môté smiled, and so did Nala. From now on, every time the thunder rumbles, the people of ERO will know how to listen to the smiling voice.",
         "fx": "celebrate",
-        "audio": "/audio/en/amani/together-3-99b2ca50.mp3"
+        "audio": "/audio/en/amani/together-3-a18430f1.mp3"
       }
     ],
     "storm": [
@@ -317,13 +317,15 @@
     "mote": [
       {
         "who": "mote",
-        "text": "Stay close, little one. Here in ERO, I watch over everyone."
+        "text": "Stay close, little one. Here in ERO, I watch over everyone.",
+        "audio": "/audio/en/idle/62f62bf1.mp3"
       }
     ],
     "amani": [
       {
         "who": "amani",
-        "text": "Don't be afraid, Nala. I'm here."
+        "text": "Don't be afraid, Nala. I'm here.",
+        "audio": "/audio/en/idle/e4d8c4fb.mp3"
       }
     ]
   },
@@ -340,7 +342,7 @@
         {
           "icon": "img:/books/amani/page-02.webp",
           "text": "One day of pouring rain, so much water flowed that the streets were flooded! The people of this town called ERO all took shelter in their homes. The children, though, played in the rain; without a care in the world, they laughed and shouted.",
-          "audio": "/audio/en/amani/scroll-livre-1-891adaae.mp3"
+          "audio": "/audio/en/amani/scroll-livre-1-0dbb4a99.mp3"
         },
         {
           "icon": "img:/books/amani/page-03.webp",
@@ -380,17 +382,17 @@
         {
           "icon": "img:/books/amani/page-10.webp",
           "text": "Nala ran out of her house, full of joy. She ran to Môté, the guardian and protector of the people of ERO. Out of breath, the only word that came out of her mouth was: \"Amani, Amani… I saw him!\"",
-          "audio": "/audio/en/amani/scroll-livre-9-d37895a6.mp3"
+          "audio": "/audio/en/amani/scroll-livre-9-0cb1989c.mp3"
         },
         {
           "icon": "img:/books/amani/page-11.webp",
           "text": "Môté, puzzled, asked her: \"What are you talking about, Nala? I don't understand.\" Nala answered again: \"Amani! Amani! I saw him in my dream. He told me to tell everyone in ERO that they don't have to be afraid of the thunder anymore! It's fear that stops us from hearing the smiling voice. Every time the thunder rumbles again, we just need to think hard and sing: Amani, Amani, there is peace in my heart! I'm not afraid anymore!\"",
-          "audio": "/audio/en/amani/scroll-livre-10-4317d1d4.mp3"
+          "audio": "/audio/en/amani/scroll-livre-10-dd51c61c.mp3"
         },
         {
           "icon": "img:/books/amani/page-12.webp",
           "text": "Môté listened to Nala very carefully. He smiled and said: \"Now there are two of us who hear the smiling voice!\" He invited the people of ERO to hear what the smiling voice had told Nala.",
-          "audio": "/audio/en/amani/scroll-livre-11-89e403f4.mp3"
+          "audio": "/audio/en/amani/scroll-livre-11-d0740b24.mp3"
         },
         {
           "icon": "img:/books/amani/page-13.webp",
@@ -400,7 +402,7 @@
         {
           "icon": "img:/books/amani/page-14.webp",
           "text": "Môté, the guardian and protector of the town of ERO, smiled, and so did Nala. They were happy and at peace, and from now on, every time the thunder rumbles, they will know how to listen to the smiling voice.",
-          "audio": "/audio/en/amani/scroll-livre-13-53c7da94.mp3"
+          "audio": "/audio/en/amani/scroll-livre-13-2635a123.mp3"
         }
       ]
     }

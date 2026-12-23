@@ -96,9 +96,18 @@ export function typo(text: string): string {
   return text.replace(/ ([!?:;»])/g, '\u202F$1').replace(/« /g, '«\u202F');
 }
 
+const CONTRACTIONS: Record<string, string> = { 'à le': 'au', 'à les': 'aux', 'de le': 'du', 'de les': 'des' };
+
+function withName(template: string, name: string): string {
+  if (template.startsWith('{name}')) return name.charAt(0).toUpperCase() + name.slice(1) + template.slice('{name}'.length);
+  const inside = name.replace(/^(Une?|Les?|La|An?|The)(?= )|^L(?=')/, (article) => article.toLowerCase());
+  return template.replace('{name}', inside).replace(/(^| )(à|de) (les?)(?= )/g, (_, before, word, article) => before + CONTRACTIONS[`${word} ${article}`]);
+}
+
 /** Texte d'interface. t('menu.play') ; t('hud.count', { done: 2, total: 6 }) */
 export function t(key: string, vars?: Record<string, string | number>): string {
   let s = lookup(ui, key) ?? lookup(uiFallback, key) ?? key;
+  if (vars?.name) s = withName(s, String(vars.name));
   if (vars) for (const [k, v] of Object.entries(vars)) s = s.split(`{${k}}`).join(String(v));
   return typo(s);
 }

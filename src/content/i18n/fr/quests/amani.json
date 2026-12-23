@@ -1,12 +1,12 @@
 {
   "title": "Amani et Nala",
   "summary": "Un conte de la ville d'ERO : sous l'orage, la petite Nala découvre que c'est la peur qui nous empêche d'entendre « la voix qui sourit ». Puis, à Zion, aide Mila à retrouver la paix.",
-  "reference": "Marc 4, versets 35 à 41 · 1 Rois 19",
+  "reference": "Marc 4, versets 35 à 41 et 1 Rois 19",
   "trait": {
     "name": "La paix",
     "description": "Avoir la paix de Jésus, c'est ne pas laisser la peur gouverner son cœur, et écouter sa voix douce même quand tout gronde autour de nous.",
     "jesus": "Pendant une tempête, les disciples avaient très peur. Jésus s'est levé et a dit au vent : « Silence, calme-toi ! » Puis il leur a demandé : « Pourquoi avez-vous peur ? » Il nous dit aussi : « Je vous laisse la paix, je vous donne ma paix. »",
-    "jesusRef": "Marc 4.35-41 · Jean 14.27"
+    "jesusRef": "Marc 4.35-41 et Jean 14.27"
   },
   "names": {
     "enfant1": "Kofi",
@@ -42,7 +42,7 @@
       {
         "who": "gardien",
         "text": "Bienvenue à Zion, la cité des veilleurs ! Je suis Ezra, le Gardien de la tour.",
-        "audio": "/audio/fr/amani/intro-0-c892d1b8.mp3"
+        "audio": "/audio/fr/amani/intro-0-a3f004b4.mp3"
       },
       {
         "who": "gardien",
@@ -52,7 +52,7 @@
       {
         "who": "gardien",
         "text": "Aujourd'hui, je vais te raconter un conte venu de très loin, de la ville d'ERO. Il parle de la peur… et de la paix.",
-        "audio": "/audio/fr/amani/intro-2-6f924733.mp3"
+        "audio": "/audio/fr/amani/intro-2-a1f8db72.mp3"
       },
       {
         "who": "gardien",
@@ -64,7 +64,7 @@
       {
         "who": "narrator",
         "text": "Un jour de pluie abondante, l'eau coulait tellement que les rues étaient inondées. Les habitants d'ERO se réfugièrent tous dans leur maison.",
-        "audio": "/audio/fr/amani/rain-0-cc8cab7a.mp3"
+        "audio": "/audio/fr/amani/rain-0-debf3ffb.mp3"
       },
       {
         "who": "narrator",
@@ -211,7 +211,7 @@
       {
         "who": "hab2",
         "text": "Une voix qui sourit ? Je veux entendre ça. Allons-y !",
-        "audio": "/audio/fr/amani/hab2-0-9c704cfc.mp3"
+        "audio": "/audio/fr/amani/hab2-0-f38bb43f.mp3"
       }
     ],
     "hab3": [
@@ -242,7 +242,7 @@
         "who": "narrator",
         "text": "Môté sourit, et Nala aussi. Désormais, chaque fois que le tonnerre grondera, les habitants d'ERO sauront écouter la voix qui sourit.",
         "fx": "celebrate",
-        "audio": "/audio/fr/amani/together-3-1fb8ecbe.mp3"
+        "audio": "/audio/fr/amani/together-3-f6ccf1ab.mp3"
       }
     ],
     "storm": [
@@ -317,13 +317,15 @@
     "mote": [
       {
         "who": "mote",
-        "text": "Reste près de moi, petite. Ici, à ERO, je veille sur chacun."
+        "text": "Reste près de moi, petite. Ici, à ERO, je veille sur chacun.",
+        "audio": "/audio/fr/idle/d71fd177.mp3"
       }
     ],
     "amani": [
       {
         "who": "amani",
-        "text": "N'aie pas peur, Nala. Je suis là."
+        "text": "N'aie pas peur, Nala. Je suis là.",
+        "audio": "/audio/fr/idle/2b48f4eb.mp3"
       }
     ]
   },
@@ -340,7 +342,7 @@
         {
           "icon": "img:/books/amani/page-02.webp",
           "text": "Un jour de pluie abondante, l'eau coulait tellement que les rues étaient engorgées d'eau ! Je dirais même inondées. Les habitants de cette ville qu'on appelle ERO se réfugièrent tous dans leur maison. Les enfants, quant à eux, jouaient sous la pluie ; sans se soucier de rien, ils se réjouissaient et criaient.",
-          "audio": "/audio/fr/amani/scroll-livre-1-b1f14787.mp3"
+          "audio": "/audio/fr/amani/scroll-livre-1-02fcc503.mp3"
         },
         {
           "icon": "img:/books/amani/page-03.webp",
@@ -380,17 +382,17 @@
         {
           "icon": "img:/books/amani/page-10.webp",
           "text": "Nala sortit de sa maison, remplie de joie. Elle courut vers Môté, le gardien et protecteur des habitants de la ville de ERO. À bout de souffle, le seul mot qui sortait de sa bouche était : « Amani, Amani… je l'ai vu ! »",
-          "audio": "/audio/fr/amani/scroll-livre-9-f4fc37e9.mp3"
+          "audio": "/audio/fr/amani/scroll-livre-9-c0cb0990.mp3"
         },
         {
           "icon": "img:/books/amani/page-11.webp",
           "text": "Môté, intrigué, lui demanda : « De quoi parles-tu, Nala ? Je ne te comprends pas. » Nala répondit à nouveau : « Amani ! Amani ! Je l'ai vu dans mon rêve. Il m'a dit de raconter à tous les habitants d'ERO qu'ils n'avaient plus à avoir peur du tonnerre ! C'est la peur qui nous empêche d'entendre la voix qui sourit. À chaque fois que le tonnerre grondera à nouveau, il nous suffira de penser très fort et de chanter : Amani, Amani, la paix est dans mon cœur ! Je n'ai plus peur ! »",
-          "audio": "/audio/fr/amani/scroll-livre-10-174e33bb.mp3"
+          "audio": "/audio/fr/amani/scroll-livre-10-21a57869.mp3"
         },
         {
           "icon": "img:/books/amani/page-12.webp",
           "text": "Môté écouta Nala avec beaucoup d'attention. Il sourit et dit : « Maintenant, nous sommes deux à entendre la voix qui sourit ! » Il invita les habitants de la ville de ERO à entendre ce que la voix qui sourit avait dit à Nala.",
-          "audio": "/audio/fr/amani/scroll-livre-11-dc6615ab.mp3"
+          "audio": "/audio/fr/amani/scroll-livre-11-824ca228.mp3"
         },
         {
           "icon": "img:/books/amani/page-13.webp",
@@ -400,7 +402,7 @@
         {
           "icon": "img:/books/amani/page-14.webp",
           "text": "Môté, le gardien et protecteur de la ville de ERO, sourit, et Nala aussi. Ils étaient heureux et en paix et, désormais, chaque fois que le tonnerre grondera, ils sauront écouter la voix qui sourit.",
-          "audio": "/audio/fr/amani/scroll-livre-13-b4edf9b0.mp3"
+          "audio": "/audio/fr/amani/scroll-livre-13-32f0d410.mp3"
         }
       ]
     }

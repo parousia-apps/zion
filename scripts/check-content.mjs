@@ -26,6 +26,19 @@ const worlds = Object.fromEntries(list(join(root, 'worlds')).map((f) => [f.repla
 const quests = list(join(root, 'quests')).map((f) => ({ file: f, def: read(join(root, 'quests', f)) }));
 const langs = readdirSync(join(root, 'i18n'));
 const REF = 'fr';
+const creche = read(join(root, 'creche.json'));
+const GAMES = { quiz: 'quizzes', order: 'orders', pairs: 'pairs', melody: 'melodies', pray: 'prayers' };
+
+const ui = (file) => readFileSync(join(root, '..', 'ui', file), 'utf8');
+const drawn = new Set([...(ui('illustrations.ts') + ui('noelScenes.ts')).matchAll(/^  '?([\w-]+)'?: \(\) =>/gm)].map((m) => `ill:${m[1]}`));
+for (const m of ui('pictos.ts').matchAll(/^  (\w+): \['#/gm)) drawn.add(`pic:${m[1]}`);
+
+const shape = (v) => {
+  if (Array.isArray(v)) return v.map(shape);
+  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).filter(([k]) => k !== 'audio').map(([k, x]) => [k, k === 'icon' ? x : shape(x)]));
+  return typeof v;
+};
+const icons = (v) => (v && typeof v === 'object' ? Object.entries(v).flatMap(([k, x]) => (k === 'icon' && typeof x === 'string' ? [x] : icons(x))) : []);
 
 const text = (lang, kind, id) => {
   const p = join(root, 'i18n', lang, kind, `${id}.json`);
@@ -50,13 +63,16 @@ for (const { file, def } of quests) {
   def.chapters.forEach((ch, ci) => {
     const w = worlds[ch.world];
     if (!w) return err(`${where} chapitre ${ci + 1} : monde inconnu "${ch.world}"`);
-    const entities = new Set([...w.entities, ...(ch.entities ?? [])].map((e) => e.id));
-    const zones = new Set([...w.zones, ...(ch.zones ?? [])].map((z) => z.id));
+    const own = (ch.entities ?? []).map((e) => e.id);
+    if (new Set(own).size !== own.length) err(`${where} chapitre ${ci + 1} : une entité est en double`);
+    const inCreche = ch.creche ? creche.entities.filter((e) => e.day <= ch.creche) : [];
+    const entities = new Set([...[...w.entities, ...inCreche].map((e) => e.id), ...own]);
+    const zones = new Set([...w.zones, ...(ch.creche ? creche.zones : []), ...(ch.zones ?? [])].map((z) => z.id));
     for (const s of ch.steps) {
       const at = `${where} étape "${s.id}"`;
       if (stepIds.has(s.id)) err(`${at} : id en double`);
       stepIds.add(s.id);
-      for (const id of [...(s.show ?? []), ...(s.hide ?? []), ...(s.moves ?? []).map((m) => m.id)]) {
+      for (const id of [...(s.show ?? []), ...(s.hide ?? []), ...(s.follow ?? []), ...(s.moves ?? []).map((m) => m.id)]) {
         if (!entities.has(id)) err(`${at} : entité inconnue "${id}"`);
       }
       if ((s.type === 'talk' || s.type === 'interact') && !entities.has(s.target)) err(`${at} : cible inconnue "${s.target}"`);
@@ -65,13 +81,32 @@ for (const { file, def } of quests) {
         if (s.beacon && !SOUNDS.includes(s.beacon)) err(`${at} : son de balise inconnu "${s.beacon}"`);
       }
       if ((s.type === 'gather' || s.type === 'reach') && !zones.has(s.zone)) err(`${at} : zone inconnue "${s.zone}"`);
-      for (const k of [s.dialog, s.startDialog, s.pickupDialog, ...Object.values(s.pickupDialogs ?? {})]) if (k) dialogKeys.add(k);
+      if (s.type === 'search') {
+        s.finds.forEach((id) => {
+          if (!entities.has(id)) err(`${at} : à trouver, inconnu "${id}"`);
+          if (!ref.riddles?.[id]) err(`${at} : énigme "${id}" absente du texte`);
+        });
+        (s.spots ?? []).forEach((id) => entities.has(id) || err(`${at} : endroit inconnu "${id}"`));
+      }
+      if (s.type === 'give') {
+        for (const [item, who] of Object.entries(s.gifts)) {
+          for (const id of [item, who]) if (!entities.has(id)) err(`${at} : inconnu "${id}"`);
+          if (!s.needDialogs[who] || !s.givenDialogs[who]) err(`${at} : "${who}" doit dire son besoin et son merci`);
+        }
+      }
+      if (GAMES[s.type] && !ref[GAMES[s.type]]?.[s.game]) err(`${at} : épreuve "${s.game}" absente du texte (${GAMES[s.type]})`);
+      const spoken = [s.dialog, s.startDialog, s.pickupDialog, s.wrongDialog, ...[s.pickupDialogs, s.foundDialogs, s.needDialogs, s.givenDialogs].flatMap((d) => Object.values(d ?? {}))];
+      for (const k of spoken) if (k) dialogKeys.add(k);
       if (s.type === 'scroll') scrollKeys.add(s.scroll);
     }
   });
 
   for (const k of dialogKeys) if (!ref.dialogs?.[k]) err(`${where} : dialogue "${k}" absent de i18n/${REF}/quests/${def.id}.json`);
   for (const k of scrollKeys) if (!ref.scrolls?.[k]) err(`${where} : parchemin "${k}" absent du texte`);
+  if (def.day && !ref.daily) err(`${where} : mission du jour sans "daily" (ce qu'on apprend, ce qu'on donne, l'annonce)`);
+  for (const icon of [def.icon, def.traitIcon, ...icons(ref)]) {
+    if (/^(ill|pic):/.test(icon) && !drawn.has(icon)) err(`${where} : dessin inconnu "${icon}"`);
+  }
 
   for (const [key, lines] of Object.entries(ref.dialogs ?? {})) {
     for (const l of lines) {
@@ -100,6 +135,9 @@ for (const { file, def } of quests) {
       });
     }
     for (const key of Object.keys(ref.scrolls ?? {})) if (!tr.scrolls?.[key]) err(`[${lang}] ${def.id} : parchemin "${key}" manquant`);
+    for (const part of ['daily', 'riddles', ...Object.values(GAMES)]) {
+      if (JSON.stringify(shape(ref[part])) !== JSON.stringify(shape(tr[part]))) err(`[${lang}] ${def.id} : "${part}" n'a pas la même forme qu'en français`);
+    }
     for (const key of Object.keys(ref.objectives ?? {})) if (!tr.objectives?.[key]) warn(`[${lang}] ${def.id} : objectif "${key}" manquant`);
   }
 }
