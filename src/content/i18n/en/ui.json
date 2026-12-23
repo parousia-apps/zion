@@ -39,7 +39,9 @@
     "back": "Back",
     "story3d": "3D scene",
     "storyScroll": "Scroll",
-    "readBook": "Read the picture book"
+    "readBook": "Read the picture book",
+    "voiceOff": "Reading aloud is turned off.",
+    "voiceOn": "Turn the voice back on"
   },
   "hud": {
     "objective": "Goal",

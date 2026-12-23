@@ -39,7 +39,9 @@
     "back": "Retour",
     "story3d": "Scène 3D",
     "storyScroll": "Parchemin",
-    "readBook": "Lire le livre illustré"
+    "readBook": "Lire le livre illustré",
+    "voiceOff": "La lecture à voix haute est coupée.",
+    "voiceOn": "Réactiver la voix"
   },
   "hud": {
     "objective": "Objectif",

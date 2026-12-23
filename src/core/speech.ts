@@ -90,7 +90,7 @@ export class Speech {
    * Lit un texte. `onEnd` est appelé à la fin de la lecture (ou tout de suite
    * si la lecture est désactivée ou impossible), jamais si elle est interrompue.
    */
-  speak(text: string | string[], opts: { audio?: string; onEnd?: () => void; onPart?: (index: number) => void } = {}): void {
+  speak(text: string | string[], opts: { audio?: string; asked?: boolean; onEnd?: () => void; onPart?: (index: number) => void } = {}): void {
     this.cancel();
     const token = ++this.token;
     const end = () => {
@@ -99,7 +99,7 @@ export class Speech {
       this.onActivity(false);
       opts.onEnd?.();
     };
-    if (!this.enabled) return;
+    if (!this.enabled && !opts.asked) return;
     this.speaking = true;
     this.onActivity(true);
 

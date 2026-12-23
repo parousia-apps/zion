@@ -50,6 +50,7 @@ const ui = {
 
 function applySettings(): void {
   applySettingsToDocument(settings);
+  $('voice-off').hidden = settings.readAloud;
   speech.enabled = settings.readAloud;
   speech.rate = settings.speechRate;
   if (speech.lang !== currentLanguage().speech || !speech.phrasesLoaded) void speech.loadPhrases(currentLanguage().code);
@@ -407,6 +408,12 @@ async function boot(): Promise<void> {
   $('btn-journal').addEventListener('click', goJournal);
   $('btn-journal-back').addEventListener('click', goStories);
 
+  $('btn-voice-on').addEventListener('click', () => {
+    settings.readAloud = true;
+    applySettings();
+    $('stories-heading').focus({ preventScroll: true });
+    speech.speak(t('setup.readAloud'));
+  });
   $('btn-stories-settings').addEventListener('click', () => openModal('dlg-settings'));
 
   $('btn-action').addEventListener('click', () => game?.onAction());

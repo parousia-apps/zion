@@ -45,6 +45,7 @@ export class GameBoard {
   private readonly nextLabel = $('game-next-label');
   private readonly timers = new Set<Timer>();
   private paused = false;
+  private asked = false;
   private resolve: (() => void) | null = null;
   private replay: () => void = () => {};
   private onNext: () => void = () => {};
@@ -54,7 +55,11 @@ export class GameBoard {
   onQuiet: (on: boolean) => void = () => {};
 
   constructor() {
-    this.listen.addEventListener('click', () => this.replay());
+    this.listen.addEventListener('click', () => {
+      this.asked = true;
+      this.replay();
+      this.asked = false;
+    });
     this.next.addEventListener('click', () => this.onNext());
     this.root.addEventListener('keydown', (e) => this.onKey(e));
   }
@@ -127,8 +132,9 @@ export class GameBoard {
   }
 
   private say(parts: string | string[], opts: { onEnd?: () => void; onPart?: (i: number) => void } = {}): void {
-    if (speech.enabled) speech.speak(parts, opts);
-    else if (opts.onEnd) this.later(1200, opts.onEnd); // voix coupée : on laisse le temps de lire
+    if (speech.enabled || this.asked) return speech.speak(parts, { ...opts, asked: this.asked });
+    speech.cancel();
+    if (opts.onEnd) this.later(1200, opts.onEnd); // voix coupée : on laisse le temps de lire
   }
 
   private tell(message: string | string[], onEnd?: () => void): void {

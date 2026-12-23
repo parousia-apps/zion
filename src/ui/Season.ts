@@ -72,7 +72,7 @@ function comeBack(s: Season): string {
 
 /** `more` : ce que la carte réduite cache. */
 function panel(s: Season, day: SeasonDay | undefined): { html: string; speech: string[]; more: string[] } {
-  const listen = `<button type="button" class="btn btn-light btn-small" data-listen><span aria-hidden="true">🔊</span> ${esc(t('daily.listen'))}</button>`;
+  const listen = `<button type="button" class="btn btn-light btn-small" data-listen><span aria-hidden="true">🔊</span> <span class="listen-label">${esc(t('daily.listen'))}</span></button>`;
   const tease = tomorrow(s) ? [t('daily.back'), questText(tomorrow(s)!.quest.id).daily?.tease ?? ''] : [];
   if (!day) {
     const later = s.next && !tease.length ? [t('daily.locked', { date: dayName(s.next) })] : [];
@@ -171,7 +171,7 @@ export function renderSeason(play: Play): void {
     box.querySelector<HTMLButtonElement>('.season-actions [data-play]')?.focus({ preventScroll: true });
   });
   const more = reduced ? [] : [...view.more, message, ...(missed ? [t('daily.missed')] : [])];
-  box.querySelector('[data-listen]')?.addEventListener('click', () => speech.speak([heading, ...view.speech, ...more]));
+  box.querySelector('[data-listen]')?.addEventListener('click', () => speech.speak([heading, ...view.speech, ...more], { asked: true }));
   box.querySelectorAll<HTMLButtonElement>('.level').forEach((b) =>
     b.addEventListener('click', () => {
       save.settings.level = b.dataset.level as 'petit' | 'grand';
@@ -210,7 +210,7 @@ function renderRelive(box: HTMLElement, play: Play): void {
     box.querySelector<HTMLButtonElement>('.season-actions [data-play]')?.focus({ preventScroll: true });
     announce(t('daily.opened'));
   });
-  box.querySelector('[data-listen]')!.addEventListener('click', () => speech.speak([t('daily.relive'), t('daily.reliveText')]));
+  box.querySelector('[data-listen]')!.addEventListener('click', () => speech.speak([t('daily.relive'), t('daily.reliveText')], { asked: true }));
   keepTime(box, () => renderSeason(play));
 }
 

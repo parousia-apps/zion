@@ -39,7 +39,7 @@ export class DialogBox {
 
   constructor() {
     this.next.addEventListener('click', () => this.advance());
-    this.replay.addEventListener('click', () => this.speak());
+    this.replay.addEventListener('click', () => this.speak(true));
   }
 
   get open(): boolean {
@@ -97,7 +97,7 @@ export class DialogBox {
     this.speak();
   }
 
-  private speak(): void {
+  private speak(asked = false): void {
     const line = this.lines[this.index];
     if (!line) return;
     const name = this.opts!.names[line.who];
@@ -106,6 +106,7 @@ export class DialogBox {
     const index = this.index;
     speech.speak(text, {
       audio: line.audio,
+      asked,
       onEnd: () => {
         if (this.open && this.index === index) this.next.classList.add('ready');
         if (this.opts?.autoAdvance && this.open && this.index === index) window.setTimeout(() => this.advance(), 700);

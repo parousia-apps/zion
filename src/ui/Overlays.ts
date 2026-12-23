@@ -32,7 +32,7 @@ export class ScrollView {
   constructor() {
     this.prev.addEventListener('click', () => this.go(this.index - 1));
     this.next.addEventListener('click', () => this.go(this.index + 1));
-    $('scroll-replay').addEventListener('click', () => this.speak());
+    $('scroll-replay').addEventListener('click', () => this.speak(true));
     this.root.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowRight') this.go(this.index + 1);
       if (e.key === 'ArrowLeft') this.go(this.index - 1);
@@ -90,12 +90,12 @@ export class ScrollView {
     audio.play('ping', 0, 0.4);
   }
 
-  private speak() {
+  private speak(asked = false) {
     const p = this.panels[this.index];
     if (!p) return;
     const index = this.index;
     this.next.classList.remove('ready');
-    speech.speak(p.text, { audio: p.audio, onEnd: () => { if (this.open && this.index === index) this.next.classList.add('ready'); } });
+    speech.speak(p.text, { audio: p.audio, asked, onEnd: () => { if (this.open && this.index === index) this.next.classList.add('ready'); } });
   }
 }
 

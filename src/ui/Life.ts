@@ -83,7 +83,7 @@ export function renderLife(questId: string, calm: boolean): void {
     speech.speak([t('life.keeperAsks'), life.bibleQuestion]);
     q.focus?.();
   });
-  $('life-pray').addEventListener('click', () => speech.speak(life.prayer));
+  $('life-pray').addEventListener('click', () => speech.speak(life.prayer, { asked: true }));
   $('life-accept').addEventListener('click', (e) => {
     save.journal.push({ questId, acceptedAt: Date.now() });
     persist();
@@ -145,7 +145,7 @@ export function openVerseGame(verse: string, ref: string, calm: boolean): void {
       }
     });
   });
-  $('verse-listen').onclick = () => speech.speak([verse, ref]);
+  $('verse-listen').onclick = () => speech.speak([verse, ref], { asked: true });
   $('verse-close').onclick = () => dlg.close();
   dlg.showModal();
   (pool.querySelector('button') as HTMLButtonElement | null)?.focus();

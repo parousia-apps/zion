@@ -246,6 +246,9 @@ html.hc .toggle-card[aria-pressed='true'] { background: var(--gold); color: #000
 
 /* ---------------------------------------------------------- écran missions */
 
+.voice-off { max-width: 40rem; margin: 0 auto 1rem; padding: 0.8rem 1rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem 1rem; }
+.voice-off p { margin: 0; font-weight: 700; }
+
 .screen-stories { padding: 1rem 1rem calc(3rem + var(--safe-bottom)); }
 .stories-header { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: space-between; max-width: 70rem; margin: 0 auto 1rem; }
 .stories-header .btn { white-space: nowrap; }
@@ -1180,7 +1183,74 @@ html.rm .flying-dove { offset-distance: 45%; }
   html[data-text='xl'] .pool.pictures .piece.used { display: none; }
   html[data-text='xl'] .pictures .ill { width: 30%; }
 }
+@media (max-width: 480px) {
+  .stories-header {
+    position: sticky; top: -1rem; z-index: 5; flex-wrap: nowrap;
+    margin: 0 -1rem 0.8rem; padding: 0.5rem 1rem; background: var(--night);
+  }
+  html:not(.noel) .stories-header { padding-top: calc(0.5rem + env(safe-area-inset-top)); }
+  html.noel .stories-header { top: -60px; }
+  .stories-header .header-actions { flex-wrap: nowrap; }
+  html:not([data-text='m']) .stories-header { gap: 6px; margin-inline: -12px; padding-inline: 12px; }
+  html:not([data-text='m']) .stories-header .header-actions { gap: 6px; }
+  html:not([data-text='m']) .stories-header .btn { padding-inline: 9px; font-size: 17px; }
+  :is(#btn-journal, #btn-songs) { min-width: 44px; padding-inline: 0.6em; }
+  :is(#btn-journal, #btn-songs) > [data-i18n] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .stories-intro { margin-block: 0 1rem; font-size: 1.0625rem; line-height: 1.45; }
+
+  html[data-text='m'] .screen-stories > h2 { font-size: min(7.4vw, 2rem); }
+  html[data-text='m'] .bulb svg:first-child { width: min(2.9rem, 88%); }
+  html[data-text='m'] .season-dates { margin-bottom: 0.6rem; }
+  .season-pic i { display: none; }
+  html[data-text='m'] .season-pic { height: 9rem; overflow: hidden; }
+  html[data-text='m'] .season-pic .ill { margin-top: -12%; }
+  html[data-text='m'] .season-info { display: flex; flex-direction: column; }
+  html[data-text='m'] .season-give { order: 1; margin: 0.8rem 0 0; padding: 0; background: none; color: #0b6235; font-size: 1.0625rem; line-height: 1.3; }
+  html[data-text='m'] .season-give .ill { width: 2.4rem; height: 2.4rem; }
+  html[data-text='m'] .season-learn { margin: 0.3rem 0 0.7rem; }
+  html[data-text='m'] .season-day .season-actions { flex-wrap: nowrap; }
+  html[data-text='m'] .season-day .season-actions [data-play] { flex: 1 1 0; min-width: 0; min-height: 56px; padding: 0.4em 0.5em; font-size: 1.0625rem; }
+  html[data-text='m'] .season-day [data-listen] { flex: none; width: 56px; height: 56px; padding: 0; font-size: 1.5rem; }
+  html[data-text='m'] .season-day [data-listen] .listen-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  html[data-text='m'] .season-text { padding: 0.8rem 0.9rem; font-size: 1.0625rem; line-height: 1.45; }
+  html[data-text='m'] .season-level > div { display: grid; grid-template-columns: 1fr 1fr; }
+  html[data-text='m'] .level { flex-direction: column; justify-content: center; gap: 0.3rem; padding: 0.6rem 0.3rem; border-radius: 18px; text-align: center; }
+
+  .scroll-actions { position: sticky; bottom: -1rem; z-index: 1; flex-wrap: nowrap; padding-block: 0.6rem; background: var(--page); }
+  :is(#scroll-prev, #scroll-replay, #game-listen) { flex: none; width: 54px; height: 54px; padding: 0; font-size: 1.3rem; }
+  :is(#scroll-prev, #scroll-replay, #game-listen) > [data-i18n] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #scroll-next { flex: 1 1 0; min-width: 0; min-height: 54px; padding-inline: 0.5em; }
+  html:not([data-text='m']) .scroll-actions { position: static; flex-wrap: wrap; }
+  html:not([data-text='m']) #scroll-next { flex-basis: 100%; }
+  .game-actions { flex-wrap: nowrap; }
+  .game-actions #game-menu { flex: none; width: 54px; height: 54px; }
+  .game-actions #game-next { flex: 1 1 0; min-width: 0; padding-inline: 0.5em; font-size: 1.15rem; }
+
+  .trait-list { gap: 1.1rem 0.5rem; }
+  .trait-chip, .trait-chip.earned { flex: 0 0 calc((100% - 1rem) / 3); flex-direction: column; justify-content: flex-start; gap: 0.5rem; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: #fff; font-size: 1rem; line-height: 1.2; text-align: center; }
+  .trait-chip .mini-ill { width: 76px; height: 76px; align-items: center; justify-content: center; border: 2px dashed rgba(255, 255, 255, 0.5); border-radius: 50%; }
+  .trait-chip.earned .mini-ill { border: 3px solid var(--gold); box-shadow: 0 0 0 3px rgba(242, 183, 5, 0.35); }
+  .trait-chip span[aria-hidden] { font-size: 2rem; }
+
+  html[data-text='m'] .story-list { --gap: 1rem; }
+  html[data-text='m'] .story-card { display: grid; grid-template-columns: 7.2rem minmax(0, 1fr); gap: 0.35rem 0.8rem; padding: 0.9rem; align-content: start; }
+  html[data-text='m'] .story-body { display: contents; }
+  html[data-text='m'] .story-band { grid-row: 1 / span 3; align-self: start; border: 0; border-radius: 12px; overflow: hidden; }
+  html[data-text='m'] .story-band .ill { aspect-ratio: 1; object-fit: cover; }
+  html[data-text='m'] .story-band .story-num { top: auto; right: auto; left: 0.35rem; bottom: 0.35rem; background: var(--night); }
+  html[data-text='m'] .story-body h3 { font-size: 1.35rem; }
+  html[data-text='m'] .story-body > :is(.story-summary, .story-status, .btn) { grid-column: 1 / -1; }
+  html[data-text='m'] .story-summary { margin-bottom: 0.4rem; }
+  html[data-text='m'] .story-card .btn-light { justify-self: center; padding: 0 0.6rem; border: 0; background: none; box-shadow: none; color: var(--royal); font-size: 1.0625rem; text-decoration: underline; text-underline-offset: 4px; }
+  html.hc[data-text='m'] .story-card .btn-light { color: var(--gold); }
+  html.hc[data-text='m'] .season-give { color: #fff; }
+  html[data-text='m'] .story-status { justify-self: start; }
+}
 @media (max-width: 360px) {
+  #scroll-next > [aria-hidden] { display: none; }
+  .scroll-actions { gap: 0.4rem; }
+  :is(#scroll-prev, #scroll-replay) { width: 48px; height: 48px; }
+  html[data-text='m'] #scroll-next { padding-inline: 0.3em; font-size: 1rem; }
   .modal { width: calc(100vw - 16px); max-width: none; padding-inline: 16px; }
   fieldset { padding-inline: 12px; }
 }
